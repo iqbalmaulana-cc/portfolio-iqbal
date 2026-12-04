@@ -10,8 +10,8 @@
 	--text: #F3FCF0;
 	--border: #2A2A2A;
 	
-	--font-serif: "Libre Baskerville", serif; /* Head */
-	--font-sans: "Inter", Arial, sans-serif; /* Paragraph */
+	--font-serif: Libre Baskerville, serif; /* Head */
+	--font-sans: Inter, sans-serif; /* Paragraph */
 	
 	--header-h: 72px;
 }
@@ -37,9 +37,14 @@ body {
 }
 
 /* style properti */
-h1, h2, h3, h4 {
+h1 {
 	font-family: var(--font-serif); 
 	line-height: 1.2;
+}
+
+h2, h3, h4 {
+	font-family: var(--font-sans); 
+	line-height: 1.3;
 }
 
 a {
@@ -420,6 +425,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 }
 
 .achievement-card {
+	padding: 20px;
 	background: var(--surface);
 	border: 1px solid var(--border);
 	border-radius: 16px;
@@ -434,6 +440,12 @@ Kelas ini ditambahkan JS saat halaman digulir
 
 .achievement-horizontal .achievement-image {
 	min-height: 360px;
+}
+
+.achievement-image {
+	overflow: hidden; 
+	aspect-ratio: 4 / 5; 
+	background: var(--surface-2);
 }
 
 .achievement-image img {
@@ -457,7 +469,8 @@ Kelas ini ditambahkan JS saat halaman digulir
 }
 
 .achievement-vertical {
-	max-width: 560px;
+	grid-column: 1 / -1;
+	width: 100%;
 }
 
 .achievement-vertical .achievement-image {

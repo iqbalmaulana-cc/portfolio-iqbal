@@ -71,7 +71,7 @@
 					</div>
 					<div>
 						<!-- Paragraf Inti -->
-						<h3><span class="accent">Salam Kenal!</span></h3>
+						<h3><span class="accent">Salam Kenal,</span></h3>
 						<h2>Iqbal Maulana Alfiqi</h2>
 						<p>
 							Seorang pemuda yang memiliki ketertarikan dalam dunia teknologi dan industri kreatif, 
@@ -125,40 +125,6 @@
 							</div>
 						</div>
 					</div>
-					
-					<!-- ===== Web Development / Penguasaan Dalam Web Building ===== -->
-					<div class="column block lang-card">
-						<div class="row code-border">
-							<div class="terminal">
-								<img src="assets/images/terminal_1.webp" alt="HTML Code"x>
-							</div>
-							<div class="lang-text">
-								<img src="assets/images/html.png" alt="html">
-								<h3 class="accent">HTML_</h3>
-								<p>
-									HyperText Markup Language merupakan bahasa markup yang digunakan sebagai fondasi 
-									dalam pembuatan sebuah website. HTML berfungsi untuk menyusun struktur halaman 
-									website, mulai dari teks, gambar, tautan, hingga berbagai elemen lainnya.
-								</p>
-							</div>	
-						</div>
-						<hr>
-						<div class="row code-border">
-							<div class="terminal">
-								<img src="assets/images/terminal_2.webp" alt="CSS Code">
-							</div>
-							<div class="lang-text">
-								<img src="assets/images/css.png" alt="css">
-								<h3 class="accent">CSS_</h3>
-								<p>
-									Cascading Style Sheets merupakan bahasa stylesheet yang digunakan untuk mengatur 
-									tampilan dan desain sebuah website. CSS berfungsi untuk memperindah elemen HTML, 
-									mulai dari warna, ukuran, tata letak, hingga animasi agar website terlihat lebih 
-									menarik dan responsif.
-								</p>
-							</div>
-						</div>
-					</div>
 				</div>
 			</div>
 
@@ -171,6 +137,7 @@
 							<img src="assets/images/chatgpt.png">
 							<img src="assets/images/claude.png">
 							<img src="assets/images/gemini.png">
+							<img src="assets/images/perplexity.png">
 						</div>
 					</div>
 				</div>
@@ -188,7 +155,7 @@
 							<img src="assets/images/poster-puldapii.webp" alt="Poster PULDAPII Muslim Edufest 2026">
 						</div>
 						<div class="achievement-text">
-							<h2>Second Place Winner in the Digital Poster Design Competition at PULDAPII Muslim Edufest 2026</h2>
+							<h2>2nd Place — Digital Poster Design, PULDAPII Muslim Edufest 2026</h2>
 							<p>
 								Meraih Juara II dalam kategori Desain Poster Digital pada ajang PULDAPII 
 								Muslim Edufest 2026 yang diselenggarakan di ICE BSD City, Tangerang.
@@ -197,7 +164,7 @@
 					</article>
 					
 					<!-- Perancang Logo Perpustakaan -->
-					<article class="achievement-card achievement-vertical reveal">
+					<article class="achievement-card achievement-horizontal reveal">
 						<div class="achievement-image">
 							<img src="assets/images/perpustakaan.webp" alt="Logo Perpustakaan Ibnu Abbas As Salafy">
 						</div>
