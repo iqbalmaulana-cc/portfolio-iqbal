@@ -27,6 +27,7 @@ $sqlTabelGaleri = "
 		nama_file VARCHAR(150) NOT NULL,
 		kategori VARCHAR(100) NOT NULL,
 		jenis VARCHAR(100) NOT NULL,
+		sumber_edit VARCHAR(20) NULL,
 		PRIMARY KEY (id)
 	) ENGINE=InnoDB
 ";
@@ -39,14 +40,20 @@ if (!$mysqli->query($sqlTabelGaleri)) {
 $kolomGaleri = $mysqli->query("SHOW COLUMNS FROM galeri");
 $daftarKolom = [];
 
-if ($kolomGaleri) {
-	while ($kolom = $kolomGaleri->fetch_assoc()) {
-		$daftarKolom[] = $kolom['Field'];
-	}
+if (!$kolomGaleri) {
+	die('Pemeriksaan struktur tabel galeri gagal: ' . $mysqli->error);
+}
+
+while ($kolom = $kolomGaleri->fetch_assoc()) {
+	$daftarKolom[] = $kolom['Field'];
 }
 
 if (!in_array('nama_file', $daftarKolom, true) && in_array('nama_pengirim', $daftarKolom, true)) {
 	$mysqli->query("ALTER TABLE galeri CHANGE nama_pengirim nama_file VARCHAR(150) NOT NULL");
+}
+
+if (!in_array('sumber_edit', $daftarKolom, true) && !$mysqli->query("ALTER TABLE galeri ADD COLUMN sumber_edit VARCHAR(20) NULL")) {
+	die('Penambahan kolom sumber_edit gagal: ' . $mysqli->error);
 }
 
 // Pastikan kolom kategori dan jenis mendukung teks seperti form

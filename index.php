@@ -8,7 +8,7 @@
 	<!-- link font -->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 
 	<!-- link style -->
 	<link rel="stylesheet" href="css/style.css">
@@ -194,12 +194,17 @@
 				<h2 class="block-title reveal">Galeri</h2>
 				<?php
 				require_once 'koneksi.php';
-				$galeri = $mysqli->query('SELECT id, nama_file, kategori, jenis FROM galeri ORDER BY id DESC');
+				$galeri = $mysqli->query('SELECT id, nama_file, kategori, jenis, sumber_edit FROM galeri ORDER BY id DESC');
 				?>
+				<div class="gallery-filters reveal" role="group" aria-label="Filter galeri berdasarkan sumber edit">
+					<button class="gallery-filter active" type="button" data-gallery-filter="all" aria-pressed="true">Semua</button>
+					<button class="gallery-filter" type="button" data-gallery-filter="manual" aria-pressed="false">Manual</button>
+					<button class="gallery-filter" type="button" data-gallery-filter="ai" aria-pressed="false">AI</button>
+				</div>
 				<div class="gallery-grid">
 					<?php if ($galeri && $galeri->num_rows > 0): ?>
 						<?php while ($item = $galeri->fetch_assoc()): ?>
-							<article class="gallery-card reveal">
+							<article class="gallery-card reveal" data-sumber-edit="<?php echo htmlspecialchars($item['sumber_edit'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
 								<div class="gallery-image">
 									<img src="<?php echo htmlspecialchars($item['nama_file'], ENT_QUOTES, 'UTF-8'); ?>"
 										alt="<?php echo htmlspecialchars($item['kategori'] . ' ' . $item['jenis'], ENT_QUOTES, 'UTF-8'); ?>"
@@ -211,6 +216,7 @@
 								</div>
 							</article>
 						<?php endwhile; ?>
+						<p class="gallery-empty" data-gallery-filter-empty hidden>Tidak ada foto dalam klasifikasi ini.</p>
 					<?php else: ?>
 						<p class="gallery-empty">Belum ada data galeri.</p>
 					<?php endif; ?>

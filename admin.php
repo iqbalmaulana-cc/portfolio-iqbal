@@ -34,7 +34,7 @@ $jenisPesan = '';
 $editData = null;
 if (isset($_GET['ubah'])) {
 	$idUbah = (int) $_GET['ubah'];
-	$stmt = $mysqli->prepare('SELECT id, nama_file, kategori, jenis FROM galeri WHERE id = ?');
+	$stmt = $mysqli->prepare('SELECT id, nama_file, kategori, jenis, sumber_edit FROM galeri WHERE id = ?');
 	$stmt->bind_param('i', $idUbah);
 	$stmt->execute();
 	$result = $stmt->get_result();
@@ -47,17 +47,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 	$namaFile = trim($_POST['nama_file'] ?? '');
 	$kategori = trim($_POST['kategori'] ?? '');
 	$jenis = trim($_POST['jenis'] ?? '');
+	$sumberEdit = trim($_POST['sumber_edit'] ?? '');
 
-	if ($namaFile === '' || $kategori === '' || $jenis === '') {
+	if ($namaFile === '' || $kategori === '' || $jenis === '' || $sumberEdit === '') {
 		$pesan = 'Semua kolom wajib diisi.';
+		$jenisPesan = 'error';
+	} elseif (!in_array($sumberEdit, ['manual', 'ai'], true)) {
+		$pesan = 'Pilih sumber edit Manual atau AI.';
 		$jenisPesan = 'error';
 	} elseif (!in_array($namaFile, $daftarGambar, true)) {
 		$pesan = 'Pilih gambar yang tersedia di folder galeri.';
 		$jenisPesan = 'error';
 	} elseif (isset($_POST['id']) && (int) $_POST['id'] > 0) {
 		$id = (int) $_POST['id'];
-		$stmt = $mysqli->prepare('UPDATE galeri SET nama_file = ?, kategori = ?, jenis = ? WHERE id = ?');
-		$stmt->bind_param('sssi', $namaFile, $kategori, $jenis, $id);
+		$stmt = $mysqli->prepare('UPDATE galeri SET nama_file = ?, kategori = ?, jenis = ?, sumber_edit = ? WHERE id = ?');
+		$stmt->bind_param('ssssi', $namaFile, $kategori, $jenis, $sumberEdit, $id);
 
 		if ($stmt->execute()) {
 			$pesan = 'Data berhasil diperbarui.';
@@ -70,8 +74,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		header('Location: admin.php?pesan=' . urlencode($pesan) . '&jenis=' . urlencode($jenisPesan));
 		exit;
 	} else {
-		$stmt = $mysqli->prepare('INSERT INTO galeri (nama_file, kategori, jenis) VALUES (?, ?, ?)');
-		$stmt->bind_param('sss', $namaFile, $kategori, $jenis);
+		$stmt = $mysqli->prepare('INSERT INTO galeri (nama_file, kategori, jenis, sumber_edit) VALUES (?, ?, ?, ?)');
+		$stmt->bind_param('ssss', $namaFile, $kategori, $jenis, $sumberEdit);
 
 		if ($stmt->execute()) {
 			$pesan = 'Data berhasil ditambahkan.';
@@ -102,7 +106,7 @@ if (isset($_GET['pesan'])) {
 	$jenisPesan = $_GET['jenis'] ?? '';
 }
 
-$dataGaleri = $mysqli->query('SELECT id, nama_file, kategori, jenis FROM galeri ORDER BY id DESC');
+$dataGaleri = $mysqli->query('SELECT id, nama_file, kategori, jenis, sumber_edit FROM galeri ORDER BY id DESC');
 ?>
 
 <main class="admin-container">
@@ -148,6 +152,15 @@ $dataGaleri = $mysqli->query('SELECT id, nama_file, kategori, jenis FROM galeri 
 					value="<?php echo htmlspecialchars($editData['jenis'] ?? ''); ?>">
 			</label>
 
+			<label>
+				Sumber Edit
+				<select name="sumber_edit" required>
+					<option value="">Pilih sumber edit</option>
+					<option value="manual" <?php echo isset($editData['sumber_edit']) && $editData['sumber_edit'] === 'manual' ? 'selected' : ''; ?>>Manual</option>
+					<option value="ai" <?php echo isset($editData['sumber_edit']) && $editData['sumber_edit'] === 'ai' ? 'selected' : ''; ?>>AI</option>
+				</select>
+			</label>
+
 			<div class="admin-actions">
 				<button class="admin-btn primary" type="submit">
 					<?php echo $editData ? 'Simpan Perubahan' : 'Tambah Data'; ?>
@@ -169,6 +182,7 @@ $dataGaleri = $mysqli->query('SELECT id, nama_file, kategori, jenis FROM galeri 
 						<th>Nama File</th>
 						<th>Kategori</th>
 						<th>Jenis</th>
+						<th>Sumber Edit</th>
 						<th>Aksi</th>
 					</tr>
 				</thead>
@@ -180,6 +194,12 @@ $dataGaleri = $mysqli->query('SELECT id, nama_file, kategori, jenis FROM galeri 
 							<td><?php echo htmlspecialchars($data['nama_file']); ?></td>
 							<td><?php echo htmlspecialchars($data['kategori']); ?></td>
 							<td><?php echo htmlspecialchars($data['jenis']); ?></td>
+							<td><?php
+								$sumberEditLabel = $data['sumber_edit'] === 'manual'
+									? 'Manual'
+									: ($data['sumber_edit'] === 'ai' ? 'AI' : 'Belum diklasifikasi');
+								echo htmlspecialchars($sumberEditLabel, ENT_QUOTES, 'UTF-8');
+							?></td>
 							<td class="admin-row-actions">
 								<a href="admin.php?ubah=<?php echo (int) $data['id']; ?>">Ubah</a>
 								<a class="delete" href="admin.php?hapus=<?php echo (int) $data['id']; ?>"
@@ -189,7 +209,7 @@ $dataGaleri = $mysqli->query('SELECT id, nama_file, kategori, jenis FROM galeri 
 					<?php endwhile; ?>
 				<?php else: ?>
 					<tr>
-						<td colspan="5">Belum ada data galeri.</td>
+						<td colspan="6">Belum ada data galeri.</td>
 					</tr>
 				<?php endif; ?>
 				</tbody>

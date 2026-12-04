@@ -52,3 +52,35 @@ const sectionObserver = new IntersectionObserver(entries => {
 }, { rootMargin: '-45% 0px -50% 0px' });
 
 sections.forEach(section => sectionObserver.observe(section));
+
+/* ========== 5. FILTER GALERI: klasifikasi sumber edit ========== */
+const galleryFilterButtons = document.querySelectorAll('[data-gallery-filter]');
+const galleryCards = document.querySelectorAll('.gallery-card[data-sumber-edit]');
+const galleryFilterEmpty = document.querySelector('[data-gallery-filter-empty]');
+
+galleryFilterButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    const filter = button.dataset.galleryFilter;
+    let visibleCount = 0;
+
+    galleryCards.forEach(card => {
+      const matches = filter === 'all' || card.dataset.sumberEdit === filter;
+      card.hidden = !matches;
+
+      if (matches) {
+        visibleCount += 1;
+        card.classList.add('show');
+      }
+    });
+
+    galleryFilterButtons.forEach(filterButton => {
+      const isActive = filterButton === button;
+      filterButton.classList.toggle('active', isActive);
+      filterButton.setAttribute('aria-pressed', String(isActive));
+    });
+
+    if (galleryFilterEmpty) {
+      galleryFilterEmpty.hidden = visibleCount > 0;
+    }
+  });
+});

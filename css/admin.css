@@ -66,7 +66,8 @@
 	font-weight: 700;
 }
 
-.admin-form input {
+.admin-form input,
+.admin-form select {
 	width: 100%;
 	min-height: 48px;
 	padding: 0.75rem 0.9rem;
@@ -78,15 +79,21 @@
 	transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
+.admin-form select {
+	color-scheme: dark;
+}
+
 .admin-form input::placeholder {
 	color: rgba(241, 252, 238, 0.4);
 }
 
-.admin-form input:hover {
+.admin-form input:hover,
+.admin-form select:hover {
 	border-color: rgba(255, 167, 51, 0.5);
 }
 
-.admin-form input:focus {
+.admin-form input:focus,
+.admin-form select:focus {
 	outline: none;
 	background: rgba(0, 0, 0, 0.28);
 	border-color: var(--accent);
@@ -113,6 +120,12 @@
 	font-weight: 700;
 	cursor: pointer;
 	transition: transform 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.admin-btn:focus-visible,
+.admin-form select:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
 }
 
 .admin-btn:hover {
@@ -270,6 +283,7 @@
 @media (prefers-reduced-motion: reduce) {
 	.admin-back,
 	.admin-form input,
+	.admin-form select,
 	.admin-btn,
 	.admin-table tbody tr {
 		transition: none;
