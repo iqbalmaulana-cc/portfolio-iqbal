@@ -230,8 +230,17 @@
 			<img src="assets/images">
 		</Section>
 	</main>
-	<footer>
-	
+	<footer class="site-footer">
+		<div class="container footer-content">
+			<div class="footer-main">
+				<p class="footer-tagline">Designing Ideas, <span>Capturing Moments.</span></p>
+				<p class="footer-description">Graphic designer and photographer ready to help your brand stand out with character.</p>
+			</div>
+			<div class="footer-meta">
+				<p>&copy; 2026 Iqbal Maulana Alfiqi. All works on this site are protected by copyright.</p>
+				<p>Built with HTML, CSS, and JavaScript.</p>
+			</div>
+		</div>
 	</footer>
 	<script src="js/script.js"></script>
 </body>

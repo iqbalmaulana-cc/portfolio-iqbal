@@ -590,7 +590,64 @@ Kelas ini ditambahkan JS saat halaman digulir
 	display: none;
 }
 
+/* ========== FOOTER ========== */
+.site-footer {
+	background: #232023;
+	border-top: 1px solid rgba(243, 252, 240, 0.08);
+}
+
+.footer-content {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 3rem;
+	align-items: end;
+	padding-block: 3.5rem 2.5rem;
+}
+
+.footer-tagline {
+	max-width: 620px;
+	margin-bottom: 0.75rem;
+	font-family: var(--font-serif);
+	font-size: clamp(1.8rem, 4vw, 3rem);
+	line-height: 1.25;
+}
+
+.footer-tagline span {
+	color: var(--accent);
+}
+
+.footer-description {
+	max-width: 620px;
+	color: var(--text-muted);
+	font-size: 1rem;
+}
+
+.footer-meta {
+	max-width: 420px;
+	text-align: right;
+}
+
+.footer-meta p {
+	color: var(--text-muted);
+	font-size: 0.85rem;
+}
+
+.footer-meta p + p {
+	margin-top: 0.5rem;
+}
+
 @media (max-width: 800px) {
+	.footer-content {
+		grid-template-columns: 1fr;
+		gap: 2rem;
+		align-items: start;
+	}
+
+	.footer-meta {
+		max-width: none;
+		text-align: left;
+	}
+
 	.achievement-horizontal {
 		grid-template-columns: 1fr;
 	}
@@ -611,6 +668,19 @@ Kelas ini ditambahkan JS saat halaman digulir
 }
 
 @media (max-width: 520px) {
+	.footer-content {
+		padding-block: 2.5rem 2rem;
+	}
+
+	.footer-tagline {
+		font-size: 1.65rem;
+	}
+
+	.footer-description,
+	.footer-meta p {
+		font-size: 0.9rem;
+	}
+
 	.gallery-grid {
 		grid-template-columns: 1fr;
 	}
