@@ -50,7 +50,9 @@ a {
 ul { list-style: none; }
 
 img {
-	max-height: 100%; 
+	max-width: 100%;
+	max-height: 100%;
+	height: auto;
 	display: block;
 }
 
@@ -67,11 +69,11 @@ img {
 }
 
 /* pengaturan ukuran teks */
-h1 { font-size: 64px; }
-h2 { font-size: 40px; }
-h3 { font-size: 28px; }
-h4 { font-size: 22px; }
-p { font-size: 18px; }
+h1 { font-size: clamp(2.25rem, 5vw, 4rem); }
+h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); }
+h3 { font-size: clamp(1.35rem, 2.5vw, 1.75rem); }
+h4 { font-size: clamp(1.15rem, 2vw, 1.375rem); }
+p { font-size: clamp(1rem, 1.35vw, 1.125rem); }
 
 .container {
 	width: min(1350px, 90%); 
@@ -100,6 +102,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 
 .nav {
 	height: 100%;
+	position: relative;
 
 	/* perataan objek */
 	display: flex;
@@ -137,6 +140,11 @@ Kelas ini ditambahkan JS saat halaman digulir
 	background: none; 
 	border: 0; 
 	cursor: pointer;
+	padding: 0.5rem;
+}
+.nav-toggle:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
 }
 .nav-toggle span {
 	display: block; width: 24px; height: 2px; margin: 5px 0;
@@ -153,6 +161,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 
 .hero {
 	min-height: 100vh;
+	min-height: 100svh;
 	display: flex;
 	align-items: center;
 	text-align: center;
@@ -168,6 +177,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 .hero-content {
 	max-width: 700px;
 	padding-top: var(--header-h);
+	width: 100%;
 }
 
 /* Tombol pada hero*/
@@ -256,7 +266,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 }
 
 .block-title {
-	font-size: 1.8rem; 
+	font-size: clamp(1.5rem, 3vw, 1.8rem);
 	margin-bottom: 2rem;
 }
 
@@ -309,10 +319,12 @@ Kelas ini ditambahkan JS saat halaman digulir
 
 .soft-img {
 	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
 	gap: 40px;
 }
 
-.soft-img img { width: 64px; }
+.soft-img img { width: 64px; max-width: 100%; }
 
 .soft-img p {
 	margin: 15px 0 0 0;
@@ -392,10 +404,13 @@ Kelas ini ditambahkan JS saat halaman digulir
 
 .ai-img {
 	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
 	gap: 50px;
 }
 
-.ai-img img { height: 40px; }
+.ai-img img { width: auto; height: 40px; max-width: 100%; }
 
 /* ========== ANIMASI SAAT DIGULIR ========== */
 /* Kondisi awal: transparan & turun sedikit */
@@ -635,6 +650,71 @@ Kelas ini ditambahkan JS saat halaman digulir
 }
 
 @media (max-width: 800px) {
+	:root {
+		--header-h: 68px;
+	}
+
+	.nav-toggle {
+		display: block;
+	}
+
+	.nav-menu {
+		display: none;
+		position: absolute;
+		top: calc(100% + 0.5rem);
+		right: 0;
+		width: min(320px, 100%);
+		flex-direction: column;
+		gap: 0;
+		padding: 0.5rem 1rem;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: 12px;
+		box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+	}
+
+	.nav-menu.open {
+		display: flex;
+	}
+
+	.nav-menu li + li {
+		border-top: 1px solid var(--border);
+	}
+
+	.nav-link {
+		display: block;
+		padding: 0.85rem 0;
+	}
+
+	.nav-link::after {
+		bottom: 0.45rem;
+	}
+
+	.nav > div h3 {
+		font-size: 1.2rem;
+	}
+
+	.nav > div p {
+		font-size: 0.75rem;
+	}
+
+	.hero h1 {
+		font-size: clamp(2.25rem, 7vw, 3.5rem);
+	}
+
+	.soft-img,
+	.ai-img {
+		gap: 1.5rem;
+	}
+
+	.soft-img img {
+		width: 56px;
+	}
+
+	.ai-img img {
+		height: 36px;
+	}
+
 	.about-border {
 		grid-template-columns: 1fr;
 		gap: 1.5rem;
@@ -674,6 +754,10 @@ Kelas ini ditambahkan JS saat halaman digulir
 		aspect-ratio: 4 / 3;
 	}
 
+	.achievement-vertical .achievement-image {
+		max-height: 260px;
+	}
+
 	.achievement-text {
 		padding: 1.5rem;
 	}
@@ -685,8 +769,102 @@ Kelas ini ditambahkan JS saat halaman digulir
 }
 
 @media (max-width: 520px) {
+	.container {
+		width: min(100% - 2rem, 1350px);
+	}
+
+	.hero {
+		min-height: 90vh;
+		min-height: 90svh;
+	}
+
+	.hero h1 {
+		font-size: clamp(2rem, 10vw, 2.75rem);
+	}
+
+	.hero p {
+		font-size: 1rem;
+		margin-bottom: 1.75rem;
+	}
+
+	.hero-buttons {
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+
+	.btn {
+		padding: 0.7rem 1.2rem;
+	}
+
+	.about {
+		padding: 3rem 0;
+	}
+
+	.about-border {
+		padding-inline: 0;
+	}
+
+	.about-img {
+		width: min(280px, 100%);
+	}
+
+	.about-border p {
+		margin-top: 1rem;
+	}
+
+	.block,
+	.skills {
+		margin-top: 2.25rem;
+	}
+
+	.block-title {
+		margin-bottom: 1.5rem;
+	}
+
+	.exp-list {
+		padding: 1rem;
+	}
+
+	.exp-list li {
+		font-size: 0.95rem;
+	}
+
+	.soft-card {
+		padding: 1rem;
+	}
+
+	.soft-img {
+		gap: 1rem;
+	}
+
+	.soft-img img {
+		width: 48px;
+	}
+
+	.soft-img p {
+		font-size: 0.8rem;
+	}
+
+	.ai-img {
+		gap: 1.25rem;
+	}
+
+	.ai-img img {
+		height: 30px;
+	}
+
+	.achievement-section,
+	.gallery-section {
+		padding: 3rem 0;
+	}
+
 	.achievement-card {
 		padding: 12px;
+	}
+
+	.achievement-horizontal .achievement-image {
+		min-height: 0;
+		max-height: 220px;
 	}
 
 	.achievement-vertical .achievement-image {
@@ -708,6 +886,10 @@ Kelas ini ditambahkan JS saat halaman digulir
 	.footer-description,
 	.footer-meta p {
 		font-size: 0.9rem;
+	}
+
+	.gallery-card-content {
+		padding: 1rem;
 	}
 
 	.gallery-grid {

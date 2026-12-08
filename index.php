@@ -24,7 +24,7 @@
 			</div>
 			
 			<!-- Tombol hamburger / menu (hanya tampil di layar kecil) -->
-			<button class="nav-toggle" id="navToggle" aria-label="Buka menu">
+			<button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-controls="navMenu" aria-expanded="false">
 				<span></span><span></span><span></span>
 			</button>
 			
