@@ -238,7 +238,7 @@
 			</div>
 			<div class="footer-meta">
 				<p>&copy; 2026 Iqbal Maulana Alfiqi. All right's reserved.</p>
-				<p>Built with HTML, CSS, and JavaScript.</p>
+				<p>Built with PHP, MySQL, CSS, JavaScript.</p>
 			</div>
 		</div>
 	</footer>
