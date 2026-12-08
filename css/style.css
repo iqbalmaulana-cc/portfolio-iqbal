@@ -635,6 +635,16 @@ Kelas ini ditambahkan JS saat halaman digulir
 }
 
 @media (max-width: 800px) {
+	.about-border {
+		grid-template-columns: 1fr;
+		gap: 1.5rem;
+	}
+
+	.about-img {
+		width: min(360px, 100%);
+		margin-inline: auto;
+	}
+
 	.achievement-vertical {
 		grid-template-columns: 1fr;
 	}

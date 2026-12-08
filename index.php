@@ -67,7 +67,7 @@
 				<div class="row about-border reveal">
 					<div class="about-img">
 						<!-- Foto Profil -->
-						<img src="assets/images/photo-profile.webp" alt="Photo Profile">
+						<img src="assets/images/profile-picture.webp" alt="Photo Profile">
 					</div>
 					<div>
 						<!-- Paragraf Inti -->
@@ -87,11 +87,11 @@
 				<div class="block reveal">
 					<h3 class="block-title reveal">Pengalaman & Organisasi</h3>
 					<ul class="exp-list" data-stagger>
-						<li>- Desainer dan Pengelola Website Organisasi Majalah Santri</li>
-						<li>- Koordinator Divisi IT Perpustakaan Ibnu Abbas As Salafy</li>
-						<li>- Wakil Divisi Media Organisasi Santri Pondok Pesantren Ibnu Abbas </li>
-						<li>- Peserta Kelas Desain Grafis Menggunakan CorelDRAW</li>
-						<li>- Peserta Kelas Pemrograman Website</li>
+						<li>- Desainer dan Pengelola Website Organisasi Majalah Santri.</li>
+						<li>- Koordinator Divisi IT Perpustakaan Ibnu Abbas As Salafy.</li>
+						<li>- Wakil Divisi Media Organisasi Santri Pondok Pesantren Ibnu Abbas.</li>
+						<li>- Peserta Kelas Desain Grafis Menggunakan CorelDRAW.</li>
+						<li>- Peserta Kelas Pemrograman Website.</li>
 					</ul>
 				</div>
 				
@@ -237,7 +237,7 @@
 				<p class="footer-description">Graphic designer and photographer ready to help your brand stand out with character.</p>
 			</div>
 			<div class="footer-meta">
-				<p>&copy; 2026 Iqbal Maulana Alfiqi. All works on this site are protected by copyright.</p>
+				<p>&copy; 2026 Iqbal Maulana Alfiqi. All right's reserved.</p>
 				<p>Built with HTML, CSS, and JavaScript.</p>
 			</div>
 		</div>
