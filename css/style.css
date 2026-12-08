@@ -152,13 +152,6 @@ Kelas ini ditambahkan JS saat halaman digulir
 }
 
 /* =========== HERO =========== */
-.hero-background {
-	background-image: url('images/hero.webp');
-	background-size: cover;
-	background-position: center;
-	background-repeat: no-repeat;
-}
-
 .hero {
 	min-height: 100vh;
 	min-height: 100svh;
@@ -761,8 +754,8 @@ Kelas ini ditambahkan JS saat halaman digulir
 	}
 
 	.hero {
-		min-height: 90vh;
-		min-height: 90svh;
+		min-height: 100vh;
+		min-height: 100svh;
 	}
 
 	.hero h1 {
