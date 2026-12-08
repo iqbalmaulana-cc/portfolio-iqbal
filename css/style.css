@@ -6,7 +6,7 @@
 	--surface-2: #1b1e26;
 	--accent: #FFA733;
 	--accent-muted: #FFB452;
-	--text-muted: rgba(241, 252, 238, 0.7);
+	--text-muted: rgba(241, 252, 238, 0.8);
 	--text: #F3FCF0;
 	--border: #2A2A2A;
 	
@@ -37,7 +37,7 @@ body {
 }
 
 /* style properti */
-h1 {
+h1, h2, h3, h4, h5, h6 {
 	font-family: var(--font-serif); 
 	line-height: 1.2;
 }
@@ -274,7 +274,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 .block-title::after {
 	content: ""; /* ukuran underline */
 	display: block;
-	width: 100px; 
+	width: 60px; 
 	height: 3px;
 	background: var(--accent); /* warna dari underline */
 	margin-top: 0.5rem; 

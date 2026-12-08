@@ -71,8 +71,8 @@
 					</div>
 					<div>
 						<!-- Paragraf Inti -->
-						<h3><span class="accent">Salam Kenal,</span></h3>
-						<h2>Iqbal Maulana Alfiqi</h2>
+						<h3><i><span class="accent">Salam Kenal,</span></i></h3>
+						<h2><i>Iqbal Maulana Alfiqi_</i></h2>
 						<p>
 							Seorang pemuda yang memiliki ketertarikan dalam dunia teknologi dan industri kreatif, 
 							Juga seorang santri dari MA Ibnu Abbas As Salafy yang berlandaskan pemahaman Ahlussunnah. 
@@ -155,7 +155,7 @@
 							<img src="assets/images/poster-puldapii.webp" alt="Poster PULDAPII Muslim Edufest 2026">
 						</div>
 						<div class="achievement-text">
-							<h2>2nd Place — Digital Poster Design, PULDAPII Muslim Edufest 2026</h2>
+							<h2><span class="accent">2nd Place</span> — Digital Poster Design</h2>
 							<p>
 								Meraih Juara II dalam kategori Desain Poster Digital pada ajang PULDAPII 
 								Muslim Edufest 2026 yang diselenggarakan di ICE BSD City, Tangerang.
@@ -226,18 +226,22 @@
 
 		</section>
 		
-		<Section id="kontak">
+		<section id="kontak">
 			
-		</Section>
+		</section>
 	</main>
 	<footer class="site-footer">
 		<div class="container footer-content">
 			<div class="footer-main">
-				<p class="footer-tagline">Designing Ideas, <span>Capturing Moments.</span></p>
-				<p class="footer-description">Graphic designer and photographer ready to help your brand stand out with character.</p>
+				<p class="footer-tagline">
+					<span>Let's Create</span> Something Meaningful.
+				</p>
+				<p class="footer-description">
+					Have a project in mind? Let's connect and create something great together.
+				</p>
 			</div>
 			<div class="footer-meta">
-				<p>&copy; 2026 Iqbal Maulana Alfiqi. All right's reserved.</p>
+				<p>&copy; 2026 Iqbal Maulana Alfiqi. All rights reserved.</p>
 				<p>Built with PHP, MySQL, CSS, JavaScript.</p>
 			</div>
 		</div>
