@@ -437,12 +437,6 @@ Kelas ini ditambahkan JS saat halaman digulir
 	min-height: 360px;
 }
 
-.achievement-image {
-	overflow: hidden; 
-	aspect-ratio: 4 / 5; 
-	background: var(--surface-2);
-}
-
 .achievement-image img {
 	width: 100%;
 	height: 100%;
@@ -464,12 +458,16 @@ Kelas ini ditambahkan JS saat halaman digulir
 }
 
 .achievement-vertical {
+	display: grid;
 	grid-column: 1 / -1;
+	grid-template-columns: minmax(220px, 0.55fr) 1fr;
 	width: 100%;
+	align-items: stretch;
 }
 
 .achievement-vertical .achievement-image {
-	aspect-ratio: 16 / 10;
+	max-height: 300px;
+	aspect-ratio: 4 / 3;
 }
 
 .achievement-mindset {
@@ -637,6 +635,15 @@ Kelas ini ditambahkan JS saat halaman digulir
 }
 
 @media (max-width: 800px) {
+	.achievement-vertical {
+		grid-template-columns: 1fr;
+	}
+
+	.achievement-vertical .achievement-image {
+		max-height: 280px;
+		aspect-ratio: 4 / 3;
+	}
+
 	.footer-content {
 		grid-template-columns: 1fr;
 		gap: 2rem;
@@ -668,6 +675,18 @@ Kelas ini ditambahkan JS saat halaman digulir
 }
 
 @media (max-width: 520px) {
+	.achievement-card {
+		padding: 12px;
+	}
+
+	.achievement-vertical .achievement-image {
+		max-height: 220px;
+	}
+
+	.achievement-text {
+		padding: 1.25rem 0.75rem;
+	}
+
 	.footer-content {
 		padding-block: 2.5rem 2rem;
 	}

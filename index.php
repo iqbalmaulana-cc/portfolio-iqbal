@@ -164,7 +164,7 @@
 					</article>
 					
 					<!-- Perancang Logo Perpustakaan -->
-					<article class="achievement-card achievement-horizontal reveal">
+					<article class="achievement-card achievement-vertical reveal">
 						<div class="achievement-image">
 							<img src="assets/images/perpustakaan.webp" alt="Logo Perpustakaan Ibnu Abbas As Salafy">
 						</div>
@@ -227,7 +227,7 @@
 		</section>
 		
 		<Section id="kontak">
-			<img src="assets/images">
+			
 		</Section>
 	</main>
 	<footer class="site-footer">
