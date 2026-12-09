@@ -7,21 +7,21 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="css/style.css">
-	<link rel="stylesheet" href="css/admin.css">
+	<link rel="stylesheet" href="../css/style.css">
+	<link rel="stylesheet" href="../css/admin.css">
 </head>
 <body class="admin-body">
 <?php
-require_once 'koneksi.php';
+require_once __DIR__ . '/../koneksi.php';
 
 // Ambil daftar gambar yang tersedia di folder galeri
 $daftarGambar = [];
-$fileGambar = glob(__DIR__ . '/gallery/*.{jpg,jpeg,png,gif,webp}', GLOB_BRACE);
+$fileGambar = glob(__DIR__ . '/../gallery/photography/*.{jpg,jpeg,png,gif,webp}', GLOB_BRACE);
 
 if ($fileGambar !== false) {
 	foreach ($fileGambar as $file) {
 		if (is_file($file)) {
-			$daftarGambar[] = 'gallery/' . basename($file);
+			$daftarGambar[] = 'gallery/photography/' . basename($file);
 		}
 	}
 }
@@ -71,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 			$jenisPesan = 'error';
 		}
 		$stmt->close();
-		header('Location: admin.php?pesan=' . urlencode($pesan) . '&jenis=' . urlencode($jenisPesan));
+		header('Location: index.php?pesan=' . urlencode($pesan) . '&jenis=' . urlencode($jenisPesan));
 		exit;
 	} else {
 		$stmt = $mysqli->prepare('INSERT INTO galeri (nama_file, kategori, jenis, sumber_edit) VALUES (?, ?, ?, ?)');
@@ -85,7 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 			$jenisPesan = 'error';
 		}
 		$stmt->close();
-		header('Location: admin.php?pesan=' . urlencode($pesan) . '&jenis=' . urlencode($jenisPesan));
+		header('Location: index.php?pesan=' . urlencode($pesan) . '&jenis=' . urlencode($jenisPesan));
 		exit;
 	}
 }
@@ -97,7 +97,7 @@ if (isset($_GET['hapus'])) {
 	$stmt->bind_param('i', $idHapus);
 	$stmt->execute();
 	$stmt->close();
-	header('Location: admin.php?pesan=Data berhasil dihapus.&jenis=success');
+	header('Location: index.php?pesan=Data%20berhasil%20dihapus.&jenis=success');
 	exit;
 }
 
@@ -110,7 +110,7 @@ $dataGaleri = $mysqli->query('SELECT id, nama_file, kategori, jenis, sumber_edit
 ?>
 
 <main class="admin-container">
-	<a class="admin-back" href="index.php">&larr; Kembali ke Portfolio</a>
+	<a class="admin-back" href="../index.php">&larr; Kembali ke Portfolio</a>
 	<h1 class="admin-title">Admin Dashboard</h1>
 	<p class="admin-subtitle">Kelola data section galeri</p>
 
@@ -166,7 +166,7 @@ $dataGaleri = $mysqli->query('SELECT id, nama_file, kategori, jenis, sumber_edit
 					<?php echo $editData ? 'Simpan Perubahan' : 'Tambah Data'; ?>
 				</button>
 				<?php if ($editData): ?>
-					<a class="admin-btn secondary" href="admin.php">Batal</a>
+					<a class="admin-btn secondary" href="index.php">Batal</a>
 				<?php endif; ?>
 			</div>
 		</form>
@@ -201,8 +201,8 @@ $dataGaleri = $mysqli->query('SELECT id, nama_file, kategori, jenis, sumber_edit
 								echo htmlspecialchars($sumberEditLabel, ENT_QUOTES, 'UTF-8');
 							?></td>
 							<td class="admin-row-actions">
-								<a href="admin.php?ubah=<?php echo (int) $data['id']; ?>">Ubah</a>
-								<a class="delete" href="admin.php?hapus=<?php echo (int) $data['id']; ?>"
+								<a href="index.php?ubah=<?php echo (int) $data['id']; ?>">Ubah</a>
+								<a class="delete" href="index.php?hapus=<?php echo (int) $data['id']; ?>"
 									onclick="return confirm('Hapus data ini?');">Hapus</a>
 							</td>
 						</tr>
