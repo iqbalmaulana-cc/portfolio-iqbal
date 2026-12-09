@@ -17,10 +17,10 @@
 	<header class="header" id="header">
 		<div class="container nav">
 			<div>
-				<h3>
+				<h4>
 					<span class="accent">Portfolio</span>
-				</h3>
-				<p>Iqbal Maulana Alfiqi</p>
+				</h4>
+				<p class="header-name">Iqbal Maulana Alfiqi</p>
 			</div>
 			
 			<!-- Tombol hamburger / menu (hanya tampil di layar kecil) -->
@@ -104,23 +104,23 @@
 						<p class="sub-line">Creative Tools</p>
 						<div class="row soft-img">					
 							<div class="soft-border column">
-								<img src="assets/images/affinity.png">
+								<img src="assets/icons/affinity.png">
 								<p>Affinity <br>by Canva</p>
 							</div>
 							<div class="soft-border column">
-								<img src="assets/images/coreldraw.png">
+								<img src="assets/icons/coreldraw.png">
 								<p>CorelDRAW</p>
 							</div>
 							<div class="soft-border column">
-								<img src="assets/images/adobe-lightroom.png">
+								<img src="assets/icons/adobe-lightroom.png">
 								<p>Adobe Lightroom</p>
 							</div>
 							<div class="soft-border column">
-								<img src="assets/images/snapseed.png">
+								<img src="assets/icons/snapseed.png">
 								<p>Snapseed</p>
 							</div>
 							<div class="soft-border column">
-								<img src="assets/images/davinci-resolve.png">
+								<img src="assets/icons/davinci-resolve.png">
 								<p>DaVinci Resolve</p>
 							</div>
 						</div>
@@ -134,10 +134,10 @@
 					<div class="reveal">
 						<p class="sub-line">AI & Workflow</p>
 						<div class="row ai-img">
-							<img src="assets/images/chatgpt.png">
-							<img src="assets/images/claude.png">
-							<img src="assets/images/gemini.png">
-							<img src="assets/images/perplexity.png">
+							<img src="assets/icons/chatgpt.png">
+							<img src="assets/icons/claude.png">
+							<img src="assets/icons/gemini.png">
+							<img src="assets/icons/perplexity.png">
 						</div>
 					</div>
 				</div>
@@ -244,6 +244,15 @@
 				<p>&copy; 2026 Iqbal Maulana Alfiqi. All rights reserved.</p>
 				<p>Built with PHP, MySQL, CSS, JavaScript.</p>
 			</div>
+
+			<section class="footer-social">
+				<a href="https://www.instagram.com/iqbalmaulanaalfiqi/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+					<img src="assets/icons/instagram.svg" alt="Instagram Icon">
+				</a>
+				<a href="https://www.linkedin.com/in/iqbalmaulanaalfiqi/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+					<img src="assets/icons/linkedin.svg" alt="LinkedIn Icon">
+				</a>
+			</section>
 		</div>
 	</footer>
 	<script src="js/script.js"></script>
