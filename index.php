@@ -134,10 +134,10 @@
 					<div class="reveal">
 						<p class="sub-line">AI & Workflow</p>
 						<div class="row ai-img">
-							<img src="assets/icons/chatgpt.png">
-							<img src="assets/icons/claude.png">
-							<img src="assets/icons/gemini.png">
-							<img src="assets/icons/perplexity.png">
+							<img class="chatgpt-logo ai-logo-monochrome" src="assets/icons/chatgpt.svg">
+							<img src="assets/icons/claude.svg">
+							<img src="assets/icons/gemini.svg">
+							<img class="ai-logo-monochrome" src="assets/icons/perplexity.svg">
 						</div>
 					</div>
 				</div>

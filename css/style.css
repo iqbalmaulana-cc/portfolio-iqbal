@@ -412,6 +412,14 @@ Kelas ini ditambahkan JS saat halaman digulir
 
 .ai-img img { width: auto; height: 40px; max-width: 100%; }
 
+.ai-img img.chatgpt-logo {
+	height: 50px;
+}
+
+.ai-img img.ai-logo-monochrome {
+	filter: brightness(0) invert(1);
+}
+
 /* ========== PENCAPAIAN ========== */
 .achievement-section {
 	padding: 5rem 0;
@@ -737,6 +745,10 @@ Kelas ini ditambahkan JS saat halaman digulir
 		height: 36px;
 	}
 
+	.ai-img img.chatgpt-logo {
+		height: 45px;
+	}
+
 	.about-border {
 		grid-template-columns: 1fr;
 		gap: 1.5rem;
@@ -859,6 +871,10 @@ Kelas ini ditambahkan JS saat halaman digulir
 
 	.ai-img img {
 		height: 30px;
+	}
+
+	.ai-img img.chatgpt-logo {
+		height: 38px;
 	}
 
 	.achievement-section,
