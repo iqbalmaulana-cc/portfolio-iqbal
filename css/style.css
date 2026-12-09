@@ -427,10 +427,13 @@ Kelas ini ditambahkan JS saat halaman digulir
 
 .achievement-list {
 	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 2rem;
 }
 
 .achievement-card {
+	display: grid;
+	grid-template-columns: 1fr;
 	padding: 20px;
 	background: var(--surface);
 	border: 1px solid var(--border);
@@ -438,13 +441,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 	overflow: hidden;
 }
 
-.achievement-horizontal {
-	display: grid;
-	grid-template-columns: minmax(280px, 0.65fr) 1fr;
-	align-items: stretch;
-}
-
-.achievement-horizontal .achievement-image {
+.achievement-card .achievement-image {
 	display: flex;
 	align-items: center;
 }
@@ -469,20 +466,8 @@ Kelas ini ditambahkan JS saat halaman digulir
 	color: var(--text-muted);
 }
 
-.achievement-vertical {
-	display: grid;
-	grid-column: 1 / -1;
-	grid-template-columns: minmax(220px, 0.55fr) 1fr;
-	width: 100%;
-	align-items: stretch;
-}
-
-.achievement-vertical .achievement-image {
-	display: flex;
-	align-items: center;
-}
-
 .achievement-mindset {
+	grid-column: 1 / -1;
 	max-width: 820px;
 	margin: 1rem auto;
 	padding: 2.5rem 1rem;
@@ -598,6 +583,12 @@ Kelas ini ditambahkan JS saat halaman digulir
 .gallery-card[hidden],
 .gallery-empty[hidden] {
 	display: none;
+}
+
+@media (max-width: 1000px) {
+	.achievement-list {
+		grid-template-columns: 1fr;
+	}
 }
 
 /* ========== FOOTER ========== */
@@ -759,10 +750,6 @@ Kelas ini ditambahkan JS saat halaman digulir
 		margin-inline: auto;
 	}
 
-	.achievement-vertical {
-		grid-template-columns: 1fr;
-	}
-
 	.footer-content {
 		grid-template-columns: 1fr;
 		gap: 2rem;
@@ -772,10 +759,6 @@ Kelas ini ditambahkan JS saat halaman digulir
 	.footer-meta {
 		max-width: none;
 		text-align: left;
-	}
-
-	.achievement-horizontal {
-		grid-template-columns: 1fr;
 	}
 
 	.achievement-text {

@@ -150,7 +150,7 @@
 			<div class="container">
 				<div class="achievement-list">
 					<!-- Lomba PULDAPII Muslim Edufest 2026 -->
-					<article class="achievement-card achievement-horizontal reveal">
+					<article class="achievement-card reveal">
 						<div class="achievement-image">
 							<img src="assets/images/poster-puldapii.webp" alt="Poster PULDAPII Muslim Edufest 2026">
 						</div>
@@ -164,7 +164,7 @@
 					</article>
 					
 					<!-- Perancang Logo Perpustakaan -->
-					<article class="achievement-card achievement-vertical reveal">
+					<article class="achievement-card reveal">
 						<div class="achievement-image">
 							<img src="assets/images/perpustakaan.webp" alt="Logo Perpustakaan Ibnu Abbas As Salafy">
 						</div>
