@@ -20,7 +20,7 @@
 				<h4>
 					<span class="accent">Portfolio</span>
 				</h4>
-				<p class="header-name">Iqbal Maulana Alfiqi</p>
+				<p>Iqbal Maulana Alfiqi</p>
 			</div>
 			
 			<!-- Tombol hamburger / menu (hanya tampil di layar kecil) -->
@@ -193,7 +193,7 @@
 			<div class="container">
 				<h2 class="block-title reveal">Galeri</h2>
 				<?php
-				require_once 'koneksi.php';
+				require_once __DIR__ . '/includes/koneksi.php';
 				$galeri = $mysqli->query('SELECT id, nama_file, kategori, jenis, sumber_edit FROM galeri ORDER BY id DESC');
 				?>
 				<div class="gallery-filters reveal" role="group" aria-label="Filter galeri berdasarkan sumber edit">

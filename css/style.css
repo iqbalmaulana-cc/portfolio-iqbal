@@ -13,7 +13,7 @@
 	--font-serif: "Libre Baskerville", serif; /* Head */
 	--font-sans: "Inter", sans-serif; /* Paragraph dan Head */
 	
-	--header-h: 72px;
+	--header-h: 68px;
 }
 
 /* ======== RESET & DASAR ======== */
@@ -103,11 +103,6 @@ Kelas ini ditambahkan JS saat halaman digulir
   box-shadow: 0 1px 0 var(--border);
 }
 
-.header-name {
-	font-size: 16px;
-	font-weight: 300;
-}
-
 .nav {
 	height: 100%;
 	position: relative;
@@ -116,6 +111,10 @@ Kelas ini ditambahkan JS saat halaman digulir
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
+}
+
+.nav h4 {
+	margin-bottom: -3%;
 }
 
 .nav-menu {
@@ -389,7 +388,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 /* Setting bagian AI & workflow */
 .ai-bg {
 	padding: 1rem 0;
-	background: var(--surface);
+	background-color: var(--bg);
 	border-top: 1px solid var(--border); 
 	border-bottom: 1px solid var(--border);	
 }
@@ -399,7 +398,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 }
 
 .ai-bg:hover {
-	background: var(--surface-2);
+	background: var(--surface);
 	transition: transform 0.3s, background 0.3s;
 }
 
@@ -653,7 +652,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 
 @media (max-width: 800px) {
 	:root {
-		--header-h: 68px;
+		--header-h: 64px;
 	}
 
 	.nav-toggle {

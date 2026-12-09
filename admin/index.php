@@ -12,7 +12,7 @@
 </head>
 <body class="admin-body">
 <?php
-require_once __DIR__ . '/../koneksi.php';
+require_once __DIR__ . '/../includes/koneksi.php';
 
 // Ambil daftar gambar yang tersedia di folder galeri
 $daftarGambar = [];
