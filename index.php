@@ -223,12 +223,7 @@
 				</div>
 			</div>
 		</section>
-
-		</section>
 		
-		<section id="kontak">
-			
-		</section>
 	</main>
 	<footer class="site-footer">
 		<div class="container footer-content">
@@ -245,12 +240,12 @@
 				<p>Built with PHP, MySQL, CSS, JavaScript.</p>
 			</div>
 
-			<section class="footer-social">
-				<a href="https://www.instagram.com/iqbalmaulanaalfiqi/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+			<section class="footer-social" id="kontak">
+				<a href="https://www.instagram.com/iqbalimauls/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
 					<img src="assets/icons/instagram.svg" alt="Instagram Icon">
 				</a>
-				<a href="https://www.linkedin.com/in/iqbalmaulanaalfiqi/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-					<img src="assets/icons/linkedin.svg" alt="LinkedIn Icon">
+				<a href="mailto:imaulanaalfiqi@gmail.com" aria-label="Email: imaulanaalfiqi@gmail.com">
+					<img src="assets/icons/gmail.svg" alt="Gmail Icon">
 				</a>
 			</section>
 		</div>

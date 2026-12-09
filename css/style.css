@@ -638,6 +638,27 @@ Kelas ini ditambahkan JS saat halaman digulir
 	margin-top: 0.5rem;
 }
 
+.footer-social {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 1rem;
+}
+
+.footer-social a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+}
+
+.footer-social img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
 /* ========== ANIMASI SAAT DIGULIR ========== */
 /* Kondisi awal: transparan & turun sedikit */
 .reveal {
