@@ -1,4 +1,4 @@
-/* ========== 1. HEADER: berubah saat halaman digulir ========== */
+/* ========== 1. KEPALA HALAMAN: berubah saat halaman digulir ========== */
 const header = document.getElementById('header');
 
 window.addEventListener('scroll', () => {
@@ -33,19 +33,19 @@ document.querySelectorAll('[data-stagger]').forEach(parent => {
   });
 });
 
-// Observer: tambahkan kelas "show" ketika elemen masuk layar
+// Pengamat: tambahkan kelas "show" ketika elemen masuk layar
 const revealObserver = new IntersectionObserver((entries, observer) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('show');
-      observer.unobserve(entry.target);   // animasi cukup sekali
+      observer.unobserve(entry.target);   // Animasi berjalan sekali saja
     }
   });
 }, { threshold: 0.15 });
 
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-/* ========== 4. MENU AKTIF: menandai section yang sedang dilihat ========== */
+/* ========== 4. MENU AKTIF: menandai bagian yang sedang dilihat ========== */
 const sections = document.querySelectorAll('main section[id]');
 const navLinks = document.querySelectorAll('.nav-link');
 
@@ -61,7 +61,7 @@ const sectionObserver = new IntersectionObserver(entries => {
 
 sections.forEach(section => sectionObserver.observe(section));
 
-/* ========== 5. FILTER GALERI: klasifikasi sumber edit ========== */
+/* ========== 5. PENYARING GALERI: klasifikasi sumber edit ========== */
 const galleryFilterButtons = document.querySelectorAll('[data-gallery-filter]');
 const galleryCards = document.querySelectorAll('.gallery-card[data-sumber-edit]');
 const galleryFilterEmpty = document.querySelector('[data-gallery-filter-empty]');

@@ -3,14 +3,18 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="icon" type="image/x-icon" href="assets/favicon/favicon.ico">
+	<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+	<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+	<link rel="manifest" href="assets/favicon/site.webmanifest">
 	<title>Portfolio | Iqbal Maulana Alfiqi</title>
 	
-	<!-- link font -->
+	<!-- Tautan font -->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-
-	<!-- link style -->
+	<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+	<!-- Tautan gaya -->
 	<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -40,18 +44,18 @@
 	</header>
 	<main>
 	
-		<!-- ======== HERO ======== -->
+		<!-- ======== BERANDA ======== -->
 		
 		<section class="hero" id="beranda">
 			<div class="container hero-content">
 			
-				<!-- Teks Hero dan Paragraf Pembuka -->
+				<!-- Teks utama dan paragraf pembuka -->
 				<h1 class="reveal">
 					<i>Designing Ideas,<br><span class="accent">Capturing Moments</span></i>
 				</h1>
 				<p class="reveal">Merancang konten yang efektif untuk menjangkau audiens dan membangun kepercayaan terhadap brand.</p>
 				
-				<!-- Section Tambahan-->
+				<!-- Tombol tambahan di beranda -->
 				<div class="row hero-buttons reveal">
 					<a href="#tentang" class="btn btn-profile">Lihat Profil</a>
 					<a href="#galeri" class="btn btn-gallery">Koleksi Galeri</a>
@@ -95,7 +99,7 @@
 					</ul>
 				</div>
 				
-				<!-- ===== Software Kreatif yang dikuasai ===== -->
+				<!-- ===== Perangkat Lunak Kreatif yang Dikuasai ===== -->
 				<div class="skills reveal">
 					<p class="mini accent reveal">What I Use?</p>
 					<h3 class="block-title reveal">Software, Language, and AI Prompt</h3>	
@@ -128,16 +132,16 @@
 				</div>
 			</div>
 
-			<!-- ===== AI & Workflow ===== -->
+			<!-- ===== AI dan Alur Kerja ===== -->
 			<div class="ai-bg skills reveal">
 				<div class="container">
 					<div class="reveal">
 						<p class="sub-line">AI & Workflow</p>
 						<div class="row ai-img">
-							<img class="chatgpt-logo ai-logo-monochrome" src="assets/icons/chatgpt.svg">
-							<img src="assets/icons/claude.svg">
-							<img src="assets/icons/gemini.svg">
-							<img class="ai-logo-monochrome" src="assets/icons/perplexity.svg">
+							<span class="ai-logo ai-logo-chatgpt" role="img" aria-label="ChatGPT"></span>
+							<span class="ai-logo ai-logo-claude" role="img" aria-label="Claude"></span>
+							<span class="ai-logo ai-logo-gemini" role="img" aria-label="Gemini"></span>
+							<span class="ai-logo ai-logo-perplexity" role="img" aria-label="Perplexity"></span>
 						</div>
 					</div>
 				</div>
@@ -177,7 +181,7 @@
 						</div>
 					</article>
 
-					<!-- Mindset creative worker -->
+					<!-- Pola pikir pekerja kreatif -->
 					<blockquote class="achievement-mindset reveal">
 						<p>
 							Dalam pembuatan sebuah desain, visual yang menarik bukan sebagai patokan bahwa desain tersebut baik,

@@ -1,4 +1,4 @@
--- Database portfolio untuk section galeri
+-- Basis data portofolio untuk bagian galeri
 CREATE DATABASE IF NOT EXISTS db_maulana
 	CHARACTER SET utf8mb4
 	COLLATE utf8mb4_unicode_ci;

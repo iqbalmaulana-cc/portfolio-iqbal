@@ -1,17 +1,20 @@
 /* ======== VARIABEL WARNA ======== */
 :root {
-	--bg: #141115;
-	--secondary: #191919;
-	--surface: #14161c;
-	--surface-2: #1b1e26;
-	--accent: #FFA733;
-	--accent-muted: #FFB452;
-	--text-muted: rgba(241, 252, 238, 0.8);
-	--text: #F3FCF0;
-	--border: #2A2A2A;
+	--bg: #12140F;             /* Latar utama halaman */
+	--secondary: #12140F;      /* Teks gelap di atas tombol hijau */
+	--surface: #1C1F17;        /* Latar kartu */
+	--surface-2: #262A1F;      /* Kartu saat disorot */
+	--border: #31362A;         /* Garis tepi */
+	--border-glow: #D4F57A;    /* Garis tepi menyala */
+
+	--text: #F5F7EC;           /* Teks utama */
+	--text-muted: #B7BCA8;     /* Teks pendukung */
+	--accent: #C6F24E;         /* Tombol, tautan, garis judul */
+	--accent-muted: #D4F57A;   /* Tombol saat disorot */
+	--accent-dim: #94B43C;     /* Label kecil, ikon */
 	
-	--font-serif: "Libre Baskerville", serif; /* Head */
-	--font-sans: "Inter", sans-serif; /* Paragraph dan Head */
+	--font-serif: "Libre Baskerville", serif; /* Judul */
+	--font-sans: "Inter", sans-serif; /* Paragraf dan judul */
 	
 	--header-h: 68px;
 }
@@ -25,7 +28,7 @@
 
 html {
 	scroll-behavior: smooth;                 /* gulir halus saat klik link */
-	scroll-padding-top: var(--header-h);     /* agar judul tidak tertutup header */
+	scroll-padding-top: var(--header-h);     /* Agar judul tidak tertutup navigasi */
 }
 
 body {
@@ -36,7 +39,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* style properti */
+/* Gaya dasar */
 h1, h2, h3, h4, h5, h6 {
 	font-family: var(--font-serif); 
 	line-height: 1.2;
@@ -84,7 +87,7 @@ p {
 }
 .accent { color: var(--accent); }
 
-/* =========== HEADER =========== */
+/* =========== KEPALA HALAMAN =========== */
 .header {
 	position: fixed; top: 0; left: 0; 
 	width: 100%;
@@ -98,7 +101,7 @@ butuh javascript ini,
 Kelas ini ditambahkan JS saat halaman digulir 
 */
 .header.scrolled {
-  background: rgba(11, 12, 16, 0.85);
+  background: rgba(18, 20, 15, 0.85);
   backdrop-filter: blur(12px);
   box-shadow: 0 1px 0 var(--border);
 }
@@ -158,7 +161,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 	background: var(--text); transition: 0.3s;
 }
 
-/* =========== HERO =========== */
+/* =========== BERANDA =========== */
 .hero {
 	min-height: 100vh;
 	min-height: 100svh;
@@ -180,7 +183,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 	width: 100%;
 }
 
-/* Tombol pada hero*/
+/* Tombol di beranda */
 .hero-buttons {
 	display: flex;
 	gap: 1rem;
@@ -189,12 +192,12 @@ Kelas ini ditambahkan JS saat halaman digulir
 .btn {
   padding: 0.85rem 2rem; border-radius: 999px;
   font-weight: 500; font-size: 0.95rem;
-  transition: transform 0.3s, box-shadow 0.3s, background 0.3s, color 0.3s;
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s, color 0.3s, border-radius 0.3s;
 }
 
 .btn-profile {
 	padding: 7px 20px;
-	border-radius: 18px;
+	border-radius: 10px;
 	background-color: var(--accent);
 	color: var(--secondary);
 }
@@ -203,15 +206,18 @@ Kelas ini ditambahkan JS saat halaman digulir
 	padding: 7px 20px;
 	color: var(--text-muted);
 	border: 1px solid var(--text-muted);
-	border-radius: 18px;
+	border-radius: 10px;
 }
 
-/* hover, ketika curcor di atas button */
-.btn:hover { transform: translateY(-3px); }
+/* Radius tombol mengecil saat diarahkan */
+.btn:hover {
+	transform: translateY(-3px);
+	border-radius: 6px;
+}
 
 .btn-profile:hover {
 	background-color: var(--accent-muted);
-	box-shadow: 0 5px 15px rgba(255, 180, 82, 0.35);
+	box-shadow: 0 5px 15px rgba(212, 245, 122, 0.35);
 }
 
 .btn-gallery:hover {
@@ -219,7 +225,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 	border: 1px solid var(--accent);
 }
 
-/* =========== ABOUT =========== */
+/* =========== TENTANG =========== */
 .about { padding: 4rem 0; }
 
 .about-border {
@@ -234,7 +240,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 	margin-top: 2rem;
 }
 
-/* foto kamu di sini */
+/* Foto profil */
 .about-img {
 	border-radius: 16px; 
 	overflow: hidden; 
@@ -249,7 +255,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 	transition: transform 0.6s;
 }
 
-.about-img img:hover { transform: scale(1.05); }  /* zoom halus saat hover */
+.about-img img:hover { transform: scale(1.05); }  /* Perbesar foto secara halus saat disorot */
 
 /* Judul blok (Pengalaman, Keahlian) */
 .block, .skills { margin-top: 3rem; }
@@ -270,13 +276,13 @@ Kelas ini ditambahkan JS saat halaman digulir
 	margin-bottom: 2rem;
 }
 
-/* Garis aksen di bawah judul: hapus blok ini untuk menghilangkan underline */
+/* Garis aksen di bawah judul */
 .block-title::after {
-	content: ""; /* ukuran underline */
+	content: ""; /* Konten semu untuk membuat garis bawah */
 	display: block;
 	width: 60px; 
 	height: 3px;
-	background: var(--accent); /* warna dari underline */
+	background: var(--accent); /* Warna garis bawah */
 	margin-top: 0.5rem; 
 	border-radius: 2px;
 }
@@ -285,7 +291,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 .exp-list {
 	display: grid; 
 	gap: 0.5rem;
-	padding: 1rem 1.4rem; background: var(--surface); /* background card */
+	padding: 1rem 1.4rem; background: var(--surface); /* Latar kartu */
 	border: 1px solid var(--border); 
 	border-left: 5px solid var(--accent);
 	border-radius: 12px;
@@ -297,10 +303,10 @@ Kelas ini ditambahkan JS saat halaman digulir
 	background: var(--surface-2);
 }
 
-/* Setting bagian Software */
+/* Pengaturan perangkat lunak */
 .soft-card {
 	padding: 1rem 1.4rem; 
-	background: var(--surface); /* background card */
+	background: var(--surface); /* Latar kartu */
 	border: 1px solid var(--border); 
 	border-radius: 12px;
 	gap: 40px;
@@ -333,7 +339,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 }
 
 
-/* Setting bagian Code*/
+/* Pengaturan bagian kode */
 .lang-card {
 	padding: 20px;
 	border-radius: 12px;
@@ -383,9 +389,9 @@ Kelas ini ditambahkan JS saat halaman digulir
 	transition: transform 0.6s;
 }
 
-.terminal img:hover { transform: scale(1.05); }  /* zoom halus saat hover */
+.terminal img:hover { transform: scale(1.05); }  /* Perbesar gambar secara halus saat disorot */
 
-/* Setting bagian AI & workflow */
+/* Pengaturan AI dan alur kerja */
 .ai-bg {
 	padding: 1rem 0;
 	background-color: var(--bg);
@@ -410,14 +416,41 @@ Kelas ini ditambahkan JS saat halaman digulir
 	gap: 50px;
 }
 
-.ai-img img { width: auto; height: 40px; max-width: 100%; }
-
-.ai-img img.chatgpt-logo {
-	height: 50px;
+.ai-img .ai-logo {
+	display: block;
+	height: 40px;
+	max-width: 100%;
+	background-color: var(--text);
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	-webkit-mask-size: contain;
+	mask-repeat: no-repeat;
+	mask-position: center;
+	mask-size: contain;
 }
 
-.ai-img img.ai-logo-monochrome {
-	filter: brightness(0) invert(1);
+.ai-logo-chatgpt {
+	aspect-ratio: 9094 / 2168;
+	-webkit-mask-image: url("../assets/icons/chatgpt.svg");
+	mask-image: url("../assets/icons/chatgpt.svg");
+}
+
+.ai-logo-claude {
+	aspect-ratio: 184 / 40;
+	-webkit-mask-image: url("../assets/icons/claude.svg");
+	mask-image: url("../assets/icons/claude.svg");
+}
+
+.ai-logo-gemini {
+	aspect-ratio: 288 / 65;
+	-webkit-mask-image: url("../assets/icons/gemini.svg");
+	mask-image: url("../assets/icons/gemini.svg");
+}
+
+.ai-logo-perplexity {
+	aspect-ratio: 149.82 / 36;
+	-webkit-mask-image: url("../assets/icons/perplexity.svg");
+	mask-image: url("../assets/icons/perplexity.svg");
 }
 
 /* ========== PENCAPAIAN ========== */
@@ -591,10 +624,10 @@ Kelas ini ditambahkan JS saat halaman digulir
 	}
 }
 
-/* ========== FOOTER ========== */
+/* ========== KAKI HALAMAN ========== */
 .site-footer {
-	background: #232023;
-	border-top: 1px solid rgba(243, 252, 240, 0.08);
+	background: var(--surface);
+	border-top: 1px solid rgba(245, 247, 236, 0.08);
 }
 
 .footer-content {
@@ -732,12 +765,8 @@ Kelas ini ditambahkan JS saat halaman digulir
 		width: 56px;
 	}
 
-	.ai-img img {
+	.ai-img .ai-logo {
 		height: 36px;
-	}
-
-	.ai-img img.chatgpt-logo {
-		height: 45px;
 	}
 
 	.about-border {
@@ -852,12 +881,8 @@ Kelas ini ditambahkan JS saat halaman digulir
 		gap: 1.25rem;
 	}
 
-	.ai-img img {
+	.ai-img .ai-logo {
 		height: 30px;
-	}
-
-	.ai-img img.chatgpt-logo {
-		height: 38px;
 	}
 
 	.achievement-section,
