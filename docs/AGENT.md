@@ -5,7 +5,7 @@
 4. Desain harus responsif (bisa dibuka di HP) memakai Flexbox/CSS Grid.
 5. Gunakan file koneksi terpisah bernama koneksi.php untuk database.
 6. Cara penulisan kode harus sesuai dengan gaya penulisan saat ini.
-7. Pembuat adalah programmer web pemula: jelaskan dengan bahasa sederhana dan hindari teknik yang terlalu rumit.
+7. Perhatikan juga media yang mengakses website melalui desktop dan mobile
 
 Aturan: jangan mengubah, menambah, atau mengarang isi teks di luar perintah. Kalau ada bagian yang kurang (misalnya link Instagram atau nomor WhatsApp), beri placeholder jelas seperti `#LINK-INSTAGRAM` dan beri tahu Iqbal.
 
