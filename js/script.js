@@ -61,7 +61,58 @@ const sectionObserver = new IntersectionObserver(entries => {
 
 sections.forEach(section => sectionObserver.observe(section));
 
-/* ========== 5. PENYARING GALERI: klasifikasi sumber edit ========== */
+/* ========== 5. RINCIAN PENCAPAIAN ========== */
+const achievementDetailsButtons = document.querySelectorAll('.achievement-details');
+
+function updateAchievementDetails() {
+  achievementDetailsButtons.forEach(button => {
+    const paragraph = document.getElementById(button.getAttribute('aria-controls'));
+
+    if (!paragraph) {
+      return;
+    }
+
+    const wasExpanded = button.getAttribute('aria-expanded') === 'true';
+    paragraph.classList.remove('is-collapsed');
+    const fullHeight = paragraph.getBoundingClientRect().height;
+    paragraph.classList.add('is-collapsed');
+    const collapsedHeight = paragraph.getBoundingClientRect().height;
+    const hasMoreText = fullHeight > collapsedHeight + 1;
+
+    button.hidden = !hasMoreText;
+    if (wasExpanded && hasMoreText) {
+      paragraph.classList.remove('is-collapsed');
+      button.textContent = 'Less';
+      return;
+    }
+
+    button.setAttribute('aria-expanded', 'false');
+    button.textContent = 'Details';
+  });
+}
+
+achievementDetailsButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    const isExpanding = button.getAttribute('aria-expanded') !== 'true';
+
+    achievementDetailsButtons.forEach(otherButton => {
+      const paragraph = document.getElementById(otherButton.getAttribute('aria-controls'));
+      const shouldExpand = otherButton === button && isExpanding;
+
+      otherButton.setAttribute('aria-expanded', String(shouldExpand));
+      otherButton.textContent = shouldExpand ? 'Less' : 'Details';
+      paragraph.classList.toggle('is-collapsed', !shouldExpand);
+    });
+  });
+});
+
+updateAchievementDetails();
+window.addEventListener('resize', updateAchievementDetails);
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(updateAchievementDetails);
+}
+
+/* ========== 6. PENYARING GALERI: klasifikasi sumber edit ========== */
 const galleryFilterButtons = document.querySelectorAll('[data-gallery-filter]');
 const galleryCards = document.querySelectorAll('.gallery-card[data-sumber-edit]');
 const galleryFilterEmpty = document.querySelector('[data-gallery-filter-empty]');
@@ -92,3 +143,42 @@ galleryFilterButtons.forEach(button => {
     }
   });
 });
+
+/* ========== 7. PRATINJAU GAMBAR PENCAPAIAN & GALERI ========== */
+const imagePreviewDialog = document.getElementById('imagePreviewDialog');
+const imagePreviewContent = document.getElementById('imagePreviewContent');
+const imagePreviewClose = document.querySelector('.image-preview-close');
+const previewableImages = document.querySelectorAll('.achievement-image img, .gallery-image img');
+
+if (imagePreviewDialog && imagePreviewContent && imagePreviewClose && typeof imagePreviewDialog.showModal === 'function') {
+  const openImagePreview = image => {
+    imagePreviewContent.src = image.src;
+    imagePreviewContent.alt = image.alt;
+    imagePreviewDialog.showModal();
+  };
+
+  previewableImages.forEach(image => {
+    image.setAttribute('role', 'button');
+    image.setAttribute('tabindex', '0');
+    image.setAttribute('aria-haspopup', 'dialog');
+    image.setAttribute('aria-label', `Buka ${image.alt || 'gambar'} dalam pratinjau`);
+    image.addEventListener('click', () => openImagePreview(image));
+    image.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openImagePreview(image);
+      }
+    });
+  });
+
+  imagePreviewClose.addEventListener('click', () => imagePreviewDialog.close());
+  imagePreviewDialog.addEventListener('click', event => {
+    if (event.target === imagePreviewDialog) {
+      imagePreviewDialog.close();
+    }
+  });
+  imagePreviewDialog.addEventListener('close', () => {
+    imagePreviewContent.removeAttribute('src');
+    imagePreviewContent.alt = '';
+  });
+}

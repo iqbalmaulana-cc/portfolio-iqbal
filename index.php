@@ -13,7 +13,8 @@
 	<!-- Tautan font -->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
 	<!-- Tautan gaya -->
 	<link rel="stylesheet" href="css/style.css">
 </head>
@@ -160,10 +161,11 @@
 						</div>
 						<div class="achievement-text">
 							<h2><span class="accent">2nd Place</span> — Digital Poster Design</h2>
-							<p>
+							<p class="achievement-description" id="achievement-description-puldapii">
 								Meraih Juara II dalam kategori Desain Poster Digital pada ajang PULDAPII 
 								Muslim Edufest 2026 yang diselenggarakan di ICE BSD City, Tangerang.
 							</p>
+							<button class="achievement-details" type="button" aria-controls="achievement-description-puldapii" aria-expanded="false" hidden>Details</button>
 						</div>
 					</article>
 					
@@ -174,10 +176,11 @@
 						</div>
 						<div class="achievement-text">
 							<h2>Logo Designer</h2>
-							<p>
+							<p class="achievement-description" id="achievement-description-library">
 								Merancang logo resmi milik Perpustakaan Ibnu Abbas As Salafy pada usia 17 tahun. 
 								Karya tersebut terpilih untuk merepresentasikan identitas visual perpustakaan.
 							</p>
+							<button class="achievement-details" type="button" aria-controls="achievement-description-library" aria-expanded="false" hidden>Details</button>
 						</div>
 					</article>
 
@@ -254,6 +257,10 @@
 			</section>
 		</div>
 	</footer>
+	<dialog class="image-preview-dialog" id="imagePreviewDialog" aria-label="Pratinjau gambar">
+		<button class="image-preview-close" type="button" aria-label="Tutup pratinjau">Tutup</button>
+		<img class="image-preview-content" id="imagePreviewContent" alt="">
+	</dialog>
 	<script src="js/script.js"></script>
 </body>
 </html>

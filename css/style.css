@@ -13,7 +13,7 @@
 	--accent-muted: #D4F57A;   /* Tombol saat disorot */
 	--accent-dim: #94B43C;     /* Label kecil, ikon */
 	
-	--font-serif: "Libre Baskerville", serif; /* Judul */
+	--font-head: "Libertinus Sans", sans-serif; /* Judul */
 	--font-sans: "Inter", sans-serif; /* Paragraf dan judul */
 	
 	--header-h: 68px;
@@ -41,7 +41,7 @@ body {
 
 /* Gaya dasar */
 h1, h2, h3, h4, h5, h6 {
-	font-family: var(--font-serif); 
+	font-family: var(--font-head);
 	line-height: 1.2;
 }
 
@@ -481,8 +481,21 @@ Kelas ini ditambahkan JS saat halaman digulir
 
 .achievement-image img {
 	width: 100%;
-	height: auto;
+	height: 300px;
+	max-height: 300px;
+	object-fit: cover;
 	border-radius: 10px;
+}
+
+.achievement-image img,
+.gallery-image img {
+	cursor: zoom-in;
+}
+
+.achievement-image img:focus-visible,
+.gallery-image img:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
 }
 
 .achievement-text {
@@ -497,6 +510,40 @@ Kelas ini ditambahkan JS saat halaman digulir
 
 .achievement-text p {
 	color: var(--text-muted);
+}
+
+.achievement-description.is-collapsed {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	line-clamp: 2;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+}
+
+.achievement-details {
+	margin-top: 0.75rem;
+	padding: 0.5rem 0.85rem;
+	border: 1px solid var(--accent);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--accent);
+	font: inherit;
+	cursor: pointer;
+}
+
+.achievement-details:hover,
+.achievement-details:focus-visible {
+	background: var(--accent);
+	color: var(--secondary);
+}
+
+.achievement-details:focus-visible {
+	outline: 2px solid var(--accent-muted);
+	outline-offset: 3px;
+}
+
+.achievement-details[hidden] {
+	display: none;
 }
 
 .achievement-mindset {
@@ -618,6 +665,60 @@ Kelas ini ditambahkan JS saat halaman digulir
 	display: none;
 }
 
+.image-preview-dialog {
+	position: fixed;
+	inset: 0;
+	width: fit-content;
+	max-width: calc(100vw - 1rem);
+	max-height: calc(100vh - 1rem);
+	max-height: calc(100dvh - 1rem);
+	margin: auto;
+	padding: 1rem;
+	overflow: auto;
+	border: 1px solid var(--border);
+	border-radius: 14px;
+	background: var(--surface);
+	color: var(--text);
+}
+
+.image-preview-dialog::backdrop {
+	background: rgba(0, 0, 0, 0.82);
+	backdrop-filter: blur(4px);
+}
+
+.image-preview-content {
+	width: auto;
+	height: auto;
+	max-width: calc(100vw - 3rem);
+	max-height: calc(100vh - 6rem);
+	max-height: calc(100dvh - 6rem);
+	object-fit: contain;
+	border-radius: 8px;
+}
+
+.image-preview-close {
+	display: block;
+	width: fit-content;
+	margin: 0 0 4px auto;
+	padding: 0.45rem 0.8rem;
+	border: 1px solid transparent;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--text);
+	font: inherit;
+	cursor: pointer;
+}
+
+.image-preview-close:hover {
+	border-color: var(--accent);
+}
+
+.image-preview-close:focus-visible {
+	border-color: var(--accent);
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+}
+
 @media (max-width: 1000px) {
 	.achievement-list {
 		grid-template-columns: 1fr;
@@ -641,7 +742,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 .footer-tagline {
 	max-width: 620px;
 	margin-bottom: 0.75rem;
-	font-family: var(--font-serif);
+	font-family: var(--font-head);
 	font-size: clamp(1.8rem, 4vw, 3rem);
 	line-height: 1.25;
 }
@@ -892,6 +993,10 @@ Kelas ini ditambahkan JS saat halaman digulir
 
 	.achievement-card {
 		padding: 12px;
+	}
+
+	.achievement-image img {
+		height: min(300px, 56vw);
 	}
 
 	.achievement-text {
