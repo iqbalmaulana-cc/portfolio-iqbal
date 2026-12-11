@@ -19,6 +19,43 @@
 <?php
 require_once __DIR__ . '/../includes/koneksi.php';
 
+function hapusFileGaleri($filePath)
+{
+	if (!is_string($filePath) || !preg_match('~^gallery/(?:design|photography|desain)/[^/\\\\]+$~D', $filePath)) {
+		error_log('Path file galeri tidak valid saat penghapusan.');
+		return false;
+	}
+
+	$lokasiDirektoriGaleri = __DIR__ . '/../gallery';
+	if (!is_dir($lokasiDirektoriGaleri)) {
+		return true;
+	}
+
+	$direktoriAkar = realpath($lokasiDirektoriGaleri);
+	if ($direktoriAkar === false) {
+		error_log('Direktori galeri tidak ditemukan saat menghapus file.');
+		return false;
+	}
+
+	$pathFile = $direktoriAkar . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, substr($filePath, strlen('gallery/')));
+	if (!file_exists($pathFile) && !is_link($pathFile)) {
+		return true;
+	}
+
+	$pathFileNyata = realpath($pathFile);
+	if ($pathFileNyata === false || strpos($pathFileNyata, $direktoriAkar . DIRECTORY_SEPARATOR) !== 0 || !is_file($pathFileNyata)) {
+		error_log('File galeri berada di luar direktori yang diizinkan atau bukan file biasa.');
+		return false;
+	}
+
+	if (!unlink($pathFileNyata)) {
+		error_log('Penghapusan file galeri gagal: ' . $pathFileNyata);
+		return false;
+	}
+
+	return true;
+}
+
 // Pesan hasil operasi CRUD
 $pesan = '';
 $jenisPesan = '';
@@ -27,8 +64,18 @@ $jenisPesan = '';
 $editData = null;
 if (isset($_GET['ubah'])) {
 	$idUbah = (int) $_GET['ubah'];
-	$stmt = $mysqli->prepare('SELECT id, nama_file, kategori, jenis, sumber_edit FROM galeri WHERE id = ?');
+	$stmt = $mysqli->prepare('SELECT id, file_path, kategori, orientasi, sumber_edit FROM gallery WHERE id = ?');
 	$stmt->bind_param('i', $idUbah);
+	$stmt->execute();
+	$result = $stmt->get_result();
+	$editData = $result->fetch_assoc();
+	$stmt->close();
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $editData === null && isset($_POST['id']) && is_scalar($_POST['id']) && (int) $_POST['id'] > 0) {
+	$idForm = (int) $_POST['id'];
+	$stmt = $mysqli->prepare('SELECT id, file_path, kategori, orientasi, sumber_edit FROM gallery WHERE id = ?');
+	$stmt->bind_param('i', $idForm);
 	$stmt->execute();
 	$result = $stmt->get_result();
 	$editData = $result->fetch_assoc();
@@ -37,24 +84,17 @@ if (isset($_GET['ubah'])) {
 
 // Tambah atau ubah data
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-	$kategori = trim($_POST['kategori'] ?? '');
-	$jenis = trim($_POST['jenis'] ?? '');
-	$sumberEdit = trim($_POST['sumber_edit'] ?? '');
-	$folderGaleri = isset($_POST['folder_galeri']) && is_string($_POST['folder_galeri'])
-		? trim($_POST['folder_galeri'])
-		: '';
+	$kategori = isset($_POST['kategori']) && is_string($_POST['kategori']) ? trim($_POST['kategori']) : '';
+	$orientasi = isset($_POST['orientasi']) && is_string($_POST['orientasi']) ? trim($_POST['orientasi']) : '';
+	$sumberEdit = isset($_POST['sumber_edit']) && is_string($_POST['sumber_edit']) ? trim($_POST['sumber_edit']) : '';
 	$id = isset($_POST['id']) && is_scalar($_POST['id']) ? (int) $_POST['id'] : 0;
 	$namaFile = '';
 	$fileTersimpan = '';
 
-	if ($kategori === '' || $jenis === '' || $sumberEdit === '') {
-		$pesan = 'Semua kolom wajib diisi.';
-		$jenisPesan = 'error';
-	} elseif (!in_array($sumberEdit, ['manual', 'ai'], true)) {
-		$pesan = 'Pilih sumber edit Manual atau AI.';
-		$jenisPesan = 'error';
-	} elseif (!in_array($folderGaleri, ['photography', 'desain'], true)) {
-		$pesan = 'Pilih folder tujuan galeri yang valid.';
+	if (!in_array($kategori, ['design', 'photography'], true)
+		|| !in_array($orientasi, ['portrait', 'landscape'], true)
+		|| !in_array($sumberEdit, ['original', 'ai'], true)) {
+		$pesan = 'Pilih kategori, orientasi, dan sumber edit yang valid.';
 		$jenisPesan = 'error';
 	} else {
 		$gambarLama = null;
@@ -63,13 +103,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 			$stmt = null;
 			$gagalMemeriksaGambar = false;
 			try {
-				$stmt = $mysqli->prepare('SELECT nama_file FROM galeri WHERE id = ?');
+				$stmt = $mysqli->prepare('SELECT file_path FROM gallery WHERE id = ?');
 				if ($stmt) {
 					$stmt->bind_param('i', $id);
 					if ($stmt->execute()) {
 						$result = $stmt->get_result();
 						$dataLama = $result->fetch_assoc();
-						$gambarLama = $dataLama['nama_file'] ?? null;
+						$gambarLama = $dataLama['file_path'] ?? null;
 					} else {
 						$gagalMemeriksaGambar = true;
 						error_log('Pemeriksaan gambar galeri gagal: ' . $stmt->error);
@@ -95,7 +135,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 			}
 		}
 
-		$unggahan = $_FILES['nama_file'] ?? null;
+		$unggahan = $_FILES['unggah_file'] ?? null;
 		$errorUnggah = is_array($unggahan) && isset($unggahan['error']) && is_int($unggahan['error'])
 			? $unggahan['error']
 			: -1;
@@ -155,7 +195,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 						$namaAman = 'gambar';
 					}
 
-					$direktoriGaleri = __DIR__ . '/../gallery/' . $folderGaleri;
+					$direktoriGaleri = __DIR__ . '/../gallery/' . $kategori;
 					if (!is_dir($direktoriGaleri) && !mkdir($direktoriGaleri, 0755, true) && !is_dir($direktoriGaleri)) {
 						$pesan = 'Folder tujuan gambar tidak dapat dibuat.';
 						$jenisPesan = 'error';
@@ -171,7 +211,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 							$jenisPesan = 'error';
 						} else {
 							$fileTersimpan = $tujuanFile;
-							$namaFile = 'gallery/' . $folderGaleri . '/' . $namaFileAman;
+							$namaFile = 'gallery/' . $kategori . '/' . $namaFileAman;
 						}
 					}
 				}
@@ -183,14 +223,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 			$berhasilSimpan = false;
 			try {
 				if ($id > 0) {
-					$stmt = $mysqli->prepare('UPDATE galeri SET nama_file = ?, kategori = ?, jenis = ?, sumber_edit = ? WHERE id = ?');
+					$stmt = $mysqli->prepare('UPDATE gallery SET file_path = ?, kategori = ?, orientasi = ?, sumber_edit = ? WHERE id = ?');
 					if ($stmt) {
-						$stmt->bind_param('ssssi', $namaFile, $kategori, $jenis, $sumberEdit, $id);
+						$stmt->bind_param('ssssi', $namaFile, $kategori, $orientasi, $sumberEdit, $id);
 					}
 				} else {
-					$stmt = $mysqli->prepare('INSERT INTO galeri (nama_file, kategori, jenis, sumber_edit) VALUES (?, ?, ?, ?)');
+					$stmt = $mysqli->prepare('INSERT INTO gallery (file_path, kategori, orientasi, sumber_edit) VALUES (?, ?, ?, ?)');
 					if ($stmt) {
-						$stmt->bind_param('ssss', $namaFile, $kategori, $jenis, $sumberEdit);
+						$stmt->bind_param('ssss', $namaFile, $kategori, $orientasi, $sumberEdit);
 					}
 				}
 
@@ -202,8 +242,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 			}
 
 			if ($berhasilSimpan) {
-				$pesan = $id > 0 ? 'Data berhasil diperbarui.' : 'Data berhasil ditambahkan.';
-				$jenisPesan = 'success';
+				if ($id > 0 && $fileTersimpan !== '' && !hapusFileGaleri($gambarLama)) {
+					$pesan = 'Data berhasil diperbarui, tetapi file gambar lama gagal dihapus.';
+					$jenisPesan = 'error';
+				} else {
+					$pesan = $id > 0 ? 'Data berhasil diperbarui.' : 'Data berhasil ditambahkan.';
+					$jenisPesan = 'success';
+				}
 			} else {
 				if (!$stmt) {
 					error_log('Penyimpanan data galeri gagal: ' . $mysqli->error);
@@ -230,11 +275,64 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 // Hapus data
 if (isset($_GET['hapus'])) {
 	$idHapus = (int) $_GET['hapus'];
-	$stmt = $mysqli->prepare('DELETE FROM galeri WHERE id = ?');
-	$stmt->bind_param('i', $idHapus);
-	$stmt->execute();
-	$stmt->close();
-	header('Location: index.php?pesan=Data%20berhasil%20dihapus.&jenis=success');
+	$gambarLama = null;
+	$berhasilMemeriksa = false;
+	try {
+		$stmt = $mysqli->prepare('SELECT file_path FROM gallery WHERE id = ?');
+		if ($stmt) {
+			$stmt->bind_param('i', $idHapus);
+			$berhasilMemeriksa = $stmt->execute();
+			if ($berhasilMemeriksa) {
+				$result = $stmt->get_result();
+				$dataLama = $result->fetch_assoc();
+				$gambarLama = $dataLama['file_path'] ?? null;
+			} else {
+				error_log('Pemeriksaan data galeri untuk penghapusan gagal: ' . $stmt->error);
+			}
+			$stmt->close();
+		} else {
+			error_log('Pemeriksaan data galeri untuk penghapusan gagal: ' . $mysqli->error);
+		}
+	} catch (mysqli_sql_exception $exception) {
+		error_log('Pemeriksaan data galeri untuk penghapusan gagal: ' . $exception->getMessage());
+	}
+
+	if (!$berhasilMemeriksa) {
+		$pesan = 'Data galeri gagal diperiksa. Silakan coba lagi.';
+		$jenisPesan = 'error';
+	} elseif ($gambarLama === null) {
+		$pesan = 'Data galeri yang akan dihapus tidak ditemukan.';
+		$jenisPesan = 'error';
+	} else {
+		$berhasilHapus = false;
+		try {
+			$stmt = $mysqli->prepare('DELETE FROM gallery WHERE id = ?');
+			if ($stmt) {
+				$stmt->bind_param('i', $idHapus);
+				$berhasilHapus = $stmt->execute();
+				if (!$berhasilHapus) {
+					error_log('Penghapusan data galeri gagal: ' . $stmt->error);
+				}
+				$stmt->close();
+			} else {
+				error_log('Penghapusan data galeri gagal: ' . $mysqli->error);
+			}
+		} catch (mysqli_sql_exception $exception) {
+			error_log('Penghapusan data galeri gagal: ' . $exception->getMessage());
+		}
+
+		if ($berhasilHapus && hapusFileGaleri($gambarLama)) {
+			$pesan = 'Data berhasil dihapus.';
+			$jenisPesan = 'success';
+		} else {
+			$pesan = $berhasilHapus
+				? 'Data berhasil dihapus, tetapi file gambar lama gagal dihapus.'
+				: 'Data galeri gagal dihapus.';
+			$jenisPesan = 'error';
+		}
+	}
+
+	header('Location: index.php?pesan=' . urlencode($pesan) . '&jenis=' . urlencode($jenisPesan));
 	exit;
 }
 
@@ -243,7 +341,7 @@ if (isset($_GET['pesan'])) {
 	$jenisPesan = $_GET['jenis'] ?? '';
 }
 
-$dataGaleri = $mysqli->query('SELECT id, nama_file, kategori, jenis, sumber_edit FROM galeri ORDER BY id DESC');
+$dataGaleri = $mysqli->query('SELECT id, file_path, kategori, orientasi, sumber_edit FROM gallery ORDER BY id DESC');
 ?>
 
 <main class="admin-container">
@@ -266,55 +364,37 @@ $dataGaleri = $mysqli->query('SELECT id, nama_file, kategori, jenis, sumber_edit
 
 			<label>
 				Pilih File Gambar
-				<input type="file" name="nama_file" accept="image/jpeg,image/png,image/gif,image/webp" <?php echo $editData ? '' : 'required'; ?>>
+				<input type="file" name="unggah_file" accept="image/jpeg,image/png,image/gif,image/webp" <?php echo $editData ? '' : 'required'; ?>>
 				<small>Maksimal 5 MB. Format: JPEG, PNG, GIF, atau WebP.</small>
 				<?php if ($editData): ?>
-					<small>Gambar saat ini: <?php echo htmlspecialchars($editData['nama_file'], ENT_QUOTES, 'UTF-8'); ?>. Kosongkan jika tidak ingin mengganti.</small>
+					<small>Gambar saat ini: <?php echo htmlspecialchars($editData['file_path'], ENT_QUOTES, 'UTF-8'); ?>. Kosongkan jika tidak ingin mengganti.</small>
 				<?php endif; ?>
 			</label>
 
-			<fieldset class="admin-folder-choice">
-				<legend>Simpan ke folder</legend>
-				<?php
-				if (isset($_POST['folder_galeri']) && is_string($_POST['folder_galeri'])) {
-					$folderAktif = $_POST['folder_galeri'];
-				} else {
-					$folderAktif = isset($editData['nama_file']) && strpos($editData['nama_file'], 'gallery/desain/') === 0
-						? 'desain'
-						: 'photography';
-				}
-				if (!in_array($folderAktif, ['photography', 'desain'], true)) {
-					$folderAktif = 'photography';
-				}
-				?>
-				<label>
-					<input type="radio" name="folder_galeri" value="photography" required <?php echo $folderAktif === 'photography' ? 'checked' : ''; ?>>
-					Photography
-				</label>
-				<label>
-					<input type="radio" name="folder_galeri" value="desain" required <?php echo $folderAktif === 'desain' ? 'checked' : ''; ?>>
-					Desain
-				</label>
-			</fieldset>
-
 			<label>
 				Kategori
-				<input type="text" name="kategori" required maxlength="100"
-					value="<?php echo htmlspecialchars($editData['kategori'] ?? ''); ?>">
+				<select name="kategori" required>
+					<option value="">Pilih kategori</option>
+					<option value="design" <?php echo ($_POST['kategori'] ?? ($editData['kategori'] ?? '')) === 'design' ? 'selected' : ''; ?>>Design</option>
+					<option value="photography" <?php echo ($_POST['kategori'] ?? ($editData['kategori'] ?? '')) === 'photography' ? 'selected' : ''; ?>>Photography</option>
+				</select>
 			</label>
 
 			<label>
-				Jenis
-				<input type="text" name="jenis" required maxlength="100"
-					value="<?php echo htmlspecialchars($editData['jenis'] ?? ''); ?>">
+				Orientasi
+				<select name="orientasi" required>
+					<option value="">Pilih orientasi</option>
+					<option value="portrait" <?php echo ($_POST['orientasi'] ?? ($editData['orientasi'] ?? '')) === 'portrait' ? 'selected' : ''; ?>>Portrait</option>
+					<option value="landscape" <?php echo ($_POST['orientasi'] ?? ($editData['orientasi'] ?? '')) === 'landscape' ? 'selected' : ''; ?>>Landscape</option>
+				</select>
 			</label>
 
 			<label>
 				Sumber Edit
 				<select name="sumber_edit" required>
 					<option value="">Pilih sumber edit</option>
-					<option value="manual" <?php echo isset($editData['sumber_edit']) && $editData['sumber_edit'] === 'manual' ? 'selected' : ''; ?>>Manual</option>
-					<option value="ai" <?php echo isset($editData['sumber_edit']) && $editData['sumber_edit'] === 'ai' ? 'selected' : ''; ?>>AI</option>
+					<option value="original" <?php echo ($_POST['sumber_edit'] ?? ($editData['sumber_edit'] ?? '')) === 'original' ? 'selected' : ''; ?>>Original</option>
+					<option value="ai" <?php echo ($_POST['sumber_edit'] ?? ($editData['sumber_edit'] ?? '')) === 'ai' ? 'selected' : ''; ?>>AI</option>
 				</select>
 			</label>
 
@@ -336,9 +416,9 @@ $dataGaleri = $mysqli->query('SELECT id, nama_file, kategori, jenis, sumber_edit
 				<thead>
 					<tr>
 						<th>ID</th>
-						<th>Nama File</th>
+						<th>File Path</th>
 						<th>Kategori</th>
-						<th>Jenis</th>
+						<th>Orientasi</th>
 						<th>Sumber Edit</th>
 						<th>Aksi</th>
 					</tr>
@@ -348,12 +428,12 @@ $dataGaleri = $mysqli->query('SELECT id, nama_file, kategori, jenis, sumber_edit
 					<?php while ($data = $dataGaleri->fetch_assoc()) : ?>
 						<tr>
 							<td><?php echo (int) $data['id']; ?></td>
-							<td><?php echo htmlspecialchars($data['nama_file']); ?></td>
+							<td><?php echo htmlspecialchars($data['file_path']); ?></td>
 							<td><?php echo htmlspecialchars($data['kategori']); ?></td>
-							<td><?php echo htmlspecialchars($data['jenis']); ?></td>
+							<td><?php echo htmlspecialchars($data['orientasi']); ?></td>
 							<td><?php
-								$sumberEditLabel = $data['sumber_edit'] === 'manual'
-									? 'Manual'
+								$sumberEditLabel = $data['sumber_edit'] === 'original'
+									? 'Original'
 									: ($data['sumber_edit'] === 'ai' ? 'AI' : 'Belum diklasifikasi');
 								echo htmlspecialchars($sumberEditLabel, ENT_QUOTES, 'UTF-8');
 							?></td>

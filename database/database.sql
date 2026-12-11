@@ -6,12 +6,12 @@ CREATE DATABASE IF NOT EXISTS db_maulana
 USE db_maulana;
 
 -- Tabel untuk menyimpan data galeri
-CREATE TABLE IF NOT EXISTS galeri (
+CREATE TABLE IF NOT EXISTS gallery (
 	id INT UNSIGNED NOT NULL AUTO_INCREMENT,
-	nama_file VARCHAR(150) NOT NULL,
-	kategori VARCHAR(100) NOT NULL,
-	jenis VARCHAR(100) NOT NULL,
-	sumber_edit VARCHAR(20) NULL,
+	file_path VARCHAR(150) NOT NULL,
+	kategori ENUM('design','photography') NOT NULL,
+	orientasi ENUM('portrait','landscape') NOT NULL,
+	sumber_edit ENUM('original','ai') NOT NULL,
 	PRIMARY KEY (id)
 ) ENGINE=InnoDB
   DEFAULT CHARACTER SET=utf8mb4
