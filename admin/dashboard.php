@@ -32,12 +32,22 @@ require_once __DIR__ . '/../includes/koneksi.php';
 
 function hapusFileGaleri($filePath)
 {
-	if (!is_string($filePath) || !preg_match('~^gallery/(?:design|photography|desain)/[^/\\\\]+$~D', $filePath)) {
+	if (!is_string($filePath)) {
 		error_log('Path file galeri tidak valid saat penghapusan.');
 		return false;
 	}
 
-	$lokasiDirektoriGaleri = __DIR__ . '/../gallery';
+	if (preg_match('~^assets/gallery/(?:design|photography)/[^/\\\\]+$~D', $filePath)) {
+		$awalanPath = 'assets/gallery/';
+		$lokasiDirektoriGaleri = __DIR__ . '/../assets/gallery';
+	} elseif (preg_match('~^gallery/(?:design|photography|desain)/[^/\\\\]+$~D', $filePath)) {
+		$awalanPath = 'gallery/';
+		$lokasiDirektoriGaleri = __DIR__ . '/../gallery';
+	} else {
+		error_log('Path file galeri tidak valid saat penghapusan.');
+		return false;
+	}
+
 	if (!is_dir($lokasiDirektoriGaleri)) {
 		return true;
 	}
@@ -48,7 +58,7 @@ function hapusFileGaleri($filePath)
 		return false;
 	}
 
-	$pathFile = $direktoriAkar . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, substr($filePath, strlen('gallery/')));
+	$pathFile = $direktoriAkar . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, substr($filePath, strlen($awalanPath)));
 	if (!file_exists($pathFile) && !is_link($pathFile)) {
 		return true;
 	}
@@ -206,7 +216,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['hapus'])) {
 						$namaAman = 'gambar';
 					}
 
-					$direktoriGaleri = __DIR__ . '/../gallery/' . $kategori;
+					$direktoriGaleri = __DIR__ . '/../assets/gallery/' . $kategori;
 					if (!is_dir($direktoriGaleri) && !mkdir($direktoriGaleri, 0755, true) && !is_dir($direktoriGaleri)) {
 						$pesan = 'Folder tujuan gambar tidak dapat dibuat.';
 						$jenisPesan = 'error';
@@ -222,7 +232,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['hapus'])) {
 							$jenisPesan = 'error';
 						} else {
 							$fileTersimpan = $tujuanFile;
-							$namaFile = 'gallery/' . $kategori . '/' . $namaFileAman;
+							$namaFile = 'assets/gallery/' . $kategori . '/' . $namaFileAman;
 						}
 					}
 				}

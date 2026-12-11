@@ -112,7 +112,42 @@ if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(updateAchievementDetails);
 }
 
-/* ========== 6. PENYARING GALERI: klasifikasi sumber edit ========== */
+/* ========== 6. CAROUSEL CREATIVE TOOLS ========== */
+document.querySelectorAll('[data-soft-carousel]').forEach(carousel => {
+  const track = carousel.querySelector('[data-soft-carousel-track]');
+  const previousButton = carousel.querySelector('[data-soft-carousel-prev]');
+  const nextButton = carousel.querySelector('[data-soft-carousel-next]');
+
+  if (!track || !previousButton || !nextButton) {
+    return;
+  }
+
+  const updateControls = () => {
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    previousButton.disabled = track.scrollLeft <= 1;
+    nextButton.disabled = track.scrollLeft >= maxScroll - 1;
+  };
+
+  const scrollDistance = () => {
+    const card = track.querySelector('.soft-border');
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    return card ? card.getBoundingClientRect().width + gap : track.clientWidth;
+  };
+
+  previousButton.addEventListener('click', () => {
+    track.scrollBy({ left: -scrollDistance(), behavior: 'smooth' });
+  });
+  nextButton.addEventListener('click', () => {
+    track.scrollBy({ left: scrollDistance(), behavior: 'smooth' });
+  });
+  track.addEventListener('scroll', () => {
+    window.requestAnimationFrame(updateControls);
+  }, { passive: true });
+  window.addEventListener('resize', updateControls);
+  updateControls();
+});
+
+/* ========== 7. PENYARING GALERI: klasifikasi sumber edit ========== */
 const galleryFilterButtons = document.querySelectorAll('[data-gallery-filter]');
 const galleryCards = document.querySelectorAll('.gallery-card[data-sumber-edit]');
 const galleryFilterEmpty = document.querySelector('[data-gallery-filter-empty]');
@@ -144,7 +179,7 @@ galleryFilterButtons.forEach(button => {
   });
 });
 
-/* ========== 7. PRATINJAU GAMBAR PENCAPAIAN & GALERI ========== */
+/* ========== 8. PRATINJAU GAMBAR PENCAPAIAN & GALERI ========== */
 const imagePreviewDialog = document.getElementById('imagePreviewDialog');
 const imagePreviewContent = document.getElementById('imagePreviewContent');
 const imagePreviewClose = document.querySelector('.image-preview-close');

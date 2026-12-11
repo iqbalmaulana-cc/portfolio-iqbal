@@ -308,28 +308,110 @@ Kelas ini ditambahkan JS saat halaman digulir
 	transition: transform 0.3s, background 0.3s;
 }
 
+.soft-carousel {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.soft-carousel-control {
+	display: inline-flex;
+	width: 42px;
+	height: 42px;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	color: var(--text);
+	background: var(--surface-2);
+	border: 1px solid var(--border);
+	border-radius: 50%;
+	font: inherit;
+	font-size: 1.4rem;
+	cursor: pointer;
+	transition: color 0.2s, border-color 0.2s, opacity 0.2s;
+}
+
+.soft-carousel-control:hover:not(:disabled) {
+	color: var(--accent);
+	border-color: var(--accent);
+}
+
+.soft-carousel-control:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+
+.soft-carousel-control:focus-visible,
+.soft-img:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+}
+
 .soft-border {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	width: 100%;
-	max-width: 90px;
+	flex: 0 0 calc((100% - 2rem) / 3);
+	min-width: 0;
+	overflow: hidden;
+	background: var(--surface-2);
+	border: 1px solid var(--border);
+	border-radius: 12px;
 	text-align: center;
+	scroll-snap-align: start;
+}
+
+.soft-ui-frame {
+	display: grid;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	place-items: center;
+	overflow: hidden;
+	background: var(--bg);
+}
+
+.soft-ui-image {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.soft-tool-details {
+	display: flex;
+	width: 100%;
+	min-height: 132px;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.75rem;
+	padding: 1rem;
 }
 
 .soft-img {
 	display: flex;
 	flex-direction: row;
-	flex-wrap: wrap;
-	align-items: flex-start;
-	justify-content: center;
-	gap: 40px;
+	flex-wrap: nowrap;
+	align-items: stretch;
+	justify-content: flex-start;
+	gap: 1rem;
+	min-width: 0;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scroll-behavior: smooth;
+	scrollbar-width: thin;
+	padding: 0.25rem 0 0.5rem;
 }
 
-.soft-img img { width: 64px; max-width: 100%; }
+.soft-img .soft-logo {
+	width: 64px;
+	height: 64px;
+	object-fit: contain;
+}
 
 .soft-img p {
-	margin: 15px 0 0 0;
+	margin: 0;
 	font-size: 16px;
 	line-height: 98%;
 }
@@ -849,8 +931,9 @@ Kelas ini ditambahkan JS saat halaman digulir
 		gap: 1.5rem;
 	}
 
-	.soft-img img {
+	.soft-img .soft-logo {
 		width: 56px;
+		height: 56px;
 	}
 
 	.ai-img .ai-logo {
@@ -953,12 +1036,29 @@ Kelas ini ditambahkan JS saat halaman digulir
 		padding: 1rem;
 	}
 
-	.soft-img {
-		gap: 1rem;
+	.soft-carousel {
+		display: block;
 	}
 
-	.soft-img img {
+	.soft-carousel-control {
+		display: none;
+	}
+
+	.soft-img {
+		gap: 0.75rem;
+	}
+
+	.soft-border {
+		flex-basis: 84%;
+	}
+
+	.soft-tool-details {
+		min-height: 112px;
+	}
+
+	.soft-img .soft-logo {
 		width: 48px;
+		height: 48px;
 	}
 
 	.soft-img p {

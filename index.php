@@ -107,27 +107,56 @@
 
 					<div class="soft-card reveal">	
 						<p class="sub-line">Creative Tools</p>
-						<div class="soft-img">
-							<div class="soft-border">
-								<img src="assets/icons/affinity.png">
-								<p>Affinity <br>by Canva</p>
+						<div class="soft-carousel" data-soft-carousel>
+							<button class="soft-carousel-control" type="button" data-soft-carousel-prev aria-label="Kartu sebelumnya" aria-controls="creativeToolsTrack" disabled>&larr;</button>
+							<div class="soft-img" id="creativeToolsTrack" data-soft-carousel-track tabindex="0" aria-label="Creative Tools">
+								<article class="soft-border" aria-label="1 dari 5: Affinity by Canva">
+									<div class="soft-ui-frame">
+										<img class="soft-ui-image" src="assets/images/affinity.ui.jpg" alt="Tampilan antarmuka Affinity">
+									</div>
+									<div class="soft-tool-details">
+										<img class="soft-logo" src="assets/icons/affinity.png" alt="">
+										<p>Affinity <br>by Canva</p>
+									</div>
+								</article>
+								<article class="soft-border" aria-label="2 dari 5: CorelDRAW">
+									<div class="soft-ui-frame">
+										<img class="soft-ui-image" src="assets/images/coreldraw-ui.jpg" alt="Tampilan antarmuka CorelDRAW">
+									</div>
+									<div class="soft-tool-details">
+										<img class="soft-logo" src="assets/icons/coreldraw.png" alt="">
+										<p>CorelDRAW</p>
+									</div>
+								</article>
+								<article class="soft-border" aria-label="3 dari 5: Adobe Lightroom">
+									<div class="soft-ui-frame">
+										<img class="soft-ui-image" src="assets/images/lightroom-ui.jpg" alt="Tampilan antarmuka Adobe Lightroom">
+									</div>
+									<div class="soft-tool-details">
+										<img class="soft-logo" src="assets/icons/adobe-lightroom.png" alt="">
+										<p>Adobe Lightroom</p>
+									</div>
+								</article>
+								<article class="soft-border" aria-label="4 dari 5: Snapseed">
+									<div class="soft-ui-frame">
+										<img class="soft-ui-image" src="assets/images/snapseed-ui.jpg" alt="Tampilan antarmuka Snapseed">
+									</div>
+									<div class="soft-tool-details">
+										<img class="soft-logo" src="assets/icons/snapseed.png" alt="">
+										<p>Snapseed</p>
+									</div>
+								</article>
+								<article class="soft-border" aria-label="5 dari 5: DaVinci Resolve">
+									<div class="soft-ui-frame">
+										<img class="soft-ui-image" src="assets/images/davinci-ui.jpg" alt="Tampilan antarmuka DaVinci Resolve">
+									</div>
+									<div class="soft-tool-details">
+										<img class="soft-logo" src="assets/icons/davinci-resolve.png" alt="">
+										<p>DaVinci Resolve</p>
+									</div>
+								</article>
 							</div>
-							<div class="soft-border">
-								<img src="assets/icons/coreldraw.png">
-								<p>CorelDRAW</p>
-							</div>
-							<div class="soft-border">
-								<img src="assets/icons/adobe-lightroom.png">
-								<p>Adobe Lightroom</p>
-							</div>
-							<div class="soft-border">
-								<img src="assets/icons/snapseed.png">
-								<p>Snapseed</p>
-							</div>
-							<div class="soft-border">
-								<img src="assets/icons/davinci-resolve.png">
-								<p>DaVinci Resolve</p>
-							</div>
+							<button class="soft-carousel-control" type="button" data-soft-carousel-next aria-label="Kartu berikutnya" aria-controls="creativeToolsTrack">&rarr;</button>
 						</div>
 					</div>
 				</div>
