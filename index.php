@@ -201,25 +201,25 @@
 				<h2 class="block-title reveal">Galeri</h2>
 				<?php
 				require_once __DIR__ . '/includes/koneksi.php';
-				$galeri = $mysqli->query('SELECT id, file_path, kategori, orientasi, sumber_edit FROM gallery ORDER BY id DESC');
+				$galeri = $mysqli->query('SELECT id, nama_file, kategori, jenis, sumber_edit FROM galeri ORDER BY id DESC');
 				?>
 				<div class="gallery-filters reveal" role="group" aria-label="Filter galeri berdasarkan sumber edit">
 					<button class="gallery-filter active" type="button" data-gallery-filter="all" aria-pressed="true">Semua</button>
-					<button class="gallery-filter" type="button" data-gallery-filter="original" aria-pressed="false">Original</button>
+					<button class="gallery-filter" type="button" data-gallery-filter="manual" aria-pressed="false">Manual</button>
 					<button class="gallery-filter" type="button" data-gallery-filter="ai" aria-pressed="false">AI</button>
 				</div>
 				<div class="gallery-grid">
 					<?php if ($galeri && $galeri->num_rows > 0): ?>
 						<?php while ($item = $galeri->fetch_assoc()): ?>
-							<article class="gallery-card reveal" data-sumber-edit="<?php echo htmlspecialchars(isset($item['sumber_edit']) ? $item['sumber_edit'] : '', ENT_QUOTES, 'UTF-8'); ?>">
+							<article class="gallery-card reveal" data-sumber-edit="<?php echo htmlspecialchars($item['sumber_edit'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
 								<div class="gallery-image">
-									<img src="<?php echo htmlspecialchars($item['file_path'], ENT_QUOTES, 'UTF-8'); ?>"
-										alt="<?php echo htmlspecialchars($item['kategori'] . ' ' . $item['orientasi'], ENT_QUOTES, 'UTF-8'); ?>"
+									<img src="<?php echo htmlspecialchars($item['nama_file'], ENT_QUOTES, 'UTF-8'); ?>"
+										alt="<?php echo htmlspecialchars($item['kategori'] . ' ' . $item['jenis'], ENT_QUOTES, 'UTF-8'); ?>"
 										loading="lazy">
 								</div>
 								<div class="gallery-card-content">
 									<p class="gallery-category"><?php echo htmlspecialchars($item['kategori']); ?></p>
-									<p class="gallery-type"><?php echo htmlspecialchars($item['orientasi']); ?></p>
+									<p class="gallery-type"><?php echo htmlspecialchars($item['jenis']); ?></p>
 								</div>
 							</article>
 						<?php endwhile; ?>
