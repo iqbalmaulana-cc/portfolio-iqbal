@@ -59,18 +59,6 @@ img {
 	display: block;
 }
 
-.row {
-	display: flex;
-	flex-direction: row;
-	justify-content: center;
-}
-
-.column {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-}
-
 /* pengaturan ukuran teks */
 h1 { font-size: clamp(2.25rem, 5vw, 4rem); }
 h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); }
@@ -186,6 +174,8 @@ Kelas ini ditambahkan JS saat halaman digulir
 /* Tombol di beranda */
 .hero-buttons {
 	display: flex;
+	flex-direction: row;
+	justify-content: center;
 	gap: 1rem;
 }
 
@@ -232,6 +222,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 	display: grid; 
 	grid-template-columns: 0.5fr 1fr; 
 	gap: 3rem;
+	justify-content: center;
 	align-items: center;
 	padding: 0 20px;
 }
@@ -318,6 +309,9 @@ Kelas ini ditambahkan JS saat halaman digulir
 }
 
 .soft-border {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
 	width: 100%;
 	max-width: 90px;
 	text-align: center;
@@ -325,8 +319,10 @@ Kelas ini ditambahkan JS saat halaman digulir
 
 .soft-img {
 	display: flex;
+	flex-direction: row;
 	flex-wrap: wrap;
 	align-items: flex-start;
+	justify-content: center;
 	gap: 40px;
 }
 
@@ -410,6 +406,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 
 .ai-img {
 	display: flex;
+	flex-direction: row;
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: center;
@@ -771,25 +768,15 @@ Kelas ini ditambahkan JS saat halaman digulir
 	margin-top: 0.5rem;
 }
 
-.footer-social {
+.footer-contact {
 	display: flex;
-	flex-direction: row;
-	align-items: center;
-	gap: 1rem;
+	flex-direction: column;
+	gap: 0.5rem;
 }
 
-.footer-social a {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 30px;
-	height: 30px;
-}
-
-.footer-social img {
-	width: 100%;
-	height: 100%;
-	object-fit: contain;
+.footer-contact p {
+	color: var(--text-muted);
+	font-size: 0.9rem;
 }
 
 /* ========== ANIMASI SAAT DIGULIR ========== */

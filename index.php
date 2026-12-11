@@ -57,7 +57,7 @@
 				<p class="reveal">Merancang konten yang efektif untuk menjangkau audiens dan membangun kepercayaan terhadap brand.</p>
 				
 				<!-- Tombol tambahan di beranda -->
-				<div class="row hero-buttons reveal">
+				<div class="hero-buttons reveal">
 					<a href="#tentang" class="btn btn-profile">Lihat Profil</a>
 					<a href="#galeri" class="btn btn-gallery">Koleksi Galeri</a>
 				</div>
@@ -69,7 +69,7 @@
 		<section class="about" id="tentang">
 			<div class="container">
 			
-				<div class="row about-border reveal">
+				<div class="about-border reveal">
 					<div class="about-img">
 						<!-- Foto Profil -->
 						<img src="assets/images/profile-picture.webp" alt="Photo Profile">
@@ -107,24 +107,24 @@
 
 					<div class="soft-card reveal">	
 						<p class="sub-line">Creative Tools</p>
-						<div class="row soft-img">					
-							<div class="soft-border column">
+						<div class="soft-img">
+							<div class="soft-border">
 								<img src="assets/icons/affinity.png">
 								<p>Affinity <br>by Canva</p>
 							</div>
-							<div class="soft-border column">
+							<div class="soft-border">
 								<img src="assets/icons/coreldraw.png">
 								<p>CorelDRAW</p>
 							</div>
-							<div class="soft-border column">
+							<div class="soft-border">
 								<img src="assets/icons/adobe-lightroom.png">
 								<p>Adobe Lightroom</p>
 							</div>
-							<div class="soft-border column">
+							<div class="soft-border">
 								<img src="assets/icons/snapseed.png">
 								<p>Snapseed</p>
 							</div>
-							<div class="soft-border column">
+							<div class="soft-border">
 								<img src="assets/icons/davinci-resolve.png">
 								<p>DaVinci Resolve</p>
 							</div>
@@ -138,7 +138,7 @@
 				<div class="container">
 					<div class="reveal">
 						<p class="sub-line">AI & Workflow</p>
-						<div class="row ai-img">
+						<div class="ai-img">
 							<span class="ai-logo ai-logo-chatgpt" role="img" aria-label="ChatGPT"></span>
 							<span class="ai-logo ai-logo-claude" role="img" aria-label="Claude"></span>
 							<span class="ai-logo ai-logo-gemini" role="img" aria-label="Gemini"></span>
@@ -247,13 +247,9 @@
 				<p>Built with PHP, MySQL, CSS, JavaScript.</p>
 			</div>
 
-			<section class="footer-social" id="kontak">
-				<a href="https://www.instagram.com/iqbalimauls/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-					<img src="assets/icons/instagram.svg" alt="Instagram Icon">
-				</a>
-				<a href="mailto:imaulanaalfiqi@gmail.com" aria-label="Email: imaulanaalfiqi@gmail.com">
-					<img src="assets/icons/gmail.svg" alt="Gmail Icon">
-				</a>
+			<section class="footer-contact" id="kontak">
+				<p>Instagram: @iqbalimauls</p>
+				<p>Email: imaulanaalfiqi@gmail.com</p>
 			</section>
 		</div>
 	</footer>
