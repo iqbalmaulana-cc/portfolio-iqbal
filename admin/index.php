@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/admin_auth.php';
+require_once __DIR__ . '/../includes/config.php';
 mulaiSesiAdmin();
 
 if (isset($_SESSION['admin_authenticated']) && $_SESSION['admin_authenticated'] === true) {
@@ -9,18 +10,29 @@ if (isset($_SESSION['admin_authenticated']) && $_SESSION['admin_authenticated'] 
 
 $pesan = '';
 $tokenCsrf = tokenCsrfAdmin();
-$usernameAdmin = getenv('ADMIN_USERNAME');
-$hashPasswordAdmin = getenv('ADMIN_PASSWORD_HASH');
+
+// Ambil kredensial admin dari file konfigurasi di luar public_html atau environment
+$konfigurasi = muatKonfigurasiAplikasi();
+$usernameAdmin = $konfigurasi['admin_username'];
+$hashPasswordAdmin = $konfigurasi['admin_password_hash'];
 $konfigurasiValid = is_string($usernameAdmin)
 	&& $usernameAdmin !== ''
 	&& is_string($hashPasswordAdmin)
 	&& $hashPasswordAdmin !== ''
 	&& (password_get_info($hashPasswordAdmin)['algo'] ?? null) !== null;
 
+$sisaBlokir = sisaDetikBlokirLoginAdmin();
+if ($sisaBlokir > 0 && $_SERVER['REQUEST_METHOD'] !== 'POST') {
+	$pesan = 'Terlalu banyak percobaan login gagal. Coba lagi dalam ' . formatJedaBlokirLoginAdmin($sisaBlokir) . '.';
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 	if (!validasiTokenCsrfAdmin($_POST['csrf_token'] ?? null)) {
 		http_response_code(403);
 		$pesan = 'Permintaan login tidak valid. Muat ulang halaman dan coba lagi.';
+	} elseif ($sisaBlokir > 0) {
+		http_response_code(429);
+		$pesan = 'Terlalu banyak percobaan login gagal. Coba lagi dalam ' . formatJedaBlokirLoginAdmin($sisaBlokir) . '.';
 	} elseif (!isset($_POST['username'], $_POST['password'])
 		|| !is_string($_POST['username'])
 		|| !is_string($_POST['password'])
@@ -28,9 +40,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		|| $_POST['password'] === '') {
 		$pesan = 'Username dan password wajib diisi.';
 	} elseif (!$konfigurasiValid) {
-		error_log('Login admin belum dikonfigurasi: ADMIN_USERNAME atau ADMIN_PASSWORD_HASH tidak valid.');
+		error_log('Login admin belum dikonfigurasi: admin_username atau admin_password_hash tidak valid.');
 		$pesan = 'Login admin belum dikonfigurasi. Hubungi administrator.';
 	} elseif (hash_equals($usernameAdmin, $_POST['username']) && password_verify($_POST['password'], $hashPasswordAdmin)) {
+		resetPercobaanLoginAdmin();
 		if (!session_regenerate_id(true)) {
 			error_log('Regenerasi ID sesi admin gagal saat login.');
 			$pesan = 'Login gagal. Silakan coba lagi.';
@@ -41,7 +54,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 			exit;
 		}
 	} else {
-		$pesan = 'Username atau password salah.';
+		$statusGagal = catatGagalLoginAdmin();
+		if ($statusGagal['terkunci_sampai'] > time()) {
+			http_response_code(429);
+			$sisaDetik = $statusGagal['terkunci_sampai'] - time();
+			$pesan = 'Terlalu banyak percobaan login gagal. Coba lagi dalam ' . formatJedaBlokirLoginAdmin($sisaDetik) . '.';
+		} else {
+			$sisaPercobaan = max(0, ADMIN_BATAS_GAGAL_LOGIN - $statusGagal['gagal']);
+			$pesan = 'Username atau password salah. Sisa percobaan: ' . $sisaPercobaan . '.';
+		}
 	}
 }
 ?>

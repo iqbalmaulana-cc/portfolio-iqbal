@@ -30,6 +30,15 @@ ob_start();
 <?php
 require_once __DIR__ . '/../includes/koneksi.php';
 
+// Hentikan dashboard dengan pesan aman jika koneksi database tidak tersedia
+if (!($mysqli instanceof mysqli)) {
+	if (ob_get_level() > 0) {
+		ob_end_clean();
+	}
+	http_response_code(500);
+	exit('Koneksi database gagal. Periksa konfigurasi server.');
+}
+
 function hapusFileGaleri($filePath)
 {
 	if (!is_string($filePath)) {

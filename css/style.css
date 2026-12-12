@@ -861,6 +861,35 @@ Kelas ini ditambahkan JS saat halaman digulir
 	font-size: 0.9rem;
 }
 
+/* Tombol kecil menuju login admin di bagian bawah footer */
+.footer-admin {
+	justify-self: end;
+	align-self: end;
+}
+
+.footer-admin-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.4rem 0.85rem;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.02);
+	color: var(--text-muted);
+	font-size: 0.8rem;
+	font-weight: 500;
+	letter-spacing: 0.01em;
+	transition: color 0.25s, border-color 0.25s, background 0.25s, transform 0.25s;
+}
+
+.footer-admin-btn:hover,
+.footer-admin-btn:focus-visible {
+	color: var(--accent);
+	border-color: var(--accent);
+	background: rgba(198, 242, 78, 0.06);
+	transform: translateY(-2px);
+}
+
 /* ========== ANIMASI SAAT DIGULIR ========== */
 /* Kondisi awal: transparan & turun sedikit */
 .reveal {
@@ -959,6 +988,10 @@ Kelas ini ditambahkan JS saat halaman digulir
 	.footer-meta {
 		max-width: none;
 		text-align: left;
+	}
+
+	.footer-admin {
+		justify-self: start;
 	}
 
 	.achievement-text {

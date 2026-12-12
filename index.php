@@ -230,7 +230,16 @@
 				<h2 class="block-title reveal">Galeri</h2>
 				<?php
 				require_once __DIR__ . '/includes/koneksi.php';
-				$galeri = $mysqli->query('SELECT id, file_path, kategori, orientasi, sumber_edit FROM gallery ORDER BY id DESC');
+				$galeri = false;
+				// Pastikan kegagalan database tidak memutus pemuatan footer dan script animasi
+				if ($mysqli instanceof mysqli) {
+					try {
+						$galeri = $mysqli->query('SELECT id, file_path, kategori, orientasi, sumber_edit FROM gallery ORDER BY id DESC');
+					} catch (mysqli_sql_exception $exception) {
+						error_log('Query galeri gagal: ' . $exception->getMessage());
+						$galeri = false;
+					}
+				}
 				?>
 				<div class="gallery-filters reveal" role="group" aria-label="Filter galeri berdasarkan sumber edit">
 					<button class="gallery-filter active" type="button" data-gallery-filter="all" aria-pressed="true">Semua</button>
@@ -280,6 +289,11 @@
 				<p>Instagram: @iqbalimauls</p>
 				<p>Email: imaulanaalfiqi@gmail.com</p>
 			</section>
+
+			<!-- Tombol kecil menuju halaman login admin -->
+			<div class="footer-admin">
+				<a class="footer-admin-btn" href="admin/index.php">Login Admin</a>
+			</div>
 		</div>
 	</footer>
 	<dialog class="image-preview-dialog" id="imagePreviewDialog" aria-label="Pratinjau gambar">
