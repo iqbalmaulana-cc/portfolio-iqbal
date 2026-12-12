@@ -20,13 +20,16 @@
 </head>
 <body>
 	<header class="header" id="header">
-		<div class="container nav">
-			<div>
-				<h4>
-					<span class="accent">Portfolio</span>
-				</h4>
-				<p>Iqbal Maulana Alfiqi</p>
-			</div>
+		<nav class="nav" aria-label="Navigasi utama">
+			<a href="#home" class="nav-brand">
+				<img class="nav-brand-icon" src="assets/favicon/android-chrome-192x192.png" alt="" width="32" height="32" aria-hidden="true">
+				<div class="nav-brand-text">
+					<h4>
+						<span class="accent">Portfolio</span>
+					</h4>
+					<p>Iqbal Maulana Alfiqi</p>
+				</div>
+			</a>
 			
 			<!-- Tombol hamburger / menu (hanya tampil di layar kecil) -->
 			<button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-controls="navMenu" aria-expanded="false">
@@ -35,19 +38,19 @@
 			
 			<!-- Menu navigasi -->
 			<ul class="nav-menu" id="navMenu">
-				<li><a href="#beranda" class="nav-link">Home</a></li>
-				<li><a href="#tentang" class="nav-link">About</a></li>
-				<li><a href="#pencapaian" class="nav-link">Achievement</a></li>
-				<li><a href="#galeri" class="nav-link">Gallery</a></li>
-				<li><a href="#kontak" class="nav-link">Contact</a></li>
+				<li><a href="#home" class="nav-link">Home</a></li>
+				<li><a href="#about" class="nav-link">About</a></li>
+				<li><a href="#achievements" class="nav-link">Achievement</a></li>
+				<li><a href="#gallery" class="nav-link">Gallery</a></li>
+				<li><a href="#contact" class="nav-link">Contact</a></li>
 			</ul>
-		</div>
+		</nav>
 	</header>
 	<main>
 	
 		<!-- ======== BERANDA ======== -->
 		
-		<section class="hero" id="beranda">
+		<section class="hero" id="home">
 			<div class="container hero-content">
 			
 				<!-- Teks utama dan paragraf pembuka -->
@@ -58,15 +61,15 @@
 				
 				<!-- Tombol tambahan di beranda -->
 				<div class="hero-buttons reveal">
-					<a href="#tentang" class="btn btn-profile">Lihat Profil</a>
-					<a href="#galeri" class="btn btn-gallery">Koleksi Galeri</a>
+					<a href="#about" class="btn btn-profile">Lihat Profil</a>
+					<a href="#gallery" class="btn btn-gallery">Koleksi Galeri</a>
 				</div>
 			</div>
 		</section>
 		
 		<!-- ======== TENTANG ======== -->
 		
-		<section class="about" id="tentang">
+		<section class="about" id="about">
 			<div class="container">
 			
 				<div class="about-border reveal">
@@ -76,8 +79,8 @@
 					</div>
 					<div>
 						<!-- Paragraf Inti -->
-						<h3><i><span class="accent">Salam Kenal,</span></i></h3>
-						<h2><i>Iqbal Maulana Alfiqi_</i></h2>
+						<h3><span class="accent">Salam Kenal,</span></h3>
+						<h2>Iqbal Maulana Alfiqi</h2>
 						<p>
 							Seorang pemuda yang memiliki ketertarikan dalam dunia teknologi dan industri kreatif, 
 							Juga seorang santri dari MA Ibnu Abbas As Salafy yang berlandaskan pemahaman Ahlussunnah. 
@@ -102,10 +105,9 @@
 				
 				<!-- ===== Perangkat Lunak Kreatif yang Dikuasai ===== -->
 				<div class="skills reveal">
-					<p class="mini accent reveal">What I Use?</p>
-					<h3 class="block-title reveal">Software, Language, and AI Prompt</h3>	
+					<h3 class="block-title reveal">What I Use?</h3>
 
-					<div class="soft-card reveal">	
+					<div class="reveal">
 						<p class="sub-line">Creative Tools</p>
 						<div class="soft-carousel" data-soft-carousel>
 							<button class="soft-carousel-control" type="button" data-soft-carousel-prev aria-label="Kartu sebelumnya" aria-controls="creativeToolsTrack" disabled>&larr;</button>
@@ -157,6 +159,7 @@
 								</article>
 							</div>
 							<button class="soft-carousel-control" type="button" data-soft-carousel-next aria-label="Kartu berikutnya" aria-controls="creativeToolsTrack">&rarr;</button>
+							<div class="soft-carousel-pagination" data-soft-carousel-pagination role="group" aria-label="Pilih kartu Creative Tools"></div>
 						</div>
 					</div>
 				</div>
@@ -167,11 +170,23 @@
 				<div class="container">
 					<div class="reveal">
 						<p class="sub-line">AI & Workflow</p>
-						<div class="ai-img">
-							<span class="ai-logo ai-logo-chatgpt" role="img" aria-label="ChatGPT"></span>
-							<span class="ai-logo ai-logo-claude" role="img" aria-label="Claude"></span>
-							<span class="ai-logo ai-logo-gemini" role="img" aria-label="Gemini"></span>
-							<span class="ai-logo ai-logo-perplexity" role="img" aria-label="Perplexity"></span>
+						<div class="ai-marquee" data-ai-marquee>
+							<div class="ai-marquee-track">
+								<div class="ai-img">
+									<span class="ai-logo ai-logo-chatgpt" role="img" aria-label="ChatGPT"></span>
+									<span class="ai-logo ai-logo-claude" role="img" aria-label="Claude"></span>
+									<span class="ai-logo ai-logo-gemini" role="img" aria-label="Gemini"></span>
+									<span class="ai-logo ai-logo-perplexity" role="img" aria-label="Perplexity"></span>
+									<span class="ai-logo ai-logo-notebooklm" role="img" aria-label="NotebookLM"></span>
+								</div>
+								<div class="ai-img" aria-hidden="true">
+									<span class="ai-logo ai-logo-chatgpt"></span>
+									<span class="ai-logo ai-logo-claude"></span>
+									<span class="ai-logo ai-logo-gemini"></span>
+									<span class="ai-logo ai-logo-perplexity"></span>
+									<span class="ai-logo ai-logo-notebooklm"></span>
+								</div>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -180,7 +195,7 @@
 		
 		<!-- ======== PENCAPAIAN ======== -->
 		
-		<section class="achievement-section" id="pencapaian">
+		<section class="achievement-section" id="achievements">
 			<div class="container">
 				<div class="achievement-list">
 					<!-- Lomba PULDAPII Muslim Edufest 2026 -->
@@ -225,9 +240,20 @@
 		</section>
 		
 		<!-- ======== GALERI ======== -->
-		<section class="gallery-section" id="galeri">
+		<section class="gallery-section" id="gallery">
 			<div class="container">
-				<h2 class="block-title reveal">Galeri</h2>
+				<div class="gallery-heading">
+					<h2 class="block-title reveal">Galeri</h2>
+					<div class="gallery-sort reveal">
+						<button class="gallery-sort-toggle" type="button" data-gallery-sort-toggle aria-controls="gallerySortMenu" aria-expanded="false" aria-label="Urutkan galeri berdasarkan kategori">
+							<span aria-hidden="true">&vellip;</span>
+						</button>
+						<div class="gallery-sort-menu" id="gallerySortMenu" data-gallery-sort-menu role="group" aria-label="Urutkan galeri berdasarkan kategori" hidden>
+							<button class="gallery-sort-option" type="button" data-gallery-sort="design" aria-pressed="false">Design</button>
+							<button class="gallery-sort-option" type="button" data-gallery-sort="photography" aria-pressed="false">Photography</button>
+						</div>
+					</div>
+				</div>
 				<?php
 				require_once __DIR__ . '/includes/koneksi.php';
 				$galeri = false;
@@ -241,15 +267,10 @@
 					}
 				}
 				?>
-				<div class="gallery-filters reveal" role="group" aria-label="Filter galeri berdasarkan sumber edit">
-					<button class="gallery-filter active" type="button" data-gallery-filter="all" aria-pressed="true">Semua</button>
-					<button class="gallery-filter" type="button" data-gallery-filter="original" aria-pressed="false">Original</button>
-					<button class="gallery-filter" type="button" data-gallery-filter="ai" aria-pressed="false">AI</button>
-				</div>
 				<div class="gallery-grid">
 					<?php if ($galeri && $galeri->num_rows > 0): ?>
 						<?php while ($item = $galeri->fetch_assoc()): ?>
-							<article class="gallery-card reveal" data-sumber-edit="<?php echo htmlspecialchars($item['sumber_edit'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+							<article class="gallery-card reveal" data-gallery-category="<?php echo htmlspecialchars($item['kategori'], ENT_QUOTES, 'UTF-8'); ?>">
 								<div class="gallery-image">
 									<img src="<?php echo htmlspecialchars($item['file_path'], ENT_QUOTES, 'UTF-8'); ?>"
 										alt="<?php echo htmlspecialchars($item['kategori'] . ' ' . $item['orientasi'], ENT_QUOTES, 'UTF-8'); ?>"
@@ -261,7 +282,6 @@
 								</div>
 							</article>
 						<?php endwhile; ?>
-						<p class="gallery-empty" data-gallery-filter-empty hidden>Tidak ada foto dalam klasifikasi ini.</p>
 					<?php else: ?>
 						<p class="gallery-empty">Belum ada data galeri.</p>
 					<?php endif; ?>
@@ -285,9 +305,10 @@
 				<p>Built with PHP, MySQL, CSS, JavaScript.</p>
 			</div>
 
-			<section class="footer-contact" id="kontak">
+			<section class="footer-contact" id="contact">
 				<p>Instagram: @iqbalimauls</p>
 				<p>Email: imaulanaalfiqi@gmail.com</p>
+				<p>WhatsApp: 0851-7504-8680</p>
 			</section>
 
 			<!-- Tombol kecil menuju halaman login admin -->

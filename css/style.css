@@ -16,7 +16,7 @@
 	--font-head: "Libertinus Sans", sans-serif; /* Judul */
 	--font-sans: "Inter", sans-serif; /* Paragraf dan judul */
 	
-	--header-h: 68px;
+	--header-h: 76px;
 }
 
 /* ======== RESET & DASAR ======== */
@@ -75,78 +75,139 @@ p {
 }
 .accent { color: var(--accent); }
 
-/* =========== KEPALA HALAMAN =========== */
+/* =========== KEPALA HALAMAN (FLOATING PILL) =========== */
 .header {
-	position: fixed; top: 0; left: 0; 
-	width: 100%;
-	height: var(--header-h);
+	position: fixed;
+	top: 0.85rem;
+	left: 0;
+	right: 0;
 	z-index: 100;
-	transition: background 0.4s, box-shadow 0.4s;
-}
-
-/* 
-butuh javascript ini,
-Kelas ini ditambahkan JS saat halaman digulir 
-*/
-.header.scrolled {
-  background: rgba(18, 20, 15, 0.85);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 1px 0 var(--border);
+	display: flex;
+	justify-content: center;
+	padding-inline: 1rem;
+	pointer-events: none;
 }
 
 .nav {
-	height: 100%;
+	pointer-events: auto;
 	position: relative;
-
-	/* perataan objek */
+	width: fit-content;
+	max-width: 100%;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
+	gap: 1.75rem;
+	padding: 0.4rem 0.45rem 0.4rem 0.65rem;
+	border-radius: 999px;
+	background: rgba(28, 31, 23, 0.72);
+	backdrop-filter: blur(14px);
+	-webkit-backdrop-filter: blur(14px);
+	border: 1px solid rgba(245, 247, 236, 0.1);
+	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+	transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 
-.nav h4 {
-	margin-bottom: -3%;
+/* Kelas .scrolled ditambahkan JS saat halaman digulir */
+.header.scrolled .nav {
+	background: rgba(18, 20, 15, 0.88);
+	border-color: rgba(198, 242, 78, 0.24);
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+}
+
+/* Identitas brand + favicon di kiri judul Portfolio */
+.nav-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	flex-shrink: 0;
+	border-radius: 999px;
+	transition: opacity 0.25s;
+}
+.nav-brand:hover {
+	opacity: 0.9;
+}
+.nav-brand:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 4px;
+}
+
+.nav-brand-icon {
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	object-fit: cover;
+	flex-shrink: 0;
+}
+
+.nav-brand-text h4 {
+	font-size: 1.02rem;
+	line-height: 1.05;
+	margin: 0;
+}
+
+.nav-brand-text p {
+	font-size: 0.72rem;
+	line-height: 1.15;
+	color: var(--text-muted);
+	white-space: nowrap;
 }
 
 .nav-menu {
 	display: flex;
-	gap: 30px;
+	align-items: center;
+	gap: 0.25rem;
 }
 
 .nav-link {
-	position: relative;
-	font-size: 0.95rem;
+	display: inline-flex;
+	align-items: center;
+	padding: 0.45rem 0.9rem;
+	border-radius: 999px;
+	font-size: 0.88rem;
+	font-weight: 500;
 	color: var(--text-muted);
-	transition: 0.3s;
+	transition: color 0.25s, background 0.25s;
 }
 
-/* Garis bawah animasi pada menu */
-.nav-link::after {
-  content: ""; position: absolute; left: 0; bottom: -6px;
-  width: 0; height: 2px; background: var(--accent);
-  transition: width 0.3s;
+.nav-link:hover {
+	color: var(--text);
+	background: rgba(245, 247, 236, 0.06);
 }
-.nav-link:hover, 
-.nav-link.active { color: var(--text); }
 
-.nav-link:hover::after, 
-.nav-link.active::after { width: 100%; }
+.nav-link:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+.nav-link.active {
+	color: var(--secondary);
+	background: var(--accent);
+}
 
 /* Tombol hamburger (hanya tampil di HP) */
 .nav-toggle {
-	display: none; 
-	background: none; 
-	border: 0; 
+	display: none;
+	background: none;
+	border: 0;
+	border-radius: 999px;
 	cursor: pointer;
-	padding: 0.5rem;
+	padding: 0;
+	transition: background 0.25s;
+}
+.nav-toggle:hover {
+	background: rgba(245, 247, 236, 0.08);
 }
 .nav-toggle:focus-visible {
 	outline: 2px solid var(--accent);
 	outline-offset: 3px;
 }
 .nav-toggle span {
-	display: block; width: 24px; height: 2px; margin: 5px 0;
-	background: var(--text); transition: 0.3s;
+	display: block;
+	width: 20px;
+	height: 2px;
+	background: var(--text);
+	border-radius: 2px;
+	transition: transform 0.25s, opacity 0.25s;
 }
 
 /* =========== BERANDA =========== */
@@ -158,7 +219,10 @@ Kelas ini ditambahkan JS saat halaman digulir
 	text-align: center;
 	position: relative;
 }
-.hero h1 { margin-bottom: 1.7rem; }
+.hero h1 {
+	font-size: clamp(3rem, 6vw, 5rem);
+	margin-bottom: 1.7rem;
+}
 
 .hero p {
 	margin-bottom: 2.5rem;
@@ -180,14 +244,13 @@ Kelas ini ditambahkan JS saat halaman digulir
 }
 
 .btn {
-  padding: 0.85rem 2rem; border-radius: 999px;
+  padding: 0.85rem 2rem; border-radius: 12px;
   font-weight: 500; font-size: 0.95rem;
-  transition: transform 0.3s, box-shadow 0.3s, background 0.3s, color 0.3s, border-radius 0.3s;
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s, color 0.3s;
 }
 
 .btn-profile {
 	padding: 7px 20px;
-	border-radius: 10px;
 	background-color: var(--accent);
 	color: var(--secondary);
 }
@@ -196,13 +259,10 @@ Kelas ini ditambahkan JS saat halaman digulir
 	padding: 7px 20px;
 	color: var(--text-muted);
 	border: 1px solid var(--text-muted);
-	border-radius: 10px;
 }
 
-/* Radius tombol mengecil saat diarahkan */
 .btn:hover {
 	transform: translateY(-3px);
-	border-radius: 6px;
 }
 
 .btn-profile:hover {
@@ -265,17 +325,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 .block-title {
 	font-size: clamp(1.5rem, 3vw, 1.8rem);
 	margin-bottom: 2rem;
-}
-
-/* Garis aksen di bawah judul */
-.block-title::after {
-	content: ""; /* Konten semu untuk membuat garis bawah */
-	display: block;
-	width: 60px; 
-	height: 3px;
-	background: var(--accent); /* Warna garis bawah */
-	margin-top: 0.5rem; 
-	border-radius: 2px;
+	text-align: center;
 }
 
 /* Daftar pengalaman */
@@ -292,20 +342,6 @@ Kelas ini ditambahkan JS saat halaman digulir
 .exp-list:hover {
 	transform: translateX(8px); 
 	background: var(--surface-2);
-}
-
-/* Pengaturan perangkat lunak */
-.soft-card {
-	padding: 1rem 1.4rem; 
-	background: var(--surface); /* Latar kartu */
-	border: 1px solid var(--border); 
-	border-radius: 12px;
-	gap: 40px;
-}
-
-.soft-card:hover {
-	background: var(--surface-2);
-	transition: transform 0.3s, background 0.3s;
 }
 
 .soft-carousel {
@@ -325,7 +361,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 	color: var(--text);
 	background: var(--surface-2);
 	border: 1px solid var(--border);
-	border-radius: 50%;
+	border-radius: 12px;
 	font: inherit;
 	font-size: 1.4rem;
 	cursor: pointer;
@@ -400,8 +436,50 @@ Kelas ini ditambahkan JS saat halaman digulir
 	overscroll-behavior-x: contain;
 	scroll-snap-type: x mandatory;
 	scroll-behavior: smooth;
-	scrollbar-width: thin;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
 	padding: 0.25rem 0 0.5rem;
+}
+
+.soft-img::-webkit-scrollbar {
+	display: none;
+}
+
+.soft-carousel-pagination {
+	display: flex;
+	grid-column: 1 / -1;
+	justify-content: center;
+	align-items: center;
+	gap: 0.6rem;
+	margin-top: 1rem;
+}
+
+.soft-carousel-page {
+	width: 0.65rem;
+	height: 0.65rem;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: var(--text-muted);
+	opacity: 0.55;
+	cursor: pointer;
+	transition: width 0.2s, background 0.2s, opacity 0.2s;
+}
+
+.soft-carousel-page[aria-current="true"] {
+	width: 1.65rem;
+	background: var(--accent);
+	opacity: 1;
+}
+
+.soft-carousel-page:hover {
+	background: var(--accent);
+	opacity: 1;
+}
+
+.soft-carousel-page:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 4px;
 }
 
 .soft-img .soft-logo {
@@ -486,6 +564,16 @@ Kelas ini ditambahkan JS saat halaman digulir
 	transition: transform 0.3s, background 0.3s;
 }
 
+.ai-marquee {
+	width: 100%;
+}
+
+.ai-marquee-track {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
 .ai-img {
 	display: flex;
 	flex-direction: row;
@@ -495,9 +583,13 @@ Kelas ini ditambahkan JS saat halaman digulir
 	gap: 50px;
 }
 
+.ai-img[aria-hidden="true"] {
+	display: none;
+}
+
 .ai-img .ai-logo {
 	display: block;
-	height: 40px;
+	height: 32px;
 	max-width: 100%;
 	background-color: var(--text);
 	-webkit-mask-repeat: no-repeat;
@@ -530,6 +622,18 @@ Kelas ini ditambahkan JS saat halaman digulir
 	aspect-ratio: 149.82 / 36;
 	-webkit-mask-image: url("../assets/icons/perplexity.svg");
 	mask-image: url("../assets/icons/perplexity.svg");
+}
+
+.ai-img .ai-logo-notebooklm {
+	height: 18px;
+	aspect-ratio: 2373 / 250;
+	-webkit-mask-image: url("../assets/icons/notebooklm.svg");
+	mask-image: url("../assets/icons/notebooklm.svg");
+}
+
+@keyframes ai-marquee-scroll {
+	from { transform: translateX(0); }
+	to { transform: translateX(-50%); }
 }
 
 /* ========== PENCAPAIAN ========== */
@@ -646,41 +750,103 @@ Kelas ini ditambahkan JS saat halaman digulir
 	padding: 5rem 0;
 }
 
-.gallery-filters {
+.gallery-heading {
+	position: relative;
 	display: flex;
+	align-items: flex-start;
 	justify-content: center;
-	flex-wrap: wrap;
-	gap: 0.75rem;
+	gap: 1rem;
 	margin-bottom: 2rem;
 }
 
-.gallery-filter {
-	padding: 0.55rem 1.2rem;
-	color: var(--text-muted);
-	background: transparent;
+.gallery-heading .block-title {
+	margin-bottom: 0;
+}
+
+.gallery-sort {
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: 2;
+}
+
+.gallery-sort-toggle {
+	display: grid;
+	width: 44px;
+	height: 44px;
+	place-items: center;
+	color: var(--text);
+	background: var(--surface);
 	border: 1px solid var(--border);
-	border-radius: 999px;
+	border-radius: 12px;
 	font: inherit;
 	cursor: pointer;
-	transition: color 0.2s, background 0.2s, border-color 0.2s;
+	transition: color 0.2s, background 0.2s, border-color 0.2s, transform 0.2s;
 }
 
-.gallery-filter:hover,
-.gallery-filter.active {
-	color: var(--secondary);
-	background: var(--accent);
+.gallery-sort-toggle span {
+	font-size: 1.8rem;
+	line-height: 0.6;
+	transform: translateY(-0.15rem);
+}
+
+.gallery-sort-toggle:hover,
+.gallery-sort-toggle[aria-expanded="true"] {
+	color: var(--accent);
 	border-color: var(--accent);
+	background: var(--surface-2);
 }
 
-.gallery-filter:focus-visible {
+.gallery-sort-toggle:focus-visible,
+.gallery-sort-option:focus-visible {
 	outline: 2px solid var(--accent);
 	outline-offset: 3px;
+}
+
+.gallery-sort-menu {
+	position: absolute;
+	top: calc(100% + 0.5rem);
+	right: 0;
+	display: grid;
+	min-width: 10rem;
+	gap: 0.25rem;
+	padding: 0.45rem;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 14px;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.gallery-sort-menu[hidden] {
+	display: none;
+}
+
+.gallery-sort-option {
+	padding: 0.65rem 0.8rem;
+	color: var(--text-muted);
+	background: transparent;
+	border: 0;
+	border-radius: 9px;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition: color 0.2s, background 0.2s;
+}
+
+.gallery-sort-option:hover,
+.gallery-sort-option[aria-pressed="true"] {
+	color: var(--secondary);
+	background: var(--accent);
 }
 
 .gallery-grid {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 1.25rem;
+}
+
+.gallery-grid > .gallery-empty {
+	grid-column: 1 / -1;
 }
 
 .gallery-card {
@@ -781,7 +947,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 	margin: 0 0 4px auto;
 	padding: 0.45rem 0.8rem;
 	border: 1px solid transparent;
-	border-radius: 999px;
+	border-radius: 12px;
 	background: transparent;
 	color: var(--text);
 	font: inherit;
@@ -801,6 +967,14 @@ Kelas ini ditambahkan JS saat halaman digulir
 @media (max-width: 1000px) {
 	.achievement-list {
 		grid-template-columns: 1fr;
+	}
+
+	.ai-img .ai-logo {
+		height: 28px;
+	}
+
+	.ai-img .ai-logo-notebooklm {
+		height: 18px;
 	}
 }
 
@@ -873,7 +1047,7 @@ Kelas ini ditambahkan JS saat halaman digulir
 	justify-content: center;
 	padding: 0.4rem 0.85rem;
 	border: 1px solid var(--border);
-	border-radius: 8px;
+	border-radius: 12px;
 	background: rgba(255, 255, 255, 0.02);
 	color: var(--text-muted);
 	font-size: 0.8rem;
@@ -904,55 +1078,73 @@ Kelas ini ditambahkan JS saat halaman digulir
 
 @media (max-width: 800px) {
 	:root {
-		--header-h: 64px;
+		--header-h: 72px;
+	}
+
+	.header {
+		top: 0.75rem;
+		padding-inline: 0.75rem;
+	}
+
+	.nav {
+		width: 100%;
+		max-width: 560px;
+		gap: 0.75rem;
+		padding: 0.4rem 0.5rem 0.4rem 0.65rem;
 	}
 
 	.nav-toggle {
-		display: block;
+		display: inline-flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 5px;
+		width: 40px;
+		height: 40px;
+		flex-shrink: 0;
+	}
+
+	.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+		transform: translateY(7px) rotate(45deg);
+	}
+	.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+		opacity: 0;
+		transform: scaleX(0);
+	}
+	.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+		transform: translateY(-7px) rotate(-45deg);
 	}
 
 	.nav-menu {
 		display: none;
 		position: absolute;
-		top: calc(100% + 0.5rem);
+		top: calc(100% + 0.55rem);
 		right: 0;
-		width: min(320px, 100%);
+		width: min(260px, 100%);
 		flex-direction: column;
-		gap: 0;
-		padding: 0.5rem 1rem;
-		background: var(--surface);
-		border: 1px solid var(--border);
-		border-radius: 12px;
-		box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+		align-items: stretch;
+		gap: 0.25rem;
+		padding: 0.5rem;
+		background: rgba(24, 27, 20, 0.94);
+		backdrop-filter: blur(16px);
+		-webkit-backdrop-filter: blur(16px);
+		border: 1px solid rgba(245, 247, 236, 0.12);
+		border-radius: 20px;
+		box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
 	}
 
 	.nav-menu.open {
 		display: flex;
 	}
 
-	.nav-menu li + li {
-		border-top: 1px solid var(--border);
-	}
-
 	.nav-link {
 		display: block;
-		padding: 0.85rem 0;
-	}
-
-	.nav-link::after {
-		bottom: 0.45rem;
-	}
-
-	.nav > div h3 {
-		font-size: 1.2rem;
-	}
-
-	.nav > div p {
-		font-size: 0.75rem;
+		padding: 0.7rem 0.95rem;
+		border-radius: 12px;
 	}
 
 	.hero h1 {
-		font-size: clamp(2.25rem, 7vw, 3.5rem);
+		font-size: clamp(2.75rem, 8vw, 4rem);
 	}
 
 	.soft-img,
@@ -965,8 +1157,42 @@ Kelas ini ditambahkan JS saat halaman digulir
 		height: 56px;
 	}
 
+	.ai-marquee {
+		overflow: hidden;
+		cursor: pointer;
+	}
+
+	.ai-marquee:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 4px;
+	}
+
+	.ai-marquee-track {
+		width: max-content;
+		justify-content: flex-start;
+		animation: ai-marquee-scroll 30s linear infinite;
+	}
+
+	.ai-marquee.is-paused .ai-marquee-track {
+		animation-play-state: paused;
+	}
+
+	.ai-img {
+		flex: 0 0 auto;
+		flex-wrap: nowrap;
+		padding-right: 1.5rem;
+	}
+
+	.ai-img[aria-hidden="true"] {
+		display: flex;
+	}
+
 	.ai-img .ai-logo {
-		height: 36px;
+		height: 24px;
+	}
+
+	.ai-img .ai-logo-notebooklm {
+		height: 16px;
 	}
 
 	.about-border {
@@ -1009,13 +1235,30 @@ Kelas ini ditambahkan JS saat halaman digulir
 		width: min(100% - 2rem, 1350px);
 	}
 
+	.nav-brand {
+		gap: 0.5rem;
+	}
+
+	.nav-brand-icon {
+		width: 30px;
+		height: 30px;
+	}
+
+	.nav-brand-text h4 {
+		font-size: 0.96rem;
+	}
+
+	.nav-brand-text p {
+		font-size: 0.68rem;
+	}
+
 	.hero {
 		min-height: 100vh;
 		min-height: 100svh;
 	}
 
 	.hero h1 {
-		font-size: clamp(2rem, 10vw, 2.75rem);
+		font-size: clamp(2.4rem, 10vw, 3.2rem);
 	}
 
 	.hero p {
@@ -1065,10 +1308,6 @@ Kelas ini ditambahkan JS saat halaman digulir
 		font-size: 0.95rem;
 	}
 
-	.soft-card {
-		padding: 1rem;
-	}
-
 	.soft-carousel {
 		display: block;
 	}
@@ -1103,7 +1342,11 @@ Kelas ini ditambahkan JS saat halaman digulir
 	}
 
 	.ai-img .ai-logo {
-		height: 30px;
+		height: 20px;
+	}
+
+	.ai-img .ai-logo-notebooklm {
+		height: 14px;
 	}
 
 	.achievement-section,
@@ -1113,6 +1356,31 @@ Kelas ini ditambahkan JS saat halaman digulir
 
 	.achievement-card {
 		padding: 12px;
+	}
+}
+
+@media (max-width: 800px) and (prefers-reduced-motion: reduce) {
+	.ai-marquee {
+		overflow: visible;
+		cursor: default;
+	}
+
+	.ai-marquee-track {
+		width: 100%;
+		flex-direction: column;
+		animation: none;
+	}
+
+	.ai-img {
+		width: 100%;
+		flex: 0 0 auto;
+		flex-wrap: wrap;
+		justify-content: center;
+		padding-right: 0;
+	}
+
+	.ai-img[aria-hidden="true"] {
+		display: none;
 	}
 
 	.achievement-image img {
