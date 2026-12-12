@@ -6,7 +6,9 @@ Aplikasi membaca konfigurasi database dan kredensial login admin melalui `includ
    - `../portfolio-config.php`
    - `../config.php`
 2. Environment variable (`DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`, `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`).
-3. Khusus database di lokal XAMPP (jika file konfigurasi di luar folder proyek belum dibuat): otomatis memakai `localhost`, user `root`, password kosong, dan database `db_maulana`.
+3. Khusus database di lokal XAMPP (jika file konfigurasi di luar folder proyek belum dibuat): otomatis memakai `localhost`, user `root`, password kosong, dan database `db_portfolio`.
+
+Jalankan `database/database.sql` pada database yang dikonfigurasi untuk membuat tabel `gallery` dan `achievement`. Keduanya dapat dikelola dari dashboard admin.
 
 ## 1. Membuat Hash Password Admin
 

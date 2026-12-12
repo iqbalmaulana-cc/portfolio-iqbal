@@ -24,6 +24,7 @@ ob_start();
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="../css/style.css">
+	<link rel="stylesheet" href="../css/responsive.css">
 	<link rel="stylesheet" href="assets/admin.css">
 </head>
 <body class="admin-body">
@@ -86,6 +87,45 @@ function hapusFileGaleri($filePath)
 	return true;
 }
 
+function hapusFileAchievement($filePath)
+{
+	if (!is_string($filePath) || !preg_match('~^assets/achievement/[^/\\\\]+$~D', $filePath)) {
+		error_log('Path file achievement tidak valid saat penghapusan.');
+		return false;
+	}
+
+	$direktoriAssets = realpath(__DIR__ . '/../assets');
+	$direktoriAchievement = realpath(__DIR__ . '/../assets/achievement');
+	if ($direktoriAchievement === false) {
+		return true;
+	}
+	if ($direktoriAssets === false
+		|| strpos($direktoriAchievement, $direktoriAssets . DIRECTORY_SEPARATOR) !== 0) {
+		error_log('Direktori achievement berada di luar assets.');
+		return false;
+	}
+
+	$pathFile = $direktoriAchievement . DIRECTORY_SEPARATOR . substr($filePath, strlen('assets/achievement/'));
+	if (!file_exists($pathFile) && !is_link($pathFile)) {
+		return true;
+	}
+
+	$pathFileNyata = realpath($pathFile);
+	if ($pathFileNyata === false
+		|| strpos($pathFileNyata, $direktoriAchievement . DIRECTORY_SEPARATOR) !== 0
+		|| !is_file($pathFileNyata)) {
+		error_log('File achievement berada di luar direktori yang diizinkan atau bukan file biasa.');
+		return false;
+	}
+
+	if (!unlink($pathFileNyata)) {
+		error_log('Penghapusan file achievement gagal: ' . $pathFileNyata);
+		return false;
+	}
+
+	return true;
+}
+
 // Pesan hasil operasi CRUD
 $pesan = '';
 $jenisPesan = '';
@@ -112,8 +152,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $editData === null && isset($_POST[
 	$stmt->close();
 }
 
-// Tambah atau ubah data
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['hapus'])) {
+// Tambah atau ubah data galeri
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['simpan_galeri'])) {
 	$kategori = isset($_POST['kategori']) && is_string($_POST['kategori']) ? trim($_POST['kategori']) : '';
 	$orientasi = isset($_POST['orientasi']) && is_string($_POST['orientasi']) ? trim($_POST['orientasi']) : '';
 	$sumberEdit = isset($_POST['sumber_edit']) && is_string($_POST['sumber_edit']) ? trim($_POST['sumber_edit']) : '';
@@ -366,18 +406,333 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['hapus'])) {
 	exit;
 }
 
+$editAchievementData = null;
+if (isset($_GET['ubah_achievement']) && is_scalar($_GET['ubah_achievement'])) {
+	$idAchievementEdit = (int) $_GET['ubah_achievement'];
+	if ($idAchievementEdit > 0) {
+		try {
+			$stmt = $mysqli->prepare('SELECT id, file_path, header, paragraph FROM achievement WHERE id = ?');
+			if ($stmt) {
+				$stmt->bind_param('i', $idAchievementEdit);
+				if ($stmt->execute()) {
+					$result = $stmt->get_result();
+					$editAchievementData = $result->fetch_assoc();
+					if ($editAchievementData === null) {
+						$pesan = 'Data achievement yang akan diubah tidak ditemukan.';
+						$jenisPesan = 'error';
+					}
+				} else {
+					$pesan = 'Data achievement gagal diperiksa.';
+					$jenisPesan = 'error';
+					error_log('Pemeriksaan achievement gagal: ' . $stmt->error);
+				}
+				$stmt->close();
+			} else {
+				$pesan = 'Data achievement gagal diperiksa.';
+				$jenisPesan = 'error';
+				error_log('Pemeriksaan achievement gagal: ' . $mysqli->error);
+			}
+		} catch (mysqli_sql_exception $exception) {
+			$pesan = 'Data achievement gagal diperiksa.';
+			$jenisPesan = 'error';
+			error_log('Pemeriksaan achievement gagal: ' . $exception->getMessage());
+		}
+	}
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['simpan_achievement'])) {
+	$idAchievement = isset($_POST['achievement_id']) && is_scalar($_POST['achievement_id'])
+		? (int) $_POST['achievement_id']
+		: 0;
+	$headerAchievement = isset($_POST['achievement_header']) && is_string($_POST['achievement_header'])
+		? trim($_POST['achievement_header'])
+		: '';
+	$paragraphAchievement = isset($_POST['achievement_paragraph']) && is_string($_POST['achievement_paragraph'])
+		? trim($_POST['achievement_paragraph'])
+		: '';
+	$achievementLama = null;
+	$filePathAchievement = '';
+	$fileAchievementTersimpan = '';
+
+	if ($idAchievement > 0) {
+		$stmt = null;
+		try {
+			$stmt = $mysqli->prepare('SELECT id, file_path, header, paragraph FROM achievement WHERE id = ?');
+			if ($stmt) {
+				$stmt->bind_param('i', $idAchievement);
+				if ($stmt->execute()) {
+					$result = $stmt->get_result();
+					$achievementLama = $result->fetch_assoc();
+				} else {
+					error_log('Pemeriksaan achievement untuk diubah gagal: ' . $stmt->error);
+				}
+			} else {
+				error_log('Pemeriksaan achievement untuk diubah gagal: ' . $mysqli->error);
+			}
+		} catch (mysqli_sql_exception $exception) {
+			error_log('Pemeriksaan achievement untuk diubah gagal: ' . $exception->getMessage());
+		}
+		if ($stmt instanceof mysqli_stmt) {
+			$stmt->close();
+		}
+
+		if ($achievementLama === null) {
+			$pesan = 'Data achievement yang akan diubah tidak ditemukan.';
+			$jenisPesan = 'error';
+		} else {
+			$editAchievementData = $achievementLama;
+			$filePathAchievement = $achievementLama['file_path'];
+		}
+	}
+
+	$judulTerlaluPanjang = preg_match('/^.{101}/us', $headerAchievement);
+	$deskripsiTerlaluPanjang = preg_match('/^.{501}/us', $paragraphAchievement);
+	if ($jenisPesan === '' && ($headerAchievement === '' || $judulTerlaluPanjang !== 0)) {
+		$pesan = 'Judul achievement wajib diisi dan maksimal 100 karakter.';
+		$jenisPesan = 'error';
+	} elseif ($jenisPesan === '' && ($paragraphAchievement === '' || $deskripsiTerlaluPanjang !== 0)) {
+		$pesan = 'Deskripsi achievement wajib diisi dan maksimal 500 karakter.';
+		$jenisPesan = 'error';
+	}
+
+	$unggahanAchievement = $_FILES['achievement_image'] ?? null;
+	$errorUnggahAchievement = is_array($unggahanAchievement)
+		&& isset($unggahanAchievement['error'])
+		&& is_int($unggahanAchievement['error'])
+		? $unggahanAchievement['error']
+		: -1;
+
+	if ($jenisPesan === '' && $errorUnggahAchievement === UPLOAD_ERR_NO_FILE) {
+		if ($idAchievement === 0) {
+			$pesan = 'Pilih gambar achievement yang akan ditambahkan.';
+			$jenisPesan = 'error';
+		}
+	} elseif ($jenisPesan === '' && $errorUnggahAchievement !== UPLOAD_ERR_OK) {
+		switch ($errorUnggahAchievement) {
+			case UPLOAD_ERR_INI_SIZE:
+			case UPLOAD_ERR_FORM_SIZE:
+				$pesan = 'Ukuran file melebihi batas unggahan server.';
+				break;
+			case UPLOAD_ERR_PARTIAL:
+				$pesan = 'File hanya terunggah sebagian. Silakan coba lagi.';
+				break;
+			default:
+				$pesan = 'File gambar gagal diunggah. Silakan coba lagi.';
+		}
+		$jenisPesan = 'error';
+	} elseif ($jenisPesan === '' && $errorUnggahAchievement === UPLOAD_ERR_OK) {
+		$batasUkuranAchievement = 5 * 1024 * 1024;
+		$ukuranAchievement = isset($unggahanAchievement['size']) && is_int($unggahanAchievement['size'])
+			? $unggahanAchievement['size']
+			: 0;
+		$lokasiSementaraAchievement = isset($unggahanAchievement['tmp_name']) && is_string($unggahanAchievement['tmp_name'])
+			? $unggahanAchievement['tmp_name']
+			: '';
+
+		if ($ukuranAchievement > $batasUkuranAchievement) {
+			$pesan = 'Ukuran gambar maksimal 5 MB.';
+			$jenisPesan = 'error';
+		} elseif ($lokasiSementaraAchievement === '' || !is_uploaded_file($lokasiSementaraAchievement)) {
+			$pesan = 'File gambar tidak valid.';
+			$jenisPesan = 'error';
+		} else {
+			$tipeAchievement = (new finfo(FILEINFO_MIME_TYPE))->file($lokasiSementaraAchievement);
+			$detailAchievement = @getimagesize($lokasiSementaraAchievement);
+			$ekstensiAchievement = [
+				'image/jpeg' => 'jpg',
+				'image/png' => 'png',
+				'image/gif' => 'gif',
+				'image/webp' => 'webp',
+			];
+
+			if (!is_string($tipeAchievement)
+				|| !isset($ekstensiAchievement[$tipeAchievement])
+				|| $detailAchievement === false) {
+				$pesan = 'Format gambar harus JPEG, PNG, GIF, atau WebP.';
+				$jenisPesan = 'error';
+			} else {
+				$direktoriAssets = realpath(__DIR__ . '/../assets');
+				$direktoriAchievement = __DIR__ . '/../assets/achievement';
+				if (!is_dir($direktoriAchievement)
+					&& !mkdir($direktoriAchievement, 0755, true)
+					&& !is_dir($direktoriAchievement)) {
+					$pesan = 'Folder tujuan gambar achievement tidak dapat dibuat.';
+					$jenisPesan = 'error';
+				} elseif (is_link($direktoriAchievement)) {
+					$pesan = 'Folder tujuan gambar achievement tidak valid.';
+					$jenisPesan = 'error';
+				} else {
+					$direktoriAchievementNyata = realpath($direktoriAchievement);
+					if ($direktoriAssets === false
+						|| $direktoriAchievementNyata === false
+						|| strpos($direktoriAchievementNyata, $direktoriAssets . DIRECTORY_SEPARATOR) !== 0) {
+						$pesan = 'Folder tujuan gambar achievement tidak valid.';
+						$jenisPesan = 'error';
+					} else {
+						$namaAchievement = 'achievement-' . bin2hex(random_bytes(16)) . '.' . $ekstensiAchievement[$tipeAchievement];
+						$tujuanAchievement = $direktoriAchievementNyata . DIRECTORY_SEPARATOR . $namaAchievement;
+						if (!move_uploaded_file($lokasiSementaraAchievement, $tujuanAchievement)) {
+							$pesan = 'Gambar gagal disimpan ke folder achievement.';
+							$jenisPesan = 'error';
+						} else {
+							$fileAchievementTersimpan = $tujuanAchievement;
+							$filePathAchievement = 'assets/achievement/' . $namaAchievement;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	if ($jenisPesan === '') {
+		$stmt = null;
+		$berhasilSimpanAchievement = false;
+		try {
+			if ($idAchievement > 0) {
+				$stmt = $mysqli->prepare('UPDATE achievement SET file_path = ?, header = ?, paragraph = ? WHERE id = ?');
+				if ($stmt) {
+					$stmt->bind_param('sssi', $filePathAchievement, $headerAchievement, $paragraphAchievement, $idAchievement);
+				}
+			} else {
+				$stmt = $mysqli->prepare('INSERT INTO achievement (file_path, header, paragraph) VALUES (?, ?, ?)');
+				if ($stmt) {
+					$stmt->bind_param('sss', $filePathAchievement, $headerAchievement, $paragraphAchievement);
+				}
+			}
+
+			if ($stmt) {
+				$berhasilSimpanAchievement = $stmt->execute();
+				if (!$berhasilSimpanAchievement) {
+					error_log('Penyimpanan achievement gagal: ' . $stmt->error);
+				}
+			} else {
+				error_log('Penyimpanan achievement gagal: ' . $mysqli->error);
+			}
+		} catch (mysqli_sql_exception $exception) {
+			error_log('Penyimpanan achievement gagal: ' . $exception->getMessage());
+		}
+
+		if ($stmt instanceof mysqli_stmt) {
+			$stmt->close();
+		}
+
+		if ($berhasilSimpanAchievement) {
+			if ($idAchievement > 0
+				&& $fileAchievementTersimpan !== ''
+				&& !hapusFileAchievement($achievementLama['file_path'])) {
+				$pesan = 'Achievement berhasil diperbarui, tetapi gambar lama gagal dihapus.';
+				$jenisPesan = 'error';
+			} else {
+				$pesan = $idAchievement > 0 ? 'Achievement berhasil diperbarui.' : 'Achievement berhasil ditambahkan.';
+				$jenisPesan = 'success';
+			}
+		} else {
+			$pesan = $idAchievement > 0 ? 'Achievement gagal diperbarui.' : 'Achievement gagal ditambahkan.';
+			$jenisPesan = 'error';
+			if ($fileAchievementTersimpan !== '' && !unlink($fileAchievementTersimpan)) {
+				error_log('Pembersihan gambar achievement setelah kegagalan database gagal: ' . $fileAchievementTersimpan);
+			}
+		}
+
+		header('Location: dashboard.php?pesan=' . urlencode($pesan) . '&jenis=' . urlencode($jenisPesan));
+		exit;
+	}
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['hapus_achievement'])) {
+	$idHapusAchievement = is_scalar($_POST['hapus_achievement'])
+		? (int) $_POST['hapus_achievement']
+		: 0;
+	$filePathHapusAchievement = null;
+	$berhasilMemeriksaAchievement = false;
+
+	if ($idHapusAchievement > 0) {
+		try {
+			$stmt = $mysqli->prepare('SELECT file_path FROM achievement WHERE id = ?');
+			if ($stmt) {
+				$stmt->bind_param('i', $idHapusAchievement);
+				$berhasilMemeriksaAchievement = $stmt->execute();
+				if ($berhasilMemeriksaAchievement) {
+					$result = $stmt->get_result();
+					$dataHapusAchievement = $result->fetch_assoc();
+					$filePathHapusAchievement = $dataHapusAchievement['file_path'] ?? null;
+				} else {
+					error_log('Pemeriksaan achievement untuk penghapusan gagal: ' . $stmt->error);
+				}
+				$stmt->close();
+			} else {
+				error_log('Pemeriksaan achievement untuk penghapusan gagal: ' . $mysqli->error);
+			}
+		} catch (mysqli_sql_exception $exception) {
+			error_log('Pemeriksaan achievement untuk penghapusan gagal: ' . $exception->getMessage());
+		}
+	}
+
+	if ($idHapusAchievement <= 0 || !$berhasilMemeriksaAchievement) {
+		$pesan = 'Data achievement gagal diperiksa.';
+		$jenisPesan = 'error';
+	} elseif ($filePathHapusAchievement === null) {
+		$pesan = 'Data achievement yang akan dihapus tidak ditemukan.';
+		$jenisPesan = 'error';
+	} else {
+		$berhasilHapusAchievement = false;
+		try {
+			$stmt = $mysqli->prepare('DELETE FROM achievement WHERE id = ?');
+			if ($stmt) {
+				$stmt->bind_param('i', $idHapusAchievement);
+				$berhasilHapusAchievement = $stmt->execute();
+				if (!$berhasilHapusAchievement) {
+					error_log('Penghapusan achievement gagal: ' . $stmt->error);
+				}
+				$stmt->close();
+			} else {
+				error_log('Penghapusan achievement gagal: ' . $mysqli->error);
+			}
+		} catch (mysqli_sql_exception $exception) {
+			error_log('Penghapusan achievement gagal: ' . $exception->getMessage());
+		}
+
+		if ($berhasilHapusAchievement && hapusFileAchievement($filePathHapusAchievement)) {
+			$pesan = 'Achievement berhasil dihapus.';
+			$jenisPesan = 'success';
+		} elseif ($berhasilHapusAchievement) {
+			$pesan = 'Achievement berhasil dihapus, tetapi file gambar lama gagal dihapus.';
+			$jenisPesan = 'error';
+		} else {
+			$pesan = 'Achievement gagal dihapus.';
+			$jenisPesan = 'error';
+		}
+	}
+
+	header('Location: dashboard.php?pesan=' . urlencode($pesan) . '&jenis=' . urlencode($jenisPesan));
+	exit;
+}
+
 if (isset($_GET['pesan'])) {
 	$pesan = $_GET['pesan'];
 	$jenisPesan = $_GET['jenis'] ?? '';
 }
 
 $dataGaleri = $mysqli->query('SELECT id, file_path, kategori, orientasi, sumber_edit FROM gallery ORDER BY id DESC');
+$dataAchievement = false;
+try {
+	$dataAchievement = $mysqli->query('SELECT id, file_path, header, paragraph FROM achievement ORDER BY id ASC');
+	if ($dataAchievement === false) {
+		error_log('Pemuatan data achievement pada dashboard gagal: ' . $mysqli->error);
+		$pesan = 'Data achievement gagal dimuat. Pastikan tabel achievement sudah tersedia.';
+		$jenisPesan = 'error';
+	}
+} catch (mysqli_sql_exception $exception) {
+	error_log('Pemuatan data achievement pada dashboard gagal: ' . $exception->getMessage());
+	$pesan = 'Data achievement gagal dimuat. Pastikan tabel achievement sudah tersedia.';
+	$jenisPesan = 'error';
+}
 ?>
 
 <main class="admin-container">
 	<a class="admin-back" href="../index.php">&larr; Kembali ke Portfolio</a>
 	<h1 class="admin-title">Admin Dashboard</h1>
-	<p class="admin-subtitle">Kelola data section galeri</p>
+	<p class="admin-subtitle">Kelola data section galeri dan achievement</p>
 	<form method="post" action="logout.php">
 		<input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($tokenLogout, ENT_QUOTES, 'UTF-8'); ?>">
 		<button class="admin-btn secondary" type="submit">Keluar</button>
@@ -393,6 +748,7 @@ $dataGaleri = $mysqli->query('SELECT id, file_path, kategori, orientasi, sumber_
 		<h2><?php echo $editData ? 'Ubah Data' : 'Tambah Data'; ?></h2>
 		<form class="admin-form" method="post" enctype="multipart/form-data">
 			<input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($tokenLogout, ENT_QUOTES, 'UTF-8'); ?>">
+			<input type="hidden" name="simpan_galeri" value="1">
 			<?php if ($editData): ?>
 				<input type="hidden" name="id" value="<?php echo (int) $editData['id']; ?>">
 			<?php endif; ?>
@@ -485,6 +841,113 @@ $dataGaleri = $mysqli->query('SELECT id, file_path, kategori, orientasi, sumber_
 				<?php else: ?>
 					<tr>
 						<td colspan="6">Belum ada data galeri.</td>
+					</tr>
+				<?php endif; ?>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<section class="admin-card">
+		<h2><?php echo $editAchievementData ? 'Ubah Achievement' : 'Tambah Achievement'; ?></h2>
+		<form class="admin-form" method="post" enctype="multipart/form-data">
+			<input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($tokenLogout, ENT_QUOTES, 'UTF-8'); ?>">
+			<input type="hidden" name="simpan_achievement" value="1">
+			<?php if ($editAchievementData): ?>
+				<input type="hidden" name="achievement_id" value="<?php echo (int) $editAchievementData['id']; ?>">
+			<?php endif; ?>
+
+			<label>
+				Judul
+				<input
+					type="text"
+					name="achievement_header"
+					maxlength="100"
+					required
+					value="<?php echo htmlspecialchars(
+						is_string($_POST['achievement_header'] ?? null)
+							? $_POST['achievement_header']
+							: ($editAchievementData['header'] ?? ''),
+						ENT_QUOTES,
+						'UTF-8'
+					); ?>">
+				<small>Maksimal 100 karakter.</small>
+			</label>
+
+			<label>
+				Deskripsi
+				<textarea name="achievement_paragraph" maxlength="500" required><?php echo htmlspecialchars(
+					is_string($_POST['achievement_paragraph'] ?? null)
+						? $_POST['achievement_paragraph']
+						: ($editAchievementData['paragraph'] ?? ''),
+					ENT_QUOTES,
+					'UTF-8'
+				); ?></textarea>
+				<small>Maksimal 500 karakter.</small>
+			</label>
+
+			<label>
+				Pilih File Gambar
+				<input type="file" name="achievement_image" accept="image/jpeg,image/png,image/gif,image/webp" <?php echo $editAchievementData ? '' : 'required'; ?>>
+				<small>Maksimal 5 MB. Format: JPEG, PNG, GIF, atau WebP.</small>
+				<?php if ($editAchievementData): ?>
+					<small>Gambar saat ini: <?php echo htmlspecialchars($editAchievementData['file_path'], ENT_QUOTES, 'UTF-8'); ?>. Kosongkan jika tidak ingin mengganti.</small>
+				<?php endif; ?>
+			</label>
+
+			<div class="admin-actions">
+				<button class="admin-btn primary" type="submit">
+					<?php echo $editAchievementData ? 'Simpan Perubahan' : 'Tambah Achievement'; ?>
+				</button>
+				<?php if ($editAchievementData): ?>
+					<a class="admin-btn secondary" href="dashboard.php">Batal</a>
+				<?php endif; ?>
+			</div>
+		</form>
+	</section>
+
+	<section class="admin-card">
+		<h2>Data Achievement</h2>
+		<div class="admin-table-wrap">
+			<table class="admin-table">
+				<thead>
+					<tr>
+						<th>ID</th>
+						<th>Gambar</th>
+						<th>Judul</th>
+						<th>Deskripsi</th>
+						<th>Aksi</th>
+					</tr>
+				</thead>
+				<tbody>
+				<?php if ($dataAchievement instanceof mysqli_result && $dataAchievement->num_rows > 0): ?>
+					<?php while ($data = $dataAchievement->fetch_assoc()): ?>
+						<tr>
+							<td><?php echo (int) $data['id']; ?></td>
+							<td>
+								<img
+									class="achievement-admin-thumb"
+									src="../<?php echo htmlspecialchars($data['file_path'], ENT_QUOTES, 'UTF-8'); ?>"
+									alt="<?php echo htmlspecialchars($data['header'], ENT_QUOTES, 'UTF-8'); ?>">
+							</td>
+							<td><?php echo htmlspecialchars($data['header'], ENT_QUOTES, 'UTF-8'); ?></td>
+							<td class="achievement-admin-description"><?php echo nl2br(htmlspecialchars($data['paragraph'], ENT_QUOTES, 'UTF-8')); ?></td>
+							<td class="admin-row-actions">
+								<a href="dashboard.php?ubah_achievement=<?php echo (int) $data['id']; ?>">Ubah</a>
+								<form method="post" action="dashboard.php" onsubmit="return confirm('Hapus achievement ini?');">
+									<input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($tokenLogout, ENT_QUOTES, 'UTF-8'); ?>">
+									<button class="delete" type="submit" name="hapus_achievement" value="<?php echo (int) $data['id']; ?>">Hapus</button>
+								</form>
+							</td>
+						</tr>
+					<?php endwhile; ?>
+				<?php elseif ($dataAchievement instanceof mysqli_result): ?>
+					<tr>
+						<td colspan="5">Belum ada data achievement.</td>
+					</tr>
+				<?php else: ?>
+					<tr>
+						<td colspan="5">Data achievement gagal dimuat.</td>
 					</tr>
 				<?php endif; ?>
 				</tbody>

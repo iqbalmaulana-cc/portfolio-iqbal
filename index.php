@@ -1,3 +1,21 @@
+<?php
+require_once __DIR__ . '/includes/koneksi.php';
+
+$achievementData = false;
+$achievementQueryFailed = !($mysqli instanceof mysqli);
+if ($mysqli instanceof mysqli) {
+	try {
+		$achievementData = $mysqli->query('SELECT id, file_path, header, paragraph FROM achievement ORDER BY id ASC');
+		$achievementQueryFailed = $achievementData === false;
+		if ($achievementQueryFailed) {
+			error_log('Query achievement gagal: ' . $mysqli->error);
+		}
+	} catch (mysqli_sql_exception $exception) {
+		error_log('Query achievement gagal: ' . $exception->getMessage());
+		$achievementQueryFailed = true;
+	}
+}
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -17,6 +35,7 @@
 
 	<!-- Tautan gaya -->
 	<link rel="stylesheet" href="css/style.css">
+	<link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 	<header class="header" id="header">
@@ -198,35 +217,29 @@
 		<section class="achievement-section" id="achievements">
 			<div class="container">
 				<div class="achievement-list">
-					<!-- Lomba PULDAPII Muslim Edufest 2026 -->
-					<article class="achievement-card reveal">
-						<div class="achievement-image">
-							<img src="assets/images/poster-puldapii.webp" alt="Poster PULDAPII Muslim Edufest 2026">
-						</div>
-						<div class="achievement-text">
-							<h2><span class="accent">2nd Place</span> — Digital Poster Design</h2>
-							<p class="achievement-description" id="achievement-description-puldapii">
-								Meraih Juara II dalam kategori Desain Poster Digital pada ajang PULDAPII 
-								Muslim Edufest 2026 yang diselenggarakan di ICE BSD City, Tangerang.
-							</p>
-							<button class="achievement-details" type="button" aria-controls="achievement-description-puldapii" aria-expanded="false" hidden>Details</button>
-						</div>
-					</article>
-					
-					<!-- Perancang Logo Perpustakaan -->
-					<article class="achievement-card reveal">
-						<div class="achievement-image">
-							<img src="assets/images/perpustakaan.webp" alt="Logo Perpustakaan Ibnu Abbas As Salafy">
-						</div>
-						<div class="achievement-text">
-							<h2>Logo Designer</h2>
-							<p class="achievement-description" id="achievement-description-library">
-								Merancang logo resmi milik Perpustakaan Ibnu Abbas As Salafy pada usia 17 tahun. 
-								Karya tersebut terpilih untuk merepresentasikan identitas visual perpustakaan.
-							</p>
-							<button class="achievement-details" type="button" aria-controls="achievement-description-library" aria-expanded="false" hidden>Details</button>
-						</div>
-					</article>
+					<?php if ($achievementData instanceof mysqli_result && $achievementData->num_rows > 0): ?>
+						<?php while ($achievement = $achievementData->fetch_assoc()): ?>
+							<?php $achievementId = (int) $achievement['id']; ?>
+							<article class="achievement-card reveal">
+								<div class="achievement-image">
+									<img src="<?php echo htmlspecialchars($achievement['file_path'], ENT_QUOTES, 'UTF-8'); ?>"
+										alt="<?php echo htmlspecialchars($achievement['header'], ENT_QUOTES, 'UTF-8'); ?>"
+										loading="lazy">
+								</div>
+								<div class="achievement-text">
+									<h2><?php echo htmlspecialchars($achievement['header'], ENT_QUOTES, 'UTF-8'); ?></h2>
+									<p class="achievement-description" id="achievement-description-<?php echo $achievementId; ?>">
+										<?php echo nl2br(htmlspecialchars($achievement['paragraph'], ENT_QUOTES, 'UTF-8')); ?>
+									</p>
+									<button class="achievement-details" type="button" aria-controls="achievement-description-<?php echo $achievementId; ?>" aria-expanded="false" hidden>Details</button>
+								</div>
+							</article>
+						<?php endwhile; ?>
+					<?php elseif ($achievementQueryFailed): ?>
+						<p class="achievement-empty">Data pencapaian belum dapat dimuat saat ini.</p>
+					<?php else: ?>
+						<p class="achievement-empty">Belum ada data pencapaian.</p>
+					<?php endif; ?>
 
 					<!-- Pola pikir pekerja kreatif -->
 					<blockquote class="achievement-mindset reveal">

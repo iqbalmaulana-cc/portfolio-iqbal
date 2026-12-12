@@ -55,7 +55,7 @@ function muatKonfigurasiAplikasi()
 		'db_host' => $ambilNilai('db_host', 'DB_HOST', $pakaiDefaultLokal ? 'localhost' : ''),
 		'db_user' => $ambilNilai('db_user', 'DB_USER', $pakaiDefaultLokal ? 'root' : ''),
 		'db_pass' => $passwordDb,
-		'db_name' => $ambilNilai('db_name', 'DB_NAME', $pakaiDefaultLokal ? 'db_maulana' : ''),
+		'db_name' => $ambilNilai('db_name', 'DB_NAME', $pakaiDefaultLokal ? 'db_portfolio' : ''),
 		'admin_username' => $ambilNilai('admin_username', 'ADMIN_USERNAME', ''),
 		'admin_password_hash' => $ambilNilai('admin_password_hash', 'ADMIN_PASSWORD_HASH', ''),
 	];
