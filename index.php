@@ -40,7 +40,7 @@
 			<ul class="nav-menu" id="navMenu">
 				<li><a href="#home" class="nav-link">Home</a></li>
 				<li><a href="#about" class="nav-link">About</a></li>
-				<li><a href="#achievements" class="nav-link">Achievement</a></li>
+				<li><a href="#achievements" class="nav-link">Achievements</a></li>
 				<li><a href="#gallery" class="nav-link">Gallery</a></li>
 				<li><a href="#contact" class="nav-link">Contact</a></li>
 			</ul>
