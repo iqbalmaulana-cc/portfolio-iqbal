@@ -1,3 +1,4 @@
+// config.php : membaca kredensial dari file di luar folder proyek
 <?php
 // Memuat konfigurasi database dan kredensial admin dari satu file di luar public_html
 function muatKonfigurasiAplikasi()

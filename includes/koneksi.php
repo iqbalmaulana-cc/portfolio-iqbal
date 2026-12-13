@@ -1,3 +1,4 @@
+// koneksi.php : membuka koneksi ke MySQL (kredensial TIDAK ditulis di sini)
 <?php
 require_once __DIR__ . '/config.php';
 
