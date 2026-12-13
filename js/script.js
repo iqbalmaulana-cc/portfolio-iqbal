@@ -138,11 +138,11 @@ if (aiMarquee) {
 }
 
 /* ========== 3. ANIMASI MUNCUL SAAT DIGULIR ========== */
-// Anak dari elemen [data-stagger] muncul bergantian (jeda 100ms per item)
+// Anak dari elemen [data-stagger] muncul bergantian (jeda 50ms per item)
 document.querySelectorAll('[data-stagger]').forEach(parent => {
   [...parent.children].forEach((child, i) => {
     child.classList.add('reveal');
-    child.style.transitionDelay = `${i * 100}ms`;
+    child.style.transitionDelay = `${i * 50}ms`;
   });
 });
 
@@ -236,6 +236,13 @@ document.querySelectorAll('[data-soft-carousel]').forEach(carousel => {
     return;
   }
 
+  const AUTO_SLIDE_INTERVAL_MS = 3000;
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let autoSlideTimer = null;
+  let isPointerInside = false;
+  let isFocusInside = false;
+  let isPointerDown = false;
+
   const cards = Array.from(track.querySelectorAll('.soft-border'));
   const pageButtons = cards.map((card, index) => {
     const title = card.querySelector('.soft-tool-details p');
@@ -256,6 +263,7 @@ document.querySelectorAll('[data-soft-carousel]').forEach(carousel => {
         left: track.scrollLeft + cardLeft - trackLeft,
         behavior: 'smooth'
       });
+      resetAutoSlide();
     });
 
     return button;
@@ -289,17 +297,106 @@ document.querySelectorAll('[data-soft-carousel]').forEach(carousel => {
     return card ? card.getBoundingClientRect().width + gap : track.clientWidth;
   };
 
+  // Hentikan timer pergeseran otomatis saat sedang dijeda atau nonaktif
+  const stopAutoSlide = () => {
+    if (autoSlideTimer !== null) {
+      window.clearInterval(autoSlideTimer);
+      autoSlideTimer = null;
+    }
+  };
+
+  const canAutoSlide = () => (
+    !reducedMotionQuery.matches
+    && !document.hidden
+    && !isPointerInside
+    && !isFocusInside
+    && !isPointerDown
+  );
+
+  // Geser satu kartu ke kanan, atau kembali ke awal setelah kartu terakhir
+  const advanceCarousel = () => {
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    if (maxScroll <= 1) {
+      return;
+    }
+
+    if (track.scrollLeft >= maxScroll - 1) {
+      track.scrollTo({ left: 0, behavior: 'smooth' });
+      return;
+    }
+
+    track.scrollBy({ left: scrollDistance(), behavior: 'smooth' });
+  };
+
+  const startAutoSlide = () => {
+    stopAutoSlide();
+    if (!canAutoSlide()) {
+      return;
+    }
+
+    autoSlideTimer = window.setInterval(advanceCarousel, AUTO_SLIDE_INTERVAL_MS);
+  };
+
+  const resetAutoSlide = () => {
+    startAutoSlide();
+  };
+
   previousButton.addEventListener('click', () => {
     track.scrollBy({ left: -scrollDistance(), behavior: 'smooth' });
+    resetAutoSlide();
   });
   nextButton.addEventListener('click', () => {
     track.scrollBy({ left: scrollDistance(), behavior: 'smooth' });
+    resetAutoSlide();
   });
+  carousel.addEventListener('mouseenter', () => {
+    isPointerInside = true;
+    stopAutoSlide();
+  });
+  carousel.addEventListener('mouseleave', () => {
+    isPointerInside = false;
+    startAutoSlide();
+  });
+  carousel.addEventListener('focusin', () => {
+    isFocusInside = true;
+    stopAutoSlide();
+  });
+  carousel.addEventListener('focusout', event => {
+    if (!carousel.contains(event.relatedTarget)) {
+      isFocusInside = false;
+      startAutoSlide();
+    }
+  });
+  track.addEventListener('pointerdown', () => {
+    isPointerDown = true;
+    stopAutoSlide();
+  });
+  window.addEventListener('pointerup', () => {
+    if (isPointerDown) {
+      isPointerDown = false;
+      startAutoSlide();
+    }
+  });
+  window.addEventListener('pointercancel', () => {
+    if (isPointerDown) {
+      isPointerDown = false;
+      startAutoSlide();
+    }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopAutoSlide();
+    } else {
+      startAutoSlide();
+    }
+  });
+  reducedMotionQuery.addEventListener('change', startAutoSlide);
   track.addEventListener('scroll', () => {
     window.requestAnimationFrame(updateControls);
   }, { passive: true });
   window.addEventListener('resize', updateControls);
   updateControls();
+  startAutoSlide();
 });
 
 /* ========== 7. PENGURUTAN GALERI BERDASARKAN KATEGORI ========== */
@@ -310,6 +407,17 @@ const galleryGrid = document.querySelector('.gallery-grid');
 const galleryCards = galleryGrid
   ? Array.from(galleryGrid.querySelectorAll('.gallery-card[data-gallery-category]'))
   : [];
+const galleryTransitionElements = galleryCards.flatMap((card, index) => {
+  const image = card.querySelector('.gallery-image img');
+  return [
+    { element: card, name: `gallery-card-${index}` },
+    ...(image ? [{ element: image, name: `gallery-image-${index}` }] : [])
+  ];
+});
+const originalGalleryTransitionNames = galleryTransitionElements.map(({ element }) => (
+  element.style.getPropertyValue('view-transition-name')
+));
+let galleryTransitionVersion = 0;
 
 function closeGallerySortMenu() {
   if (!gallerySortToggle || !gallerySortMenu) {
@@ -329,23 +437,61 @@ if (gallerySortToggle && gallerySortMenu && galleryGrid) {
 
   gallerySortOptions.forEach(button => {
     button.addEventListener('click', () => {
-      const category = button.dataset.gallerySort;
-      const orderedCards = [
-        ...galleryCards.filter(card => card.dataset.galleryCategory === category),
-        ...galleryCards.filter(card => card.dataset.galleryCategory !== category)
-      ];
-      const fragment = document.createDocumentFragment();
-      const emptyState = galleryGrid.querySelector('.gallery-empty');
+      const sortGallery = () => {
+        const category = button.dataset.gallerySort;
+        const orderedCards = [
+          ...galleryCards.filter(card => card.dataset.galleryCategory === category),
+          ...galleryCards.filter(card => card.dataset.galleryCategory !== category)
+        ];
+        const fragment = document.createDocumentFragment();
+        const emptyState = galleryGrid.querySelector('.gallery-empty');
 
-      orderedCards.forEach(card => fragment.append(card));
-      galleryGrid.insertBefore(fragment, emptyState);
+        orderedCards.forEach(card => fragment.append(card));
+        galleryGrid.insertBefore(fragment, emptyState);
 
-      gallerySortOptions.forEach(option => {
-        option.setAttribute('aria-pressed', String(option === button));
+        gallerySortOptions.forEach(option => {
+          option.setAttribute('aria-pressed', String(option === button));
+        });
+
+        closeGallerySortMenu();
+        gallerySortToggle.focus();
+      };
+
+      if (typeof document.startViewTransition !== 'function'
+        || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sortGallery();
+        return;
+      }
+
+      const transitionVersion = ++galleryTransitionVersion;
+
+      galleryTransitionElements.forEach(({ element, name }) => {
+        element.style.setProperty('view-transition-name', name);
       });
 
-      closeGallerySortMenu();
-      gallerySortToggle.focus();
+      const clearTransitionNames = () => {
+        if (transitionVersion !== galleryTransitionVersion) {
+          return;
+        }
+
+        galleryTransitionElements.forEach(({ element }, index) => {
+          const previousName = originalGalleryTransitionNames[index];
+          if (previousName) {
+            element.style.setProperty('view-transition-name', previousName);
+          } else {
+            element.style.removeProperty('view-transition-name');
+          }
+        });
+      };
+
+      let transition;
+      try {
+        transition = document.startViewTransition(sortGallery);
+      } catch (error) {
+        clearTransitionNames();
+        throw error;
+      }
+      transition.finished.then(clearTransitionNames, clearTransitionNames);
     });
   });
 
@@ -372,10 +518,45 @@ const imagePreviewClose = document.querySelector('.image-preview-close');
 const previewableImages = document.querySelectorAll('.achievement-image img, .gallery-image img');
 
 if (imagePreviewDialog && imagePreviewContent && imagePreviewClose && typeof imagePreviewDialog.showModal === 'function') {
+  let activePreviewImage = null;
+  let viewTransitionNameIndex = 0;
+
+  const runSharedImageTransition = callback => {
+    if (typeof document.startViewTransition === 'function'
+      && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      try {
+        return document.startViewTransition(callback);
+      } catch (error) {
+        callback();
+      }
+    } else {
+      callback();
+    }
+
+    return null;
+  };
+
+  const clearPreview = () => {
+    if (activePreviewImage) {
+      activePreviewImage.style.removeProperty('view-transition-name');
+      activePreviewImage = null;
+    }
+    imagePreviewContent.style.removeProperty('view-transition-name');
+    imagePreviewContent.removeAttribute('src');
+    imagePreviewContent.alt = '';
+  };
+
   const openImagePreview = image => {
-    imagePreviewContent.src = image.src;
-    imagePreviewContent.alt = image.alt;
-    imagePreviewDialog.showModal();
+    activePreviewImage = image;
+    const transitionName = 'preview-image-' + viewTransitionNameIndex++;
+    image.style.setProperty('view-transition-name', transitionName);
+    imagePreviewContent.style.setProperty('view-transition-name', transitionName);
+
+    runSharedImageTransition(() => {
+      imagePreviewContent.src = image.src;
+      imagePreviewContent.alt = image.alt;
+      imagePreviewDialog.showModal();
+    });
   };
 
   previewableImages.forEach(image => {
@@ -392,14 +573,23 @@ if (imagePreviewDialog && imagePreviewContent && imagePreviewClose && typeof ima
     });
   });
 
-  imagePreviewClose.addEventListener('click', () => imagePreviewDialog.close());
+  const closeImagePreview = () => {
+    const transition = runSharedImageTransition(() => imagePreviewDialog.close());
+    if (transition) {
+      transition.finished.then(clearPreview, clearPreview);
+    } else {
+      clearPreview();
+    }
+  };
+
+  imagePreviewClose.addEventListener('click', closeImagePreview);
   imagePreviewDialog.addEventListener('click', event => {
     if (event.target === imagePreviewDialog) {
-      imagePreviewDialog.close();
+      closeImagePreview();
     }
   });
-  imagePreviewDialog.addEventListener('close', () => {
-    imagePreviewContent.removeAttribute('src');
-    imagePreviewContent.alt = '';
+  imagePreviewDialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeImagePreview();
   });
 }

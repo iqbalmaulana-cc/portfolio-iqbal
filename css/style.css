@@ -7,6 +7,7 @@
 	--border: #31362A;         /* Garis tepi */
 	--border-glow: #D4F57A;    /* Garis tepi menyala */
 
+	--white: #FFFFFF;          /* Latar tombol kontak */
 	--text: #F5F7EC;           /* Teks utama */
 	--text-muted: #B7BCA8;     /* Teks pendukung */
 	--accent: #C6F24E;         /* Tombol, tautan, garis judul */
@@ -14,6 +15,7 @@
 	
 	--font-head: "Libertinus Sans", sans-serif; /* Judul */
 	--font-sans: "Inter", sans-serif; /* Paragraf dan judul */
+	--font-chapter: "Space Grotesk", sans-serif; /* Label chapter */
 	
 	--header-h: 76px;
 }
@@ -78,25 +80,26 @@ p {
 .header {
 	position: fixed;
 	top: 0.85rem;
-	left: 0;
-	right: 0;
+	left: 50%;
+	right: auto;
+	width: min(1440px, calc(100% - 2rem));
+	transform: translateX(-50%);
 	z-index: 100;
 	display: flex;
 	justify-content: center;
-	padding-inline: 1rem;
+	padding-inline: 0;
 	pointer-events: none;
 }
 
 .nav {
 	pointer-events: auto;
 	position: relative;
-	width: fit-content;
-	max-width: 100%;
+	width: 100%;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 1.75rem;
-	padding: 0.4rem 0.45rem 0.4rem 0.65rem;
+	padding: 0.4rem 0.65rem;
 	border-radius: 999px;
 	background: rgba(28, 31, 23, 0.72);
 	backdrop-filter: blur(14px);
@@ -212,10 +215,68 @@ p {
 	min-height: 100svh;
 	display: flex;
 	align-items: center;
-	text-align: center;
+	text-align: left;
 	position: relative;
 	background-color: var(--surface);
+	background-image: linear-gradient(90deg, rgba(18, 20, 15, 0.85) 0%, rgba(18, 20, 15, 0.35) 55%, rgba(18, 20, 15, 0.15) 100%);
+	border-bottom: 1px solid var(--border);
 }
+
+.hero .container {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: clamp(2rem, 6vw, 6rem);
+	min-height: 100svh;
+	padding-top: calc(var(--header-h) + 1rem);
+}
+
+.hero-image {
+	display: block;
+	flex: 0 1 auto;
+	width: min(36vw, 430px);
+	max-height: calc(100svh - var(--header-h) - 4rem);
+	align-self: flex-end;
+	object-fit: contain;
+	object-position: center;
+}
+.chapter-label {
+	display: grid;
+	align-content: center;
+	justify-items: center;
+	gap: 0.3rem;
+	min-height: 70vh;
+	min-height: 70svh;
+	margin-bottom: 2rem;
+	color: var(--text-muted);
+	font-family: var(--font-chapter);
+	font-size: clamp(0.65rem, 0.85vw, 0.75rem);
+	font-weight: 500;
+	letter-spacing: 0.24em;
+	text-align: center;
+	text-transform: uppercase;
+}
+
+.hero .chapter-label,
+.contact-section .chapter-label {
+ min-height: 0;
+}
+
+.hero .chapter-label {
+	justify-items: start;
+	text-align: left;
+}
+
+.chapter-label span:last-child {
+	color: var(--accent);
+	font-size: clamp(1rem, 1.3vw, 1.15rem);
+	letter-spacing: 0.18em;
+}
+
+.chapter-label span:first-child {
+	font-weight: 300;
+}
+
 .hero h1 {
 	font-size: clamp(3rem, 6vw, 5rem);
 	margin-bottom: 1.7rem;
@@ -227,16 +288,16 @@ p {
 }
 
 .hero-content {
-	max-width: 700px;
-	padding-top: var(--header-h);
-	width: 100%;
+	max-width: 620px;
+	width: min(100%, 620px);
+	flex: 1 1 0;
 }
 
 /* Tombol di beranda */
 .hero-buttons {
 	display: flex;
 	flex-direction: row;
-	justify-content: center;
+	justify-content: flex-start;
 	gap: 1rem;
 }
 
@@ -259,7 +320,10 @@ p {
 }
 
 /* =========== TENTANG =========== */
-.about { padding: 4rem 0; }
+.about {
+	padding: 4rem 0;
+	background-color: var(--bg);
+}
 
 .about-border {
 	display: grid; 
@@ -311,27 +375,95 @@ p {
 	text-align: center;
 }
 
-/* Daftar pengalaman */
-.exp-list {
-	display: grid; 
-	gap: 0.5rem;
-	padding: 1rem 1.4rem; background: var(--surface); /* Latar kartu */
-	border: 1px solid var(--border); 
-	border-left: 5px solid var(--accent);
-	border-radius: 12px;
-	transition: transform 0.3s, background 0.3s;
+.block > .block-title {
+	text-align: left;
 }
 
-.exp-list:hover {
-	transform: translateX(8px); 
-	background: var(--surface-2);
+/* Daftar pengalaman */
+.exp-timeline {
+	position: relative;
+	display: grid;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.exp-timeline::before {
+	position: absolute;
+	top: 0.625rem;
+	bottom: 0.625rem;
+	left: 0.3125rem;
+	width: 2px;
+	background: var(--border);
+	content: "";
+}
+
+.exp-timeline-item {
+	position: relative;
+	padding: 0 0 1.5rem 1.75rem;
+}
+
+.exp-timeline-item:last-child {
+	padding-bottom: 0;
+}
+
+.exp-timeline-item::before {
+	position: absolute;
+	top: 0.25rem;
+	left: 0;
+	width: 0.75rem;
+	height: 0.75rem;
+	box-sizing: border-box;
+	border: 2px solid var(--accent);
+	border-radius: 50%;
+	background: var(--bg);
+	content: "";
+}
+
+.exp-timeline-item h3 {
+	margin: 0 0 0.5rem;
+	font-size: clamp(1.05rem, 2vw, 1.25rem);
+	text-align: left;
+}
+
+.exp-timeline-item ul {
+	margin: 0;
+	padding-left: 1rem;
+	color: var(--text-muted);
+}
+
+.software-skills {
+	display: flex;
+	height: 80vh;
+	flex-direction: column;
+}
+
+.software-tools-content {
+	display: flex;
+	min-height: 0;
+	flex: 1;
+	flex-direction: column;
 }
 
 .soft-carousel {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr) auto;
 	align-items: center;
+	align-content: center;
 	gap: 0.75rem;
+	min-height: 0;
+	flex: 1;
+}
+
+.software-skills .soft-carousel > .block-title {
+	grid-column: 1 / -1;
+	margin: 0 0 1rem;
+	text-align: center;
+}
+
+.soft-carousel > .sub-line {
+	grid-column: 1 / -1;
+	margin: 0 0 1rem;
 }
 
 .soft-carousel-control {
@@ -396,10 +528,11 @@ p {
 	width: 100%;
 	min-height: 132px;
 	flex-direction: column;
-	align-items: center;
+	align-items: flex-start;
 	justify-content: center;
 	gap: 0.75rem;
 	padding: 1rem;
+	text-align: left;
 }
 
 .soft-img {
@@ -464,7 +597,7 @@ p {
 .soft-img p {
 	margin: 0;
 	font-size: 16px;
-	line-height: 98%;
+	line-height: 130%;
 }
 
 
@@ -612,6 +745,7 @@ p {
 /* ========== PENCAPAIAN ========== */
 .achievement-section {
 	padding: 5rem 0;
+	background-color: var(--surface);
 }
 
 .achievement-list {
@@ -726,33 +860,29 @@ p {
 /* ========== GALERI ========== */
 .gallery-section {
 	padding: 5rem 0;
+	background-color: var(--bg);
 }
 
 .gallery-heading {
-	position: relative;
 	display: flex;
-	align-items: flex-start;
-	justify-content: center;
-	gap: 1rem;
+	align-items: center;
+	justify-content: flex-end;
 	margin-bottom: 2rem;
 }
 
-.gallery-heading .block-title {
-	margin-bottom: 0;
-}
-
 .gallery-sort {
-	position: absolute;
-	top: 0;
-	right: 0;
+	position: relative;
 	z-index: 2;
 }
 
 .gallery-sort-toggle {
-	display: grid;
-	width: 44px;
-	height: 44px;
-	place-items: center;
+	display: inline-flex;
+	min-width: 44px;
+	min-height: 44px;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6rem;
+	padding: 0 0.85rem;
 	color: var(--text);
 	background: var(--surface);
 	border: 1px solid var(--border);
@@ -762,10 +892,12 @@ p {
 	transition: color 0.2s, background 0.2s, border-color 0.2s, transform 0.2s;
 }
 
-.gallery-sort-toggle span {
-	font-size: 1.8rem;
-	line-height: 0.6;
-	transform: translateY(-0.15rem);
+.gallery-sort-toggle .chevron {
+	width: 0.45rem;
+	height: 0.45rem;
+	border-right: 1.5px solid currentColor;
+	border-bottom: 1.5px solid currentColor;
+	transform: translateY(-0.1rem) rotate(45deg);
 }
 
 .gallery-sort-toggle[aria-expanded="true"] {
@@ -817,15 +949,23 @@ p {
 
 .gallery-grid {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: repeat(4, minmax(0, 350px));
+	justify-content: center;
+	justify-items: center;
 	gap: 1.25rem;
+	width: 100%;
+	padding-inline: 1.5rem;
 }
 
 .gallery-grid > .gallery-empty {
 	grid-column: 1 / -1;
+	justify-self: stretch;
+	text-align: center;
 }
 
 .gallery-card {
+	width: 100%;
+	max-width: 350px;
 	overflow: hidden;
 	background: var(--surface);
 	border: 1px solid var(--border);
@@ -902,6 +1042,11 @@ p {
 	color: var(--text);
 }
 
+::view-transition-group(*) {
+	animation-duration: 200ms;
+	animation-timing-function: ease-out;
+}
+
 .image-preview-dialog::backdrop {
 	background: rgba(0, 0, 0, 0.82);
 	backdrop-filter: blur(4px);
@@ -938,7 +1083,7 @@ p {
 
 /* ========== KAKI HALAMAN ========== */
 .site-footer {
-	background: var(--surface);
+	background: var(--bg);
 	border-top: 1px solid rgba(245, 247, 236, 0.08);
 }
 
@@ -988,13 +1133,68 @@ p {
 	gap: 0.5rem;
 }
 
-.footer-contact p {
-	color: var(--text-muted);
-	font-size: 0.9rem;
+.contact-section {
+	width: 100%;
+	padding: 5rem 5%;
+	background-color: var(--surface);
+}
+
+.contact-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.85rem;
+}
+
+.contact-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.7rem;
+	min-height: 3.25rem;
+	padding: 0.75rem 1.15rem;
+	border: 1px solid rgba(255, 255, 255, 0.72);
+	border-radius: 12px;
+	background: linear-gradient(135deg, var(--white) 0%, #F1F2ED 100%);
+	box-shadow: 0 5px 16px rgba(255, 255, 255, 0.08);
+	color: var(--bg);
+	font-size: 0.95rem;
+	font-weight: 600;
+	transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.contact-button img {
+	width: 1.35rem;
+	height: 1.35rem;
+	object-fit: contain;
+	flex: 0 0 auto;
+}
+
+.contact-button:hover {
+	transform: translateY(-2px);
+	background: linear-gradient(135deg, var(--white) 0%, #FFFFFF 100%);
+	box-shadow: 0 9px 22px rgba(255, 255, 255, 0.14);
+}
+
+.contact-button:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+	.contact-buttons {
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.contact-button {
+		width: min(100%, 18rem);
+		justify-content: center;
+	}
 }
 
 /* Tombol kecil menuju login admin di bagian bawah footer */
 .footer-admin {
+	grid-column: 2;
 	justify-self: end;
 	align-self: end;
 }
