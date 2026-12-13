@@ -127,13 +127,13 @@ p {
 }
 
 .nav-brand-text h4 {
-	font-size: 1.02rem;
+	font-size: 1.0625rem;
 	line-height: 1.05;
 	margin: 0;
 }
 
 .nav-brand-text p {
-	font-size: 0.72rem;
+	font-size: 0.78125rem;
 	line-height: 1.15;
 	color: var(--text-muted);
 	white-space: nowrap;
@@ -150,7 +150,7 @@ p {
 	align-items: center;
 	padding: 0.45rem 0.9rem;
 	border-radius: 999px;
-	font-size: 0.88rem;
+	font-size: 0.9rem;
 	font-weight: 500;
 	color: var(--text-muted);
 	transition: color 0.25s, background 0.25s;
