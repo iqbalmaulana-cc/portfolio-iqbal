@@ -1,5 +1,4 @@
-// koneksi.php : membuka koneksi ke MySQL (kredensial TIDAK ditulis di sini)
-<?php
+<?php		// koneksi.php : membuka koneksi ke MySQL (kredensial TIDAK ditulis di sini)
 require_once __DIR__ . '/config.php';
 
 // Ambil konfigurasi database dari file eksternal atau default lokal XAMPP
