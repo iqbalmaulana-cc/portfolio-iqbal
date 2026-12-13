@@ -41,7 +41,6 @@ if ($mysqli instanceof mysqli) {
 	<header class="header" id="header">
 		<nav class="nav" aria-label="Navigasi utama">
 			<a href="#home" class="nav-brand">
-				<img class="nav-brand-icon" src="assets/favicon/android-chrome-192x192.png" alt="" width="32" height="32" aria-hidden="true">
 				<div class="nav-brand-text">
 					<h4>
 						<span class="accent">Portfolio</span>
@@ -94,7 +93,7 @@ if ($mysqli instanceof mysqli) {
 		
 		<section class="about" id="about">
 			<div class="container">
-				<p class="chapter-label reveal"><span>Chapter 2</span><span>About</span></p>
+				<p class="chapter-label reveal"><span>Chapter 2</span><span>About Me</span></p>
 			
 				<div class="about-border reveal">
 					<div class="about-img">
@@ -116,7 +115,7 @@ if ($mysqli instanceof mysqli) {
 				</div>
 				
 				<!-- Pengalaman Selama Ini -->
-				<div class="block reveal">
+				<div class="block reveal experience-block">
 					<h3 class="block-title reveal">Pengalaman & Keahlian</h3>
 					<ol class="exp-timeline" data-stagger>
 						<li class="exp-timeline-item">
@@ -241,7 +240,7 @@ if ($mysqli instanceof mysqli) {
 		
 		<section class="achievement-section" id="achievements">
 			<div class="container">
-				<p class="chapter-label reveal"><span>Chapter 3</span><span>Achievement</span></p>
+				<p class="chapter-label reveal"><span>Chapter 3</span><span>Achievements</span></p>
 				<div class="achievement-list">
 					<?php if ($achievementData instanceof mysqli_result && $achievementData->num_rows > 0): ?>
 						<?php while ($achievement = $achievementData->fetch_assoc()): ?>
@@ -281,7 +280,7 @@ if ($mysqli instanceof mysqli) {
 		<!-- ======== GALERI ======== -->
 		<section class="gallery-section" id="gallery">
 			<div class="container">
-				<p class="chapter-label reveal"><span>Chapter 4</span><span>Gallery</span></p>
+				<p class="chapter-label reveal"><span>Chapter 4</span><span>My Gallery</span></p>
 				<div class="gallery-heading">
 					<div class="gallery-sort reveal">
 						<button class="gallery-sort-toggle" type="button" data-gallery-sort-toggle aria-controls="gallerySortMenu" aria-expanded="false" aria-label="Sortir galeri berdasarkan kategori">

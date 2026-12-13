@@ -99,7 +99,7 @@ p {
 	align-items: center;
 	justify-content: space-between;
 	gap: 1.75rem;
-	padding: 0.4rem 0.65rem;
+	padding: 0.4rem 0.65rem 0.4rem 1rem;
 	border-radius: 999px;
 	background: rgba(28, 31, 23, 0.72);
 	backdrop-filter: blur(14px);
@@ -109,18 +109,10 @@ p {
 	transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 
-/* Kelas .scrolled ditambahkan JS saat halaman digulir */
-.header.scrolled .nav {
-	background: rgba(18, 20, 15, 0.88);
-	border-color: rgba(198, 242, 78, 0.24);
-	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
-}
-
-/* Identitas brand + favicon di kiri judul Portfolio */
+/* Identitas brand di kiri judul Portfolio */
 .nav-brand {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.6rem;
 	flex-shrink: 0;
 	border-radius: 999px;
 	transition: opacity 0.25s;
@@ -131,14 +123,6 @@ p {
 .nav-brand:focus-visible {
 	outline: 2px solid var(--accent);
 	outline-offset: 4px;
-}
-
-.nav-brand-icon {
-	width: 32px;
-	height: 32px;
-	border-radius: 8px;
-	object-fit: cover;
-	flex-shrink: 0;
 }
 
 .nav-brand-text h4 {
@@ -358,6 +342,14 @@ p {
 /* Judul blok (Pengalaman, Keahlian) */
 .block, .skills { margin-top: 3rem; }
 
+.experience-block {
+	margin-top: 7rem;
+	padding: 1.25rem;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 16px;
+}
+
 .sub-line {
 	margin: 0 0 1rem 0;
 	text-align: center;
@@ -434,7 +426,7 @@ p {
 
 .software-skills {
 	display: flex;
-	height: 80vh;
+	height: 90vh;
 	flex-direction: column;
 }
 
@@ -657,6 +649,7 @@ p {
 .ai-bg {
 	padding: 1rem 0;
 	background-color: var(--bg);
+	background-image: linear-gradient(to bottom, var(--bg) calc(100% - 6rem), var(--surface) 100%);
 	border-top: 1px solid var(--border); 
 	border-bottom: 1px solid var(--border);	
 }
@@ -687,6 +680,7 @@ p {
 	align-items: center;
 	justify-content: center;
 	gap: 50px;
+	column-gap: 80px;
 }
 
 .ai-img[aria-hidden="true"] {

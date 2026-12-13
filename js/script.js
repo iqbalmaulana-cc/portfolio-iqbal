@@ -1,11 +1,5 @@
-/* ========== 1. KEPALA HALAMAN: berubah saat halaman digulir ========== */
-const header = document.getElementById('header');
-
-window.addEventListener('scroll', () => {
-  header.classList.toggle('scrolled', window.scrollY > 40);
-});
-
 /* ========== 2. MENU HP: buka/tutup ========== */
+const header = document.getElementById('header');
 const navToggle = document.getElementById('navToggle');
 const navMenu = document.getElementById('navMenu');
 
