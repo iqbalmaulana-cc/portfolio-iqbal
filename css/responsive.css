@@ -114,7 +114,7 @@
 	}
 
 	.ai-img {
-		column-gap: 80px;
+		column-gap: 50px;
 	}
 
 	.soft-img .soft-logo {
@@ -301,7 +301,7 @@
 
 	.ai-img {
 		gap: 1.25rem;
-		column-gap: 80px;
+		column-gap: 50px;
 	}
 
 	.ai-img .ai-logo {
@@ -416,6 +416,14 @@
 		color: var(--accent);
 		border-color: var(--accent);
 		background: var(--surface-2);
+	}
+
+	.gallery-sort-toggle:hover .chevron {
+		transform: translateY(-0.2rem) rotate(45deg);
+	}
+
+	.gallery-sort-toggle[aria-expanded="true"]:hover .chevron {
+		transform: translateY(0) rotate(225deg);
 	}
 
 	.gallery-sort-option:hover {

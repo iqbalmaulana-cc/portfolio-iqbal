@@ -77,7 +77,9 @@ if ($mysqli instanceof mysqli) {
 					<h1 class="reveal">
 						The Art of<br><i><span class="accent">Being Seen</span></i>
 					</h1>
-					<p class="reveal">Merancang konten yang efektif untuk menjangkau audiens dan membangun kepercayaan terhadap brand.</p>
+					<p class="reveal">
+						Merancang konten yang efektif untuk menjangkau audiens dan membangun kepercayaan terhadap brand.
+					</p>
 
 					<!-- Tombol tambahan di beranda -->
 					<div class="hero-buttons reveal">
@@ -318,7 +320,6 @@ if ($mysqli instanceof mysqli) {
 							</div>
 							<div class="gallery-card-content">
 								<p class="gallery-category"><?php echo htmlspecialchars($item['kategori']); ?></p>
-								<p class="gallery-type"><?php echo htmlspecialchars($item['orientasi']); ?></p>
 							</div>
 						</article>
 					<?php endwhile; ?>
