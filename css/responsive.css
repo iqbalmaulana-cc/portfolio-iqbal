@@ -1023,6 +1023,7 @@ main {
 		justify-self: center;
 		align-self: end;
 		margin-top: 0;
+		margin-bottom: -3rem;
 	}
 
 	.about-border {
