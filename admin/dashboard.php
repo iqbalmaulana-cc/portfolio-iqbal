@@ -814,10 +814,10 @@ try {
 						<th>Aksi</th>
 					</tr>
 				</thead>
-				<tbody>
+				<tbody data-stagger>
 				<?php if ($dataGaleri && $dataGaleri->num_rows > 0): ?>
 					<?php while ($data = $dataGaleri->fetch_assoc()) : ?>
-						<tr>
+						<tr data-stagger-item>
 							<td><?php echo (int) $data['id']; ?></td>
 							<td><?php echo htmlspecialchars($data['file_path']); ?></td>
 							<td><?php echo htmlspecialchars($data['kategori']); ?></td>
@@ -919,16 +919,18 @@ try {
 						<th>Aksi</th>
 					</tr>
 				</thead>
-				<tbody>
+				<tbody data-stagger>
 				<?php if ($dataAchievement instanceof mysqli_result && $dataAchievement->num_rows > 0): ?>
 					<?php while ($data = $dataAchievement->fetch_assoc()): ?>
-						<tr>
+						<tr data-stagger-item>
 							<td><?php echo (int) $data['id']; ?></td>
 							<td>
+								<button class="image-preview-trigger admin-image-preview-trigger" type="button" data-image-preview aria-haspopup="dialog" aria-label="Buka pratinjau: <?php echo htmlspecialchars($data['header'], ENT_QUOTES, 'UTF-8'); ?>">
 								<img
 									class="achievement-admin-thumb"
 									src="../<?php echo htmlspecialchars($data['file_path'], ENT_QUOTES, 'UTF-8'); ?>"
 									alt="<?php echo htmlspecialchars($data['header'], ENT_QUOTES, 'UTF-8'); ?>">
+								</button>
 							</td>
 							<td><?php echo htmlspecialchars($data['header'], ENT_QUOTES, 'UTF-8'); ?></td>
 							<td class="achievement-admin-description"><?php echo nl2br(htmlspecialchars($data['paragraph'], ENT_QUOTES, 'UTF-8')); ?></td>
@@ -955,5 +957,10 @@ try {
 		</div>
 	</section>
 </main>
+<dialog class="image-preview-dialog" id="imagePreviewDialog" aria-label="Pratinjau gambar">
+	<button class="image-preview-close" type="button" aria-label="Tutup pratinjau">Tutup</button>
+	<img class="image-preview-content" id="imagePreviewContent" alt="">
+</dialog>
+<script src="../js/site-motion.js"></script>
 </body>
 </html>

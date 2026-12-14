@@ -871,36 +871,38 @@ main {
 }
 
 .gallery-grid {
-	grid-template-columns: repeat(12, minmax(0, 1fr));
-	grid-auto-rows: clamp(44px, 6vw, 82px);
-	grid-auto-flow: dense;
-	gap: 1rem;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	grid-auto-rows: auto;
+	grid-auto-flow: row;
+	gap: 20px;
 	padding-inline: max(5%, calc((100% - 1350px) / 2));
 }
 
 .gallery-card {
-	grid-column: span 4;
-	grid-row: span 4;
+	grid-column: auto;
+	grid-row: auto;
 	max-width: none;
 	border: 0;
 	border-radius: 14px;
 	background: transparent;
 }
 
-.gallery-card[data-orientasi="landscape"] {
-	grid-column: span 6;
-	grid-row: span 3;
+@media (max-width: 1000px) {
+	.gallery-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 20px;
+	}
 }
 
-.gallery-card[data-orientasi="portrait"] {
-	grid-column: span 4;
-	grid-row: span 5;
+@media (max-width: 600px) {
+	.gallery-grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 20px;
+	}
 }
 
 .gallery-image {
 	height: 100%;
-	border: 1px solid var(--border);
-	border-radius: 14px;
 	background: var(--surface);
 }
 
@@ -908,7 +910,7 @@ main {
 	transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.7s;
 }
 
-.gallery-card:hover .gallery-image img {
+.gallery-image:hover img {
 	transform: scale(1.035);
 }
 
@@ -987,15 +989,9 @@ main {
 		grid-auto-rows: clamp(54px, 9vw, 86px);
 	}
 
-	.gallery-card,
-	.gallery-card[data-orientasi="portrait"] {
+	.gallery-card {
 		grid-column: span 3;
 		grid-row: span 4;
-	}
-
-	.gallery-card[data-orientasi="landscape"] {
-		grid-column: span 3;
-		grid-row: span 3;
 	}
 }
 
@@ -1058,22 +1054,12 @@ main {
 	.gallery-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		grid-auto-rows: auto;
-		gap: 1.25rem 0.85rem;
+		gap: 20px;
 	}
 
-	.gallery-card,
-	.gallery-card[data-orientasi="portrait"],
-	.gallery-card[data-orientasi="landscape"] {
+	.gallery-card {
 		grid-column: auto;
 		grid-row: auto;
-	}
-
-	.gallery-card[data-orientasi="portrait"] .gallery-image {
-		aspect-ratio: 4 / 5;
-	}
-
-	.gallery-card[data-orientasi="landscape"] .gallery-image {
-		aspect-ratio: 4 / 3;
 	}
 }
 
@@ -1155,11 +1141,6 @@ main {
 	.gallery-grid {
 		grid-template-columns: minmax(0, 1fr);
 		padding-inline: 1rem;
-	}
-
-	.gallery-card[data-orientasi="landscape"] .gallery-image,
-	.gallery-card[data-orientasi="portrait"] .gallery-image {
-		aspect-ratio: 4 / 3;
 	}
 
 	.footer-contact.contact-section {

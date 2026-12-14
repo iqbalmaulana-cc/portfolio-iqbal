@@ -32,7 +32,6 @@ if (hero && heroImage) {
   hero.addEventListener('pointerleave', resetHeroImage);
   heroMotionQuery.addEventListener('change', resetHeroImage);
 }
-
 function closeNavMenu() {
   navMenu.classList.remove('open');
   navToggle.setAttribute('aria-expanded', 'false');
@@ -160,27 +159,6 @@ if (aiMarquee) {
   reducedMotion.addEventListener('change', updateAiMarqueePause);
   updateAiMarqueeAccess();
 }
-
-/* ========== 3. ANIMASI MUNCUL SAAT DIGULIR ========== */
-// Anak dari elemen [data-stagger] muncul bergantian (jeda 50ms per item)
-document.querySelectorAll('[data-stagger]').forEach(parent => {
-  [...parent.children].forEach((child, i) => {
-    child.classList.add('reveal');
-    child.style.transitionDelay = `${i * 50}ms`;
-  });
-});
-
-// Pengamat: tambahkan kelas "show" ketika elemen masuk layar
-const revealObserver = new IntersectionObserver((entries, observer) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('show');
-      observer.unobserve(entry.target);   // Animasi berjalan sekali saja
-    }
-  });
-}, { threshold: 0.15 });
-
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
 /* ========== 4. MENU AKTIF: menandai bagian yang sedang dilihat ========== */
 const sections = document.querySelectorAll('main section[id]');
@@ -423,7 +401,7 @@ document.querySelectorAll('[data-soft-carousel]').forEach(carousel => {
   startAutoSlide();
 });
 
-/* ========== 7. PENGURUTAN GALERI BERDASARKAN KATEGORI ========== */
+/* ========== 7. FILTER GALERI BERDASARKAN KATEGORI & ORIENTASI ========== */
 const gallerySortToggle = document.querySelector('[data-gallery-sort-toggle]');
 const gallerySortMenu = document.querySelector('[data-gallery-sort-menu]');
 const gallerySortOptions = document.querySelectorAll('[data-gallery-sort]');
@@ -431,18 +409,6 @@ const galleryGrid = document.querySelector('.gallery-grid');
 const galleryCards = galleryGrid
   ? Array.from(galleryGrid.querySelectorAll('.gallery-card[data-gallery-category]'))
   : [];
-const galleryTransitionElements = galleryCards.flatMap((card, index) => {
-  const image = card.querySelector('.gallery-image img');
-  return [
-    { element: card, name: `gallery-card-${index}` },
-    ...(image ? [{ element: image, name: `gallery-image-${index}` }] : [])
-  ];
-});
-const originalGalleryTransitionNames = galleryTransitionElements.map(({ element }) => (
-  element.style.getPropertyValue('view-transition-name')
-));
-let galleryTransitionVersion = 0;
-
 function closeGallerySortMenu() {
   if (!gallerySortToggle || !gallerySortMenu) {
     return;
@@ -453,69 +419,90 @@ function closeGallerySortMenu() {
 }
 
 if (gallerySortToggle && gallerySortMenu && galleryGrid) {
+  const jumpSortToggle = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    gallerySortToggle.classList.remove('is-jumping');
+    void gallerySortToggle.offsetWidth;
+    gallerySortToggle.classList.add('is-jumping');
+  };
+
+  gallerySortToggle.addEventListener('animationend', () => {
+    gallerySortToggle.classList.remove('is-jumping');
+  });
+
   gallerySortToggle.addEventListener('click', () => {
     const isExpanded = gallerySortToggle.getAttribute('aria-expanded') === 'true';
     gallerySortMenu.hidden = isExpanded;
     gallerySortToggle.setAttribute('aria-expanded', String(!isExpanded));
+    jumpSortToggle();
   });
 
   gallerySortOptions.forEach(button => {
     button.addEventListener('click', () => {
       const sortGallery = () => {
-        const category = button.dataset.gallerySort;
-        const orderedCards = [
-          ...galleryCards.filter(card => card.dataset.galleryCategory === category),
-          ...galleryCards.filter(card => card.dataset.galleryCategory !== category)
-        ];
-        const fragment = document.createDocumentFragment();
-        const emptyState = galleryGrid.querySelector('.gallery-empty');
-
-        orderedCards.forEach(card => fragment.append(card));
-        galleryGrid.insertBefore(fragment, emptyState);
+        jumpSortToggle();
+        const previousPositions = new Map(
+          galleryCards.filter(card => !card.hidden).map(card => [card, card.getBoundingClientRect()])
+        );
+        galleryCards.forEach(card => card.getAnimations?.().forEach(animation => animation.cancel()));
+        const sortBy = button.dataset.gallerySortBy;
+        const isPressed = button.getAttribute('aria-pressed') === 'true';
 
         gallerySortOptions.forEach(option => {
-          option.setAttribute('aria-pressed', String(option === button));
-        });
-
-        closeGallerySortMenu();
-        gallerySortToggle.focus();
-      };
-
-      if (typeof document.startViewTransition !== 'function'
-        || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        sortGallery();
-        return;
-      }
-
-      const transitionVersion = ++galleryTransitionVersion;
-
-      galleryTransitionElements.forEach(({ element, name }) => {
-        element.style.setProperty('view-transition-name', name);
-      });
-
-      const clearTransitionNames = () => {
-        if (transitionVersion !== galleryTransitionVersion) {
-          return;
-        }
-
-        galleryTransitionElements.forEach(({ element }, index) => {
-          const previousName = originalGalleryTransitionNames[index];
-          if (previousName) {
-            element.style.setProperty('view-transition-name', previousName);
-          } else {
-            element.style.removeProperty('view-transition-name');
+          if (option.dataset.gallerySortBy === sortBy) {
+            option.setAttribute('aria-pressed', 'false');
           }
         });
+        button.setAttribute('aria-pressed', String(!isPressed));
+
+        const activeOrientations = Array.from(gallerySortOptions)
+          .filter(option => option.dataset.gallerySortBy === 'orientation'
+            && option.getAttribute('aria-pressed') === 'true')
+          .map(option => option.dataset.gallerySort);
+        const activeCategories = Array.from(gallerySortOptions)
+          .filter(option => option.dataset.gallerySortBy === 'category'
+            && option.getAttribute('aria-pressed') === 'true')
+          .map(option => option.dataset.gallerySort);
+        let visibleCards = 0;
+
+        galleryCards.forEach(card => {
+          const matchesOrientation = activeOrientations.length === 0
+            || activeOrientations.includes(card.dataset.orientasi);
+          const matchesCategory = activeCategories.length === 0
+            || activeCategories.includes(card.dataset.galleryCategory);
+          card.hidden = !(matchesOrientation && matchesCategory);
+          if (!card.hidden) visibleCards += 1;
+        });
+
+        const noResults = galleryGrid.querySelector('[data-gallery-no-results]');
+        if (noResults) noResults.hidden = visibleCards > 0;
+
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          && typeof Element.prototype.animate === 'function') {
+          galleryCards.filter(card => !card.hidden).forEach(card => {
+            const previous = previousPositions.get(card);
+            const current = card.getBoundingClientRect();
+            if (!previous) {
+              card.animate([{ opacity: 0.2 }, { opacity: 1 }], {
+                duration: 180,
+                easing: 'ease-out'
+              });
+              return;
+            }
+
+            const deltaX = previous.left - current.left;
+            const deltaY = previous.top - current.top;
+            if (deltaX || deltaY) {
+              card.animate([
+                { transform: `translate(${deltaX}px, ${deltaY}px)` },
+                { transform: 'translate(0, 0)' }
+              ], { duration: 180, easing: 'ease-out' });
+            }
+          });
+        }
       };
 
-      let transition;
-      try {
-        transition = document.startViewTransition(sortGallery);
-      } catch (error) {
-        clearTransitionNames();
-        throw error;
-      }
-      transition.finished.then(clearTransitionNames, clearTransitionNames);
+      sortGallery();
     });
   });
 
@@ -532,88 +519,5 @@ if (gallerySortToggle && gallerySortMenu && galleryGrid) {
       closeGallerySortMenu();
       gallerySortToggle.focus();
     }
-  });
-}
-
-/* ========== 8. PRATINJAU GAMBAR PENCAPAIAN & GALERI ========== */
-const imagePreviewDialog = document.getElementById('imagePreviewDialog');
-const imagePreviewContent = document.getElementById('imagePreviewContent');
-const imagePreviewClose = document.querySelector('.image-preview-close');
-const previewableImages = document.querySelectorAll('.achievement-image img, .gallery-image img');
-
-if (imagePreviewDialog && imagePreviewContent && imagePreviewClose && typeof imagePreviewDialog.showModal === 'function') {
-  let activePreviewImage = null;
-  let viewTransitionNameIndex = 0;
-
-  const runSharedImageTransition = callback => {
-    if (typeof document.startViewTransition === 'function'
-      && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      try {
-        return document.startViewTransition(callback);
-      } catch (error) {
-        callback();
-      }
-    } else {
-      callback();
-    }
-
-    return null;
-  };
-
-  const clearPreview = () => {
-    if (activePreviewImage) {
-      activePreviewImage.style.removeProperty('view-transition-name');
-      activePreviewImage = null;
-    }
-    imagePreviewContent.style.removeProperty('view-transition-name');
-    imagePreviewContent.removeAttribute('src');
-    imagePreviewContent.alt = '';
-  };
-
-  const openImagePreview = image => {
-    activePreviewImage = image;
-    const transitionName = 'preview-image-' + viewTransitionNameIndex++;
-    image.style.setProperty('view-transition-name', transitionName);
-    imagePreviewContent.style.setProperty('view-transition-name', transitionName);
-
-    runSharedImageTransition(() => {
-      imagePreviewContent.src = image.src;
-      imagePreviewContent.alt = image.alt;
-      imagePreviewDialog.showModal();
-    });
-  };
-
-  previewableImages.forEach(image => {
-    image.setAttribute('role', 'button');
-    image.setAttribute('tabindex', '0');
-    image.setAttribute('aria-haspopup', 'dialog');
-    image.setAttribute('aria-label', `Buka ${image.alt || 'gambar'} dalam pratinjau`);
-    image.addEventListener('click', () => openImagePreview(image));
-    image.addEventListener('keydown', event => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        openImagePreview(image);
-      }
-    });
-  });
-
-  const closeImagePreview = () => {
-    const transition = runSharedImageTransition(() => imagePreviewDialog.close());
-    if (transition) {
-      transition.finished.then(clearPreview, clearPreview);
-    } else {
-      clearPreview();
-    }
-  };
-
-  imagePreviewClose.addEventListener('click', closeImagePreview);
-  imagePreviewDialog.addEventListener('click', event => {
-    if (event.target === imagePreviewDialog) {
-      closeImagePreview();
-    }
-  });
-  imagePreviewDialog.addEventListener('cancel', event => {
-    event.preventDefault();
-    closeImagePreview();
   });
 }

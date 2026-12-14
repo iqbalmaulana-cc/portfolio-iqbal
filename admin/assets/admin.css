@@ -245,6 +245,11 @@
 	border-radius: 8px;
 }
 
+.admin-image-preview-trigger {
+	width: 88px;
+	min-height: 64px;
+}
+
 .achievement-admin-description {
 	max-width: 420px;
 }

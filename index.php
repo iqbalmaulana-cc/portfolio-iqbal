@@ -78,7 +78,8 @@ if ($mysqli instanceof mysqli) {
 						The Art of<br><i><span class="accent">Being Seen</span></i>
 					</h1>
 					<p class="reveal">
-						Merancang konten yang efektif untuk menjangkau audiens dan membangun kepercayaan terhadap brand.
+						Pekerja kreatif dan kreator konten yang berfokus pada pengembangan merek dan strategi konten, 
+						serta mahir memanfaatkan AI sebagai asisten.
 					</p>
 
 					<!-- Tombol tambahan di beranda -->
@@ -120,19 +121,19 @@ if ($mysqli instanceof mysqli) {
 				<div class="block reveal experience-block">
 					<h3 class="block-title reveal">Pengalaman & Keahlian</h3>
 					<ol class="exp-timeline" data-stagger>
-						<li class="exp-timeline-item">
+						<li class="exp-timeline-item" data-stagger-item>
 							<h3>Web Designer &amp; Manager</h3>
 							<ul><li>Desainer dan Pengelola <i>Website</i> Organisasi Ilaikum Magazine.</li></ul>
 						</li>
-						<li class="exp-timeline-item">
+						<li class="exp-timeline-item" data-stagger-item>
 							<h3>IT Coordinator</h3>
 							<ul><li>Koordinator Divisi IT Perpustakaan Ibnu Abbas As Salafy.</li></ul>
 						</li>
-						<li class="exp-timeline-item">
+						<li class="exp-timeline-item" data-stagger-item>
 							<h3>Deputy Head of Media Division</h3>
 							<ul><li>Wakil Divisi Media Organisasi Santri Pondok Pesantren Ibnu Abbas.</li></ul>
 						</li>
-						<li class="exp-timeline-item">
+						<li class="exp-timeline-item" data-stagger-item>
 							<h3>Creative &amp; Programming Skills</h3>
 							<ul><li>Keterampilan dalam Menggunakan <i>software</i> CorelDRAW dan Pemrograman <i>Website</i>.</li></ul>
 						</li>
@@ -243,15 +244,17 @@ if ($mysqli instanceof mysqli) {
 		<section class="achievement-section" id="achievements">
 			<div class="container">
 				<p class="chapter-label reveal"><span>Chapter 3</span><span>Achievements</span></p>
-				<div class="achievement-list">
+				<div class="achievement-list" data-stagger>
 					<?php if ($achievementData instanceof mysqli_result && $achievementData->num_rows > 0): ?>
 						<?php while ($achievement = $achievementData->fetch_assoc()): ?>
 							<?php $achievementId = (int) $achievement['id']; ?>
-							<article class="achievement-card reveal">
+							<article class="achievement-card" data-stagger-item>
 								<div class="achievement-image">
-									<img src="<?php echo htmlspecialchars($achievement['file_path'], ENT_QUOTES, 'UTF-8'); ?>"
-										alt="<?php echo htmlspecialchars($achievement['header'], ENT_QUOTES, 'UTF-8'); ?>"
-										loading="lazy">
+									<button class="image-preview-trigger" type="button" data-image-preview aria-haspopup="dialog" aria-label="Buka pratinjau: <?php echo htmlspecialchars($achievement['header'], ENT_QUOTES, 'UTF-8'); ?>">
+										<img src="<?php echo htmlspecialchars($achievement['file_path'], ENT_QUOTES, 'UTF-8'); ?>"
+											alt="<?php echo htmlspecialchars($achievement['header'], ENT_QUOTES, 'UTF-8'); ?>"
+											loading="lazy">
+									</button>
 								</div>
 								<div class="achievement-text">
 									<h2><?php echo htmlspecialchars($achievement['header'], ENT_QUOTES, 'UTF-8'); ?></h2>
@@ -285,13 +288,15 @@ if ($mysqli instanceof mysqli) {
 				<p class="chapter-label reveal"><span>Chapter 4</span><span>My Gallery</span></p>
 				<div class="gallery-heading">
 					<div class="gallery-sort reveal">
-						<button class="gallery-sort-toggle" type="button" data-gallery-sort-toggle aria-controls="gallerySortMenu" aria-expanded="false" aria-label="Sortir galeri berdasarkan kategori">
+						<button class="gallery-sort-toggle" type="button" data-gallery-sort-toggle aria-controls="gallerySortMenu" aria-expanded="false" aria-label="Sortir galeri berdasarkan kategori dan orientasi">
 							<span>Sort</span>
 							<span class="chevron" aria-hidden="true"></span>
 						</button>
-						<div class="gallery-sort-menu" id="gallerySortMenu" data-gallery-sort-menu role="group" aria-label="Urutkan galeri berdasarkan kategori" hidden>
-							<button class="gallery-sort-option" type="button" data-gallery-sort="design" aria-pressed="false">Design</button>
-							<button class="gallery-sort-option" type="button" data-gallery-sort="photography" aria-pressed="false">Photography</button>
+						<div class="gallery-sort-menu" id="gallerySortMenu" data-gallery-sort-menu role="group" aria-label="Filter galeri berdasarkan orientasi dan kategori" hidden>
+							<button class="gallery-sort-option" type="button" data-gallery-sort="portrait" data-gallery-sort-by="orientation" aria-pressed="false">Portrait</button>
+							<button class="gallery-sort-option" type="button" data-gallery-sort="design" data-gallery-sort-by="category" aria-pressed="false">Design</button>
+							<button class="gallery-sort-option" type="button" data-gallery-sort="landscape" data-gallery-sort-by="orientation" aria-pressed="false">Landscape</button>
+							<button class="gallery-sort-option" type="button" data-gallery-sort="photography" data-gallery-sort-by="category" aria-pressed="false">Photography</button>
 						</div>
 					</div>
 				</div>
@@ -309,14 +314,16 @@ if ($mysqli instanceof mysqli) {
 				}
 			}
 			?>
-			<div class="gallery-grid">
+			<div class="gallery-grid" data-stagger>
 				<?php if ($galeri && $galeri->num_rows > 0): ?>
 					<?php while ($item = $galeri->fetch_assoc()): ?>
-						<article class="gallery-card reveal" data-gallery-category="<?php echo htmlspecialchars($item['kategori'], ENT_QUOTES, 'UTF-8'); ?>" data-orientasi="<?php echo htmlspecialchars($item['orientasi'], ENT_QUOTES, 'UTF-8'); ?>">
+						<article class="gallery-card" data-stagger-item data-gallery-category="<?php echo htmlspecialchars($item['kategori'], ENT_QUOTES, 'UTF-8'); ?>" data-orientasi="<?php echo htmlspecialchars($item['orientasi'], ENT_QUOTES, 'UTF-8'); ?>">
 							<div class="gallery-image">
-								<img src="<?php echo htmlspecialchars($item['file_path'], ENT_QUOTES, 'UTF-8'); ?>"
-									alt="<?php echo htmlspecialchars($item['kategori'] . ' ' . $item['orientasi'], ENT_QUOTES, 'UTF-8'); ?>"
-									loading="lazy">
+								<button class="image-preview-trigger" type="button" data-image-preview aria-haspopup="dialog" aria-label="Buka pratinjau karya <?php echo htmlspecialchars($item['kategori'] . ' ' . $item['orientasi'], ENT_QUOTES, 'UTF-8'); ?>">
+									<img src="<?php echo htmlspecialchars($item['file_path'], ENT_QUOTES, 'UTF-8'); ?>"
+										alt="<?php echo htmlspecialchars($item['kategori'] . ' ' . $item['orientasi'], ENT_QUOTES, 'UTF-8'); ?>"
+										loading="lazy">
+								</button>
 							</div>
 							<div class="gallery-card-content">
 								<p class="gallery-category"><?php echo htmlspecialchars($item['kategori']); ?></p>
@@ -326,11 +333,16 @@ if ($mysqli instanceof mysqli) {
 				<?php else: ?>
 					<p class="gallery-empty">Belum ada data galeri.</p>
 				<?php endif; ?>
+				<?php if ($galeri && $galeri->num_rows > 0): ?>
+					<p class="gallery-empty" data-gallery-no-results hidden>Tidak ada karya yang cocok dengan filter.</p>
+				<?php endif; ?>
 			</div>
 		</section>
 		
 		<section class="footer-contact contact-section container" id="contact">
 			<p class="chapter-label reveal"><span>Chapter 5</span><span>Contact Me</span></p>
+			<h2 class="contact-heading reveal"><span class="accent">Mulai</span> dengan percakapan</h2>
+			<p class="contact-description reveal">Terbuka untuk pertanyaan, proyek, dan ajakan kolaborasi.</p>
 			<div class="contact-buttons reveal">
 				<a class="contact-button" href="https://wa.link/w0b5mo">
 					<img src="assets/icons/whatsapp.svg" alt="" aria-hidden="true">
@@ -375,5 +387,6 @@ if ($mysqli instanceof mysqli) {
 		<img class="image-preview-content" id="imagePreviewContent" alt="">
 	</dialog>
 	<script src="js/script.js"></script>
+	<script src="js/site-motion.js"></script>
 </body>
 </html>
